@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "EXP-02",
+  "model": "resnet18",
+  "pretrained": true,
+  "seed": 42,
+  "size": 224,
+  "batch_size": 16,
+  "effective_batch_size": 32,
+  "lr": 0.001,
+  "backbone_lr": 0.0002,
+  "weight_decay": 0.0001,
+  "epochs": 8,
+  "patience": 5,
+  "augment": true
+}
