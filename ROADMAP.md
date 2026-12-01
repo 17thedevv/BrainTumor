@@ -6,8 +6,8 @@
 | 1. Dataset | COMPLETED | `dataset_audit.json`, `dataset.png`, manifest cùng hash khi chạy lại |
 | 2. Data pipeline | COMPLETED | Batch Windows hai worker, `preprocessing.png`, `tests/test_data.py` |
 | 3. Training | COMPLETED | `smoke.json`, ba forward/backward CUDA, overfit và resume |
-| 4. Thực nghiệm | IN_PROGRESS | Ba lượt huấn luyện tại `experiments/`, sau đó khóa lựa chọn từ validation |
-| 5. Đánh giá | NOT_STARTED | Chỉ số kiểm thử, biểu đồ, phân tích lỗi |
-| 6. Grad-CAM | NOT_STARTED | Ví dụ dự đoán đúng và sai |
-| 7. Demo | NOT_STARTED | Streamlit CPU và kiểm thử tình huống lỗi |
-| 8. Bàn giao | NOT_STARTED | Báo cáo, README và hướng dẫn bảo vệ |
+| 4. Thực nghiệm | COMPLETED | Ba lượt chính, khóa Validation và ba lượt bổ sung, có checkpoint và log |
+| 5. Đánh giá | COMPLETED | 1.185 ảnh Test chung, chỉ số và dự đoán CSV, ma trận nhầm lẫn và phân tích lỗi |
+| 6. Grad-CAM | COMPLETED | 8 ảnh giải thích CPU, gồm 4 đúng và 4 sai |
+| 7. Demo | COMPLETED | Thử tải JPEG và chọn ảnh mẫu trên trình duyệt. Kiểm thử ảnh lỗi, định dạng sai và checkpoint thiếu đạt |
+| 8. Bàn giao | COMPLETED | README, DEFENSE_GUIDE, báo cáo nghiên cứu và 14 kiểm thử đạt |

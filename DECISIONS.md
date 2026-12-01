@@ -5,3 +5,5 @@
 - Dùng môi trường .venv cục bộ và wheel PyTorch CUDA 12.6 cho trình điều khiển NVIDIA trên máy hiện tại.
 - pHash đơn lẻ đưa ra nhiều cặp khác nhau khi xem ảnh. Audit chính thức dùng thêm SSIM tiền cảnh 0,92 sau pHash. Quyết định này được thực hiện trước full training. Dữ liệu kiểm tra sơ bộ có lưu ở experiments/SMOKE và báo cáo liên hệ ảnh.
 - Chọn ngân sách 10/8/8 epoch và giữ batch hiệu dụng 32 trên GPU 4 GB. Đo độ trễ CPU bằng bốn luồng để mô phỏng chế độ demo.
+- Giữ EfficientNet-B0 cho demo theo macro F1 Validation đã khóa. Thứ hạng Test khác thứ hạng Validation. Báo cáo ghi cả hai.
+- Kiểm tra hai thay đổi riêng trên ResNet18 và độ nhạy seed của mô hình được chọn bằng Validation. Dùng cùng manifest, ngân sách epoch và quy tắc chọn checkpoint.
