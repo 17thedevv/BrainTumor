@@ -1,0 +1,8 @@
+# Quy trình thực nghiệm
+
+1. Xác định nhóm trùng trên dữ liệu thô trước khi chia tập. Ưu tiên giữ một ảnh từ Testing cho mỗi nhóm cùng nhãn. Loại toàn bộ nhóm xung đột nhãn. Chia validation phân tầng theo lớp từ các đại diện còn lại của Training.
+2. Dùng seed 42 và manifest chung. Ảnh được giữ tỷ lệ khi đưa vào khung 224 × 224. Dùng chuẩn hóa ImageNet cho cả ba mô hình. Chỉ train áp dụng rotation, translation và biến thiên sáng, tương phản nhẹ.
+3. EXP-01 huấn luyện từ đầu. EXP-02 và EXP-03 dùng ImageNet, huấn luyện head và fine-tune khối cuối với learning rate thấp hơn.
+4. Dùng AdamW, CrossEntropyLoss, ReduceLROnPlateau và early stopping theo macro F1 validation. Chọn epoch theo macro F1 validation cao nhất. Nếu bằng nhau, giữ epoch sớm hơn.
+5. Khóa danh sách checkpoint, mã SHA-256 của từng checkpoint và manifest trước khi đọc dữ liệu Test cho đánh giá. Nếu macro F1 validation bằng nhau giữa các mô hình, ưu tiên ID thực nghiệm nhỏ hơn.
+6. Báo cáo Accuracy, precision, recall và F1 theo lớp, macro F1, ROC-AUC, confusion matrix và độ trễ CPU batch 1 cho cùng tập test. Độ trễ đo forward, có warm-up, loại tiền xử lý và Grad-CAM khỏi phép đo.
