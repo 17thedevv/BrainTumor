@@ -43,10 +43,10 @@ def scores(truth, prediction):
     return {"accuracy": float(correct.sum() / matrix.sum()), "macro_f1": float(f1.mean())}
 
 
-def epoch_pass(model, name, loader, device, amp=False, optimizer=None, scaler=None, accumulation=1):
+def epoch_pass(model, name, loader, device, amp=False, optimizer=None, scaler=None, accumulation=1, fine_tune=True):
     training = optimizer is not None
     if training:
-        training_mode(model, name)
+        training_mode(model, name, fine_tune)
         optimizer.zero_grad(set_to_none=True)
     else:
         model.eval()
@@ -91,7 +91,7 @@ def optimize(model, config):
         model.requires_grad_(False)
         head.requires_grad_(True)
     groups = [{"params": head.parameters(), "lr": config["lr"]}]
-    if backbone:
+    if backbone and config.get("fine_tune", True):
         params = []
         for layer in backbone:
             layer.requires_grad_(True)
@@ -170,7 +170,10 @@ def train_run(config, manifest, output, device, workers, batch, tiny=None, stop_
             torch.cuda.reset_peak_memory_stats(device)
         train_loader.sampler.epoch = epoch
         learning_rates = [group["lr"] for group in optimizer.param_groups]
-        train_metrics = epoch_pass(model, model_name, train_loader, device, amp, optimizer, scaler, accumulation)
+        train_metrics = epoch_pass(
+            model, model_name, train_loader, device, amp, optimizer, scaler, accumulation,
+            fine_tune=config.get("fine_tune", True),
+        )
         validation = epoch_pass(model, model_name, val_loader, device, amp)
         if not math.isfinite(train_metrics["loss"]) or not math.isfinite(validation["loss"]):
             raise ValueError("Non-finite loss.")

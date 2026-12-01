@@ -50,14 +50,14 @@ def trainable_layers(model, name):
     return (), model
 
 
-def training_mode(model, name):
+def training_mode(model, name, fine_tune=True):
     if name == "custom_cnn":
         model.train()
         return
     # Frozen stages keep their ImageNet BatchNorm statistics.
     model.eval()
     backbone, head = trainable_layers(model, name)
-    for layer in (*backbone, head):
+    for layer in (*backbone, head) if fine_tune else (head,):
         layer.train()
 
 

@@ -8,6 +8,7 @@ from src.common import DATA, METRICS, sha256, write_json
 
 SOURCE = "https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset/versions/1"
 DOI = "https://doi.org/10.34740/kaggle/dsv/2645886"
+ARCHIVE_SHA256 = "048b7413ce05bb52627046cfa5cde097b12e865aa80f6110959f547fd6fe4ef1"
 DOWNLOAD = (
     "https://www.kaggle.com/api/v1/datasets/download/"
     "masoudnickparvar/brain-tumor-mri-dataset?datasetVersionNumber=1"
@@ -23,9 +24,11 @@ def main():
         archive.parent.mkdir(parents=True, exist_ok=True)
         part = archive.with_suffix(".part")
         urllib.request.urlretrieve(DOWNLOAD, part)
-        if not zipfile.is_zipfile(part):
-            raise ValueError("Kaggle không trả về tệp ZIP hợp lệ.")
+        if not zipfile.is_zipfile(part) or sha256(part) != ARCHIVE_SHA256:
+            raise ValueError("Tệp tải xuống không khớp ZIP phiên bản 1.")
         part.replace(archive)
+    if sha256(archive) != ARCHIVE_SHA256:
+        raise ValueError("SHA-256 của tệp ZIP không khớp phiên bản 1.")
 
     with zipfile.ZipFile(archive) as source:
         members = [member for member in source.infolist() if not member.is_dir()]
@@ -46,7 +49,7 @@ def main():
         "dataset_url": SOURCE,
         "doi": DOI,
         "license_on_v1_card": "CC0 1.0",
-        "archive_sha256": sha256(archive),
+        "archive_sha256": ARCHIVE_SHA256,
         "archive_entries": len(members),
     })
     print(f"Extracted {len(members)} files to {DATA}")
