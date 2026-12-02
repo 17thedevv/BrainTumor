@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "trials": [
+    {
+      "id": "TUNE-01-LR",
+      "baseline": "EXP-01",
+      "overrides": {
+        "lr": 0.0004
+      }
+    },
+    {
+      "id": "TUNE-01-BATCH",
+      "baseline": "EXP-01",
+      "overrides": {
+        "batch_size": 32
+      }
+    },
+    {
+      "id": "TUNE-02-LR",
+      "baseline": "EXP-02",
+      "overrides": {
+        "lr": 0.0005,
+        "backbone_lr": 0.0001
+      }
+    },
+    {
+      "id": "TUNE-02-WD",
+      "baseline": "EXP-02",
+      "overrides": {
+        "weight_decay": 0.01
+      }
+    },
+    {
+      "id": "TUNE-03-LR",
+      "baseline": "EXP-03",
+      "overrides": {
+        "lr": 0.002,
+        "backbone_lr": 0.0003
+      }
+    },
+    {
+      "id": "TUNE-03-WD",
+      "baseline": "EXP-03",
+      "overrides": {
+        "weight_decay": 0.01
+      }
+    }
+  ]
+}

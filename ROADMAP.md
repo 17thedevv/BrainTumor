@@ -11,3 +11,4 @@
 | 6. Grad-CAM | COMPLETED | 8 ảnh giải thích CPU, gồm 4 đúng và 4 sai |
 | 7. Demo | COMPLETED | Thử tải JPEG và chọn ảnh mẫu trên trình duyệt. Kiểm thử ảnh lỗi, định dạng sai và checkpoint thiếu đạt |
 | 8. Bàn giao | COMPLETED | README, DEFENSE_GUIDE, báo cáo nghiên cứu và 14 kiểm thử đạt |
+| Mở rộng. Thử siêu tham số | IN_PROGRESS | Sáu lượt huấn luyện, so sánh với đối chứng trên Validation |

@@ -7,3 +7,4 @@
 - Chọn ngân sách 10/8/8 epoch và giữ batch hiệu dụng 32 trên GPU 4 GB. Đo độ trễ CPU bằng bốn luồng để mô phỏng chế độ demo.
 - Giữ EfficientNet-B0 cho demo theo macro F1 Validation đã khóa. Thứ hạng Test khác thứ hạng Validation. Báo cáo ghi cả hai.
 - Kiểm tra hai thay đổi riêng trên ResNet18 và độ nhạy seed của mô hình được chọn bằng Validation. Dùng cùng manifest, ngân sách epoch và quy tắc chọn checkpoint.
+- Thử thêm learning rate cho cả ba kiến trúc, microbatch cho Custom CNN và weight decay cho hai mô hình chuyển giao. Dùng baseline đã ghi của từng kiến trúc và cố định các thiết lập còn lại.
