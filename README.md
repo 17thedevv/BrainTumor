@@ -45,6 +45,8 @@ Chạy theo thứ tự trên một checkout mới. Bước tải ghi nhận ngu�
 
 Có thể dùng `--device cpu --workers 0` khi huấn luyện trên CPU. Để tiếp tục lượt đang chạy, chạy lại `scripts.experiments` với cùng manifest và cấu hình. Mỗi lượt khôi phục từ `experiments/EXP-*/checkpoints/last.pt` và giữ checkpoint validation tốt nhất ở `best.pt`. Để tái lập từ đầu sau khi có kết quả, dùng checkout mới để giữ nguyên artifact hiện tại. Chạy `scripts.optional_experiments --device cuda --workers 2` để thực hiện các nghiên cứu bổ sung dùng riêng Validation.
 
+Sau lượt chính và bước khóa lựa chọn, chạy `.venv/Scripts/python.exe -X utf8 -m scripts.tune --device cuda --workers 2` để tái lập sáu lượt thử siêu tham số trên Validation. Lệnh tiếp tục từ checkpoint khi bị gián đoạn. Kết quả và đường dẫn checkpoint được ghi tại `reports/metrics/hyperparameter_tuning.json`.
+
 ## Tệp bàn giao
 
 | Nội dung | Vị trí |

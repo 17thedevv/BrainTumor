@@ -8,3 +8,4 @@
 - Giữ EfficientNet-B0 cho demo theo macro F1 Validation đã khóa. Thứ hạng Test khác thứ hạng Validation. Báo cáo ghi cả hai.
 - Kiểm tra hai thay đổi riêng trên ResNet18 và độ nhạy seed của mô hình được chọn bằng Validation. Dùng cùng manifest, ngân sách epoch và quy tắc chọn checkpoint.
 - Thử thêm learning rate cho cả ba kiến trúc, microbatch cho Custom CNN và weight decay cho hai mô hình chuyển giao. Dùng baseline đã ghi của từng kiến trúc và cố định các thiết lập còn lại.
+- Kết quả siêu tham số được xếp theo macro F1 Validation trong đợt thử. Chênh lệch nhỏ ở ResNet18 và EfficientNet-B0 được báo cáo cùng giới hạn một seed.

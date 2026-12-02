@@ -52,6 +52,21 @@ Các biến thể chạy tám epoch trên cùng manifest. Mỗi phép chỉ thay
 
 Tinh chỉnh `layer4` cải thiện macro F1 Validation so với chỉ học head ở cấu hình ResNet18 này. Tắt augmentation cải thiện nhẹ trên một seed và một tập Validation. Kết quả đó chưa đủ để kết luận tác dụng của augmentation trên dữ liệu ngoài nguồn. Hai seed của EfficientNet-B0 cho macro F1 Validation gần nhau trên cùng cách chia ảnh.
 
+## Thử thêm các bộ siêu tham số
+
+Sáu lượt dùng 676 ảnh Validation, seed 42 và ngân sách 10 epoch cho Custom CNN, 8 epoch cho mỗi mô hình chuyển giao. Các lượt giữ augmentation và batch hiệu dụng 32 của đối chứng. Mỗi dòng lấy kết quả từ epoch đạt macro F1 Validation cao nhất. [Kế hoạch](../configs/tuning.json) · [Số đo và mã băm checkpoint](../reports/metrics/hyperparameter_tuning.json)
+
+| ID | Thay đổi so với đối chứng | Epoch chọn | Accuracy Val | Macro F1 Val | Chênh lệch điểm phần trăm |
+|---|---|---:|---:|---:|---:|
+| TUNE-01-LR | Custom CNN, LR 0,001 → 0,0004 | 10 | 91,57% | **92,06%** | +8,90 |
+| TUNE-01-BATCH | Custom CNN, microbatch 16 → 32 | 10 | 90,38% | 89,82% | +6,66 |
+| TUNE-02-LR | ResNet18, LR head 0,0005 và backbone 0,0001 | 7 | 97,34% | 97,19% | +0,06 |
+| TUNE-02-WD | ResNet18, weight decay 0,0001 → 0,01 | 5 | 97,19% | **97,28%** | +0,14 |
+| TUNE-03-LR | EfficientNet-B0, LR head 0,002 và backbone 0,0003 | 8 | 97,78% | **97,78%** | +0,24 |
+| TUNE-03-WD | EfficientNet-B0, weight decay 0,0001 → 0,01 | 8 | 97,63% | 97,54% | 0,00 |
+
+Custom CNN có mức tăng lớn nhất so với đối chứng khi giảm learning rate. Microbatch lớn hơn cũng tăng macro F1 Validation, với cùng batch hiệu dụng và số lượt cập nhật. EfficientNet-B0 với learning rate gấp đôi đạt macro F1 cao nhất trong sáu lượt mới. Các chênh lệch của hai mô hình chuyển giao đều nhỏ trên một seed và một Validation, nên chưa đủ căn cứ kết luận hiệu quả trên dữ liệu mới. Các lượt thay đổi từng thiết lập riêng lẻ.
+
 ## Kết quả theo lớp và phân tích lỗi
 
 Bảng ghi F1 Test từng lớp. Precision, recall, F1 và số ảnh theo lớp của ba mô hình có trong JSON tương ứng.
