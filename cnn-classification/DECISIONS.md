@@ -1,0 +1,12 @@
+# Quyết định kỹ thuật
+
+- Ghim bộ dữ liệu Nickparvar phiên bản 1 với DOI riêng. Giữ thư mục Testing làm nguồn test. Loại các trường hợp trùng hoặc xung đột theo quy tắc cố định trước huấn luyện.
+- Dùng một phép biến đổi ảnh và một manifest cho cả ba mô hình. Khởi tạo mô hình chuyển giao từ trọng số ImageNet và tinh chỉnh khối cuối.
+- Dùng môi trường .venv cục bộ và wheel PyTorch CUDA 12.6 cho trình điều khiển NVIDIA trên máy hiện tại.
+- pHash đơn lẻ đưa ra nhiều cặp khác nhau khi xem ảnh. Audit chính thức dùng thêm SSIM tiền cảnh 0,92 sau pHash. Quyết định này được thực hiện trước full training. Dữ liệu kiểm tra sơ bộ có lưu ở experiments/SMOKE và báo cáo liên hệ ảnh.
+- Chọn ngân sách 10/8/8 epoch và giữ batch hiệu dụng 32 trên GPU 4 GB. Đo độ trễ CPU bằng bốn luồng để mô phỏng chế độ demo.
+- Giữ EfficientNet-B0 cho demo theo macro F1 Validation đã khóa. Thứ hạng Test khác thứ hạng Validation. Báo cáo ghi cả hai.
+- Kiểm tra hai thay đổi riêng trên ResNet18 và độ nhạy seed của mô hình được chọn bằng Validation. Dùng cùng manifest, ngân sách epoch và quy tắc chọn checkpoint.
+- Thử thêm learning rate cho cả ba kiến trúc, microbatch cho Custom CNN và weight decay cho hai mô hình chuyển giao. Dùng baseline đã ghi của từng kiến trúc và cố định các thiết lập còn lại.
+- Kết quả siêu tham số được xếp theo macro F1 Validation trong đợt thử. Chênh lệch nhỏ ở ResNet18 và EfficientNet-B0 được báo cáo cùng giới hạn một seed.
+- Bài SVM Breast Cancer là thực nghiệm độc lập, không dùng manifest MRI của ứng dụng. Giữ Test đóng khi chọn C; chọn theo ROC-AUC Validation, hòa thì Accuracy rồi C nhỏ hơn. Sau khi khóa C, fit lại trên Train+Validation và lưu checkpoint trước khi đo Test. Mã hóa lớp ác tính thành positive để tính ROC-AUC.
