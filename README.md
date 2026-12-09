@@ -20,7 +20,7 @@ Nếu đã giải nén repo hoặc bản demo kèm checkpoint, nhấp đúp `run
 
 Nếu chỉ tải một file, dùng `Start_BrainTumor.bat`. Đặt file ở nơi muốn lưu dự án rồi nhấp đúp. Nó tải repo thành thư mục `BrainTumor-main` ngay cạnh file batch. Chạy trực tiếp từ thư mục đã giải nén, tránh chạy bên trong ZIP. Nếu thiếu Python 3.12 x64, cửa sổ chỉ rõ cách cài.
 
-Bản tải repo qua GitHub không kèm checkpoint, nên lượt đầu tải khoảng 250 MB dữ liệu Kaggle và huấn luyện checkpoint fold 0. Bản ZIP demo riêng tư đã kèm checkpoint sẽ bỏ qua bước đó. Thư viện PyTorch còn cần tải riêng. Giữ cửa sổ batch mở khi demo, bấm Ctrl+C để dừng. URL/port thực tế hiện trong cửa sổ. Lỗi cài đặt và chuẩn bị được ghi vào `run-demo.log`.
+Repo GitHub đã kèm checkpoint số gọn artifacts/demo.npz. Lượt đầu chỉ cần cài thư viện, sau đó batch mở demo. Nếu checkpoint bị thiếu, launcher sẽ tải dữ liệu và tái dựng từ train fold 0. Giữ cửa sổ batch mở khi demo, bấm Ctrl+C để dừng. URL/port thực tế hiện trong cửa sổ. Lỗi cài đặt và chuẩn bị được ghi vào `run-demo.log`.
 
 Batch được soát mã trên Linux; chưa chạy trực tiếp bằng Windows CMD. Nếu phép đối chiếu checkpoint khác giữa hai nền tảng, chương trình dừng và ghi nguyên nhân.
 
@@ -66,9 +66,9 @@ Lệnh từ chối ghi đè kết quả. Bản JSON bàn giao giữ split outer 
 
 Mở http://127.0.0.1:8080. Chọn ảnh PNG/JPG dưới 8 MB rồi bấm Phân loại ảnh. App xử lý cục bộ và không lưu ảnh tải lên. Model chỉ trả nhãn phân loại.
 
-`demo_model.py` dùng đúng outer train fold 0 tại 100%, C đã chọn trong inner CV. Checkpoint được học từ 4.860 ảnh train. Script kiểm tra input hash và confusion matrix của 2.451 ảnh giữ lại khớp lượt đã đánh giá trước khi lưu `artifacts/demo.joblib`. Đây là bước đối chiếu tái lập, không dùng test để chọn C. Nếu khác phiên bản thư viện gây chênh lệch, script dừng. Giữ nguyên môi trường tái lập hoặc chạy lại thí nghiệm mới và truyền `--results new-run.json`.
+`demo_model.py` dùng đúng outer train fold 0 tại 100%, C đã chọn trong inner CV. Checkpoint được học từ 4.860 ảnh train. Script kiểm tra input hash và confusion matrix của 2.451 ảnh giữ lại khớp lượt đã đánh giá trước khi lưu `artifacts/demo.npz`. Đây là bước đối chiếu tái lập, không dùng test để chọn C. Nếu khác phiên bản thư viện gây chênh lệch, script dừng. Giữ nguyên môi trường tái lập hoặc chạy lại thí nghiệm mới và truyền `--results new-run.json`.
 
-Checkpoint `joblib` chứa đối tượng Python thực thi khi nạp. Chỉ dùng checkpoint do chính repo tạo hoặc bản được bàn giao tin cậy. Bản ZIP riêng tư kèm checkpoint có thể chạy ngay sau cài thư viện. Trong repo Git, checkpoint được bỏ qua để tránh đưa tệp nhị phân lớn lên mã nguồn.
+Checkpoint lưu mảng số bằng NPZ, gồm trọng số CNN, scaler và các hệ số SVM tuyến tính. Suy luận đa lớp dùng bỏ phiếu từng cặp lớp. Đã đối chiếu cả ba nhánh trên 2.451 ảnh held-out của fold 0 với model SVC gốc và confusion matrix đã ghi. Tệp checkpoint này được theo dõi trực tiếp trong Git để tải ZIP hoặc clone là có model.
 
 ## Kiểm tra demo
 
@@ -87,6 +87,7 @@ Ba kiểm tra HTTP đạt trên Linux CPU. Bản checkpoint đã tái dựng đ�
 | prepare_data.py | Kiểm kê ZIP, chuẩn hóa nhãn/ảnh, gom trùng và xuất manifest |
 | experiment.py | Nested CV, ba biểu diễn, chọn C và báo cáo kết quả |
 | demo_model.py | Tái dựng checkpoint fold 0 và suy luận ba nhánh |
+| checkpoint.py | Lưu/nạp trọng số số và suy luận SVM tuyến tính đa lớp |
 | app.py | HTTP server cục bộ, xử lý ảnh và API |
 | index.html | Giao diện demo tiếng Việt |
 | tests/test_demo.py | Kiểm tra qua HTTP thật và suy luận checkpoint |

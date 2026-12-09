@@ -5,7 +5,7 @@ import io
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-import joblib
+import checkpoint
 import torch
 from PIL import Image, UnidentifiedImageError
 from demo_model import predict
@@ -50,14 +50,13 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--model',type=Path,default=Path(__file__).parent/'artifacts/demo.joblib')
+    parser.add_argument('--model',type=Path,default=Path(__file__).parent/'artifacts/demo.npz')
     parser.add_argument('--port',type=int,default=8080)
     args = parser.parse_args()
     if not args.model.is_file():
         parser.error('Thiếu model. Chạy demo_model.py theo README trước.')
     torch.set_num_threads(2)
-    # joblib contains executable Python objects. Load only checkpoints built by this repository.
-    payload = joblib.load(args.model)
+    payload = checkpoint.load(args.model)
     server = HTTPServer(('127.0.0.1',args.port),Handler)
     server.payload = payload
     print(f'MRI demo: http://127.0.0.1:{args.port}',flush=True)

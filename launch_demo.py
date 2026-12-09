@@ -79,7 +79,7 @@ def download(source, expected):
 
 
 def prepare_model():
-    model = ROOT/'artifacts/demo.joblib'
+    model = ROOT/'artifacts/demo.npz'
     if model.exists():
         print('Using existing local checkpoint:', model, flush=True)
         return
