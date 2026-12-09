@@ -60,3 +60,9 @@ Sau lượt chính và bước khóa lựa chọn, chạy `.venv/Scripts/python.
 | Trạng thái và bằng chứng | [ROADMAP.md](ROADMAP.md), [PROGRESS.md](PROGRESS.md) |
 
 Dữ liệu thô, manifest và artifact thực nghiệm được tạo cục bộ. Hạn chế chính là dữ liệu thiếu ID bệnh nhân, các ảnh có thể còn phụ thuộc nhau theo người chụp và kết quả chỉ được đo trên benchmark này.
+
+## Notebook huấn luyện GPU
+
+Mở [
+otebooks/train_gpu.ipynb](notebooks/train_gpu.ipynb) trong Jupyter từ thư mục cnn-classification, cài PyTorch CUDA theo cell đầu và chạy lần lượt các cell. Notebook kiểm tra GPU, tải/kiểm tra dữ liệu, huấn luyện ba mô hình, khóa lựa chọn bằng validation trước khi đánh giá test. Dataset và checkpoint được giữ cục bộ.
+
