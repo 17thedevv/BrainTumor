@@ -45,7 +45,7 @@ Có 10.464 ảnh thô. Còn 7.311 ảnh trong 5.192 cụm sau lọc tensor trùn
 & $py experiment.py kaggle-clean/manifest.csv new-run.json --epochs 2 --folds 3 --seed 37
 ```
 
-Lệnh từ chối ghi đè kết quả. Kết quả lần đã chạy lưu trong `results/experiment.json` và `results/folds.csv`. Scaler và chọn C được fit trong inner CV; CNN học lại từng tập con. Ở 100% cụm train, macro-F1 ba fold là 0,780 ± 0,013; 0,668 ± 0,014; 0,786 ± 0,006 tương ứng ba nhánh.
+Lệnh từ chối ghi đè kết quả. Bản JSON bàn giao giữ split outer fold 0 ở 100% để tái dựng demo và đầy đủ 27 chỉ số; khi chạy lại, chương trình ghi toàn bộ inner/outer split. Kết quả lần đã chạy lưu trong `results/experiment.json` và `results/folds.csv`. Scaler và chọn C được fit trong inner CV; CNN học lại từng tập con. Ở 100% cụm train, macro-F1 ba fold là 0,780 ± 0,013; 0,668 ± 0,014; 0,786 ± 0,006 tương ứng ba nhánh.
 
 ## Tạo checkpoint và mở demo
 
