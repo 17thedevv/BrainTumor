@@ -1,0 +1,15 @@
+# Lộ trình
+
+| Phase | Trạng thái | Bằng chứng cần có |
+|---|---|---|
+| 0. Khởi tạo | COMPLETED | `reports/metrics/environment.json`, phép nhân ma trận CUDA, `uv pip check` |
+| 1. Dataset | COMPLETED | `dataset_audit.json`, `dataset.png`, manifest cùng hash khi chạy lại |
+| 2. Data pipeline | COMPLETED | Batch Windows hai worker, `preprocessing.png`, `tests/test_data.py` |
+| 3. Training | COMPLETED | `smoke.json`, ba forward/backward CUDA, overfit và resume |
+| 4. Thực nghiệm | COMPLETED | Ba lượt chính, khóa Validation và ba lượt bổ sung, có checkpoint và log |
+| 5. Đánh giá | COMPLETED | 1.185 ảnh Test chung, chỉ số và dự đoán CSV, ma trận nhầm lẫn và phân tích lỗi |
+| 6. Grad-CAM | COMPLETED | 8 ảnh giải thích CPU, gồm 4 đúng và 4 sai |
+| 7. Demo | COMPLETED | Thử tải JPEG và chọn ảnh mẫu trên trình duyệt. Kiểm thử ảnh lỗi, định dạng sai và checkpoint thiếu đạt |
+| 8. Bàn giao | COMPLETED | README, DEFENSE_GUIDE, báo cáo nghiên cứu và 14 kiểm thử đạt |
+| Mở rộng. Thử siêu tham số | COMPLETED | Sáu lượt huấn luyện, báo cáo Validation và checkpoint đã xác thực |
+| Bài thực hành SVM Breast Cancer | COMPLETED | Chọn C=0,1 bằng Validation; checkpoint trước Test; ROC-AUC Test 0,9944; báo cáo nộp bài DOCX/PDF đã xem lại đủ 3 trang |

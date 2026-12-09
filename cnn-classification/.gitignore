@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+data/raw/
+data/processed/
+data/manifests/
+checkpoints/
+experiments/
+reports/figures/
+reports/metrics/

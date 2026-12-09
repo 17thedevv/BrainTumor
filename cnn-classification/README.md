@@ -1,0 +1,62 @@
+# Phân loại u não từ ảnh MRI
+
+Đồ án Học máy so sánh Custom CNN, ResNet18 và EfficientNet-B0 trên bộ Brain Tumor MRI Dataset. Demo Streamlit tiếng Việt chạy suy luận CPU, trả về một trong bốn nhãn, bốn điểm softmax và Grad-CAM.
+
+EfficientNet-B0 được chọn theo macro F1 Validation 97,54% và đạt 92,91% Accuracy trên 1.185 ảnh Test. ResNet18 đạt Accuracy Test cao nhất trong ba lượt chính ở mức 94,77%. [Báo cáo nghiên cứu](docs/RESEARCH_REPORT.md)
+
+**Ứng dụng phục vụ mục đích nghiên cứu và học tập, không thay thế chẩn đoán của bác sĩ.**
+
+## Chạy demo
+
+Với checkpoint và kết quả đã có trong workspace, từ thư mục dự án chạy:
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -m streamlit run app/main.py
+```
+
+Mở ứng dụng tại [http://127.0.0.1:8501](http://127.0.0.1:8501), chọn ảnh JPEG hoặc PNG tối đa 10 MB hoặc chọn một ảnh mẫu. Demo xử lý ảnh tải lên trong bộ nhớ và chạy inference trên CPU. Tab **Kết quả thực nghiệm** hiển thị số đo test của ba mô hình.
+
+## Cài môi trường
+
+Môi trường đã kiểm chứng dùng Python 3.13.3, `uv` và PowerShell trên Windows. Để huấn luyện GPU NVIDIA dùng wheel CUDA 12.6. Để cài máy chỉ có CPU, thay `cu126` bằng `cpu` trong URL của PyTorch.
+
+```powershell
+uv venv --python 3.13 .venv
+uv pip install --python .venv/Scripts/python.exe torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
+uv pip install --python .venv/Scripts/python.exe -r requirements.txt
+.venv/Scripts/python.exe -X utf8 -m scripts.environment
+```
+
+## Tái lập thực nghiệm
+
+Chạy theo thứ tự trên một checkout mới. Bước tải ghi nhận nguồn và kiểm tra SHA-256 của ZIP. Có thể dùng `--archive đường-dẫn.zip` nếu đã có đúng ZIP phiên bản 1 từ Kaggle.
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -m scripts.download
+.venv/Scripts/python.exe -X utf8 -m src.audit
+.venv/Scripts/python.exe -X utf8 -m scripts.preprocessing
+.venv/Scripts/python.exe -X utf8 -m scripts.smoke
+.venv/Scripts/python.exe -X utf8 -m scripts.experiments --device cuda --workers 2
+.venv/Scripts/python.exe -X utf8 -m scripts.freeze
+.venv/Scripts/python.exe -X utf8 -m scripts.evaluate
+.venv/Scripts/python.exe -X utf8 -m scripts.explain
+.venv/Scripts/python.exe -X utf8 -m pytest -q
+```
+
+Có thể dùng `--device cpu --workers 0` khi huấn luyện trên CPU. Để tiếp tục lượt đang chạy, chạy lại `scripts.experiments` với cùng manifest và cấu hình. Mỗi lượt khôi phục từ `experiments/EXP-*/checkpoints/last.pt` và giữ checkpoint validation tốt nhất ở `best.pt`. Để tái lập từ đầu sau khi có kết quả, dùng checkout mới để giữ nguyên artifact hiện tại. Chạy `scripts.optional_experiments --device cuda --workers 2` để thực hiện các nghiên cứu bổ sung dùng riêng Validation.
+
+Sau lượt chính và bước khóa lựa chọn, chạy `.venv/Scripts/python.exe -X utf8 -m scripts.tune --device cuda --workers 2` để tái lập sáu lượt thử siêu tham số trên Validation. Lệnh tiếp tục từ checkpoint khi bị gián đoạn. Kết quả và đường dẫn checkpoint được ghi tại `reports/metrics/hyperparameter_tuning.json`.
+
+## Tệp bàn giao
+
+| Nội dung | Vị trí |
+|---|---|
+| Nguồn và kiểm tra dữ liệu | [DATASET.md](docs/DATASET.md), `reports/metrics/dataset_audit.json` |
+| Chính sách phân chia và chọn checkpoint | [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md), `data/manifests/split.csv` |
+| Báo cáo nghiên cứu và so sánh | [RESEARCH_REPORT.md](docs/RESEARCH_REPORT.md), `reports/metrics/comparison.json` |
+| Ma trận nhầm lẫn, đường cong học, ảnh Grad-CAM | `reports/figures/` |
+| Checkpoint, lịch sử và log | `experiments/EXP-*/` |
+| Hướng dẫn bảo vệ | [DEFENSE_GUIDE.md](DEFENSE_GUIDE.md) |
+| Trạng thái và bằng chứng | [ROADMAP.md](ROADMAP.md), [PROGRESS.md](PROGRESS.md) |
+
+Dữ liệu thô, manifest và artifact thực nghiệm được tạo cục bộ. Hạn chế chính là dữ liệu thiếu ID bệnh nhân, các ảnh có thể còn phụ thuộc nhau theo người chụp và kết quả chỉ được đo trên benchmark này.

@@ -1,0 +1,19 @@
+# Nguồn và kiểm tra dữ liệu
+
+Dùng **Brain Tumor MRI Dataset**, Masoud Nickparvar, Kaggle phiên bản 1. Thẻ của phiên bản 1 ghi CC0 1.0. Metadata API mặc định hiện mô tả phiên bản 2 với CC BY 4.0. Quy trình tải ghim phiên bản 1 và ghi SHA-256 của ZIP. Tác giả tổng hợp từ figshare, SARTAJ và Br35H. Tác giả cho biết lớp no tumor lấy từ Br35H và ảnh glioma lấy từ figshare sau khi phát hiện vấn đề về nhãn trong SARTAJ. [Kaggle phiên bản 1](https://www.kaggle.com/dsv/2645886)
+
+| Tập | Glioma | Meningioma | No tumor | Pituitary | Tổng |
+|---|---:|---:|---:|---:|---:|
+| Training gốc | 1.321 | 1.339 | 1.595 | 1.457 | 5.712 |
+| Testing gốc | 300 | 306 | 405 | 300 | 1.311 |
+| Train | 1.123 | 1.043 | 444 | 1.223 | 3.833 |
+| Validation | 198 | 184 | 78 | 216 | 676 |
+| Test | 299 | 291 | 295 | 300 | 1.185 |
+
+Giải mã đủ 7.023 ảnh gồm 7.018 JPEG và 5 PNG. Chiều rộng 150–1.920 px, chiều cao 168–1.446 px, trung vị mỗi chiều 512 px. Không phát hiện tệp không đọc được, ảnh đồng nhất hoặc tên thư mục nhãn lạ. Tập Train lệch về lớp no tumor sau khi giảm trùng, vì lớp này có nhiều ảnh tương tự trong bộ gốc.
+
+Bước đầu dùng SHA-256 theo tệp và theo pixel đã chỉnh hướng EXIF. Với cặp không trùng pixel, pHash 63 bit và Hamming ≤ 4 tạo ứng viên. SSIM trên phần tiền cảnh của ảnh xám thu nhỏ 64 × 64 với ngưỡng 0,92 lọc các trường hợp pHash bắt nhầm hình đầu hoặc nền tương tự. Ngưỡng được chốt từ kiểm tra trực quan trước lúc huấn luyện. Có 3.116 cặp qua bộ lọc, gồm 695 cặp trùng pixel và 2.421 cặp gần trùng. Có 1.122 cặp nối hai thư mục gốc. Không có cặp khác nhãn qua bộ lọc. Có 39 cặp khác nhãn chỉ qua pHash và cần xem như nghi vấn độ tương tự, chưa đủ căn cứ kết luận sai nhãn. Biểu đồ liên hệ và CSV ghi lại các ứng viên bị loại.
+
+Ưu tiên một đại diện từ Testing cho mỗi nhóm liên thông. Loại 1.329 bản sao hoặc ảnh gần trùng khỏi manifest, gồm 126 ảnh Testing. Mỗi nhóm trùng xuất hiện ở một hàng duy nhất, do đó không có cặp được phát hiện nằm ở hai tập sau audit. Tập test dẫn xuất từ Testing và giữ nguyên nguồn ảnh theo lớp. Validation lấy khoảng 15% theo từng lớp từ Training còn lại bằng seed 42.
+
+Archive chỉ gồm ảnh và các thư mục nhãn. Tên ảnh không đi kèm bảng mã bệnh nhân, chỉ định nguồn từng ảnh hoặc thông tin về chuỗi chụp. Phép kiểm tra có thể bỏ sót ảnh xoay, cắt khác, hoặc các lát khác nhau cùng bệnh nhân. Nguồn tổng hợp và quan hệ giữa nguồn với lớp tạo nguy cơ mô hình học đặc điểm định dạng, viền hoặc kiểu chụp.
