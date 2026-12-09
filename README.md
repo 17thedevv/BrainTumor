@@ -103,3 +103,8 @@ Masoud Nickparvar, Brain Tumor MRI Dataset v2, Kaggle. Metadata tải ngày 09/1
 Sartaj Bhuvaji và cộng sự, Brain Tumor Classification (MRI) v3, Kaggle. Metadata ghi MIT. https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri
 
 Nguồn tổng hợp Masoud ghi nhận Figshare, SARTAJ và Br35H. Giữ ghi công nguồn gốc khi dùng dữ liệu. Hồ sơ thu thập lưu số ảnh thực tế và checksum; giấy phép dữ liệu áp dụng riêng với mã nguồn.
+
+## Mã nguồn phân loại CNN
+
+Mã nguồn dự án Custom CNN, ResNet18 và EfficientNet-B0 hiện có trong thư mục [cnn-classification](cnn-classification/README.md). Thư mục này gồm ứng dụng, cấu hình, script tiền xử lý/huấn luyện/đánh giá và hướng dẫn tái lập. Dataset và checkpoint huấn luyện không được đưa vào thư mục này.
+
