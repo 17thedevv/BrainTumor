@@ -107,6 +107,8 @@ def main():
         ax=axes[0], colorbar=False, cmap="Blues",
     )
     axes[0].set_title("Ma trận nhầm lẫn — tập test")
+    axes[0].set_xlabel("Nhãn dự đoán")
+    axes[0].set_ylabel("Nhãn thực tế")
     fpr, tpr, _ = roc_curve(y[test_idx], test_scores)
     axes[1].plot(fpr, tpr, label=f"ROC-AUC = {result['test']['roc_auc']:.3f}")
     axes[1].plot([0, 1], [0, 1], "--", color="gray")

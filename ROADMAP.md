@@ -12,4 +12,4 @@
 | 7. Demo | COMPLETED | Thử tải JPEG và chọn ảnh mẫu trên trình duyệt. Kiểm thử ảnh lỗi, định dạng sai và checkpoint thiếu đạt |
 | 8. Bàn giao | COMPLETED | README, DEFENSE_GUIDE, báo cáo nghiên cứu và 14 kiểm thử đạt |
 | Mở rộng. Thử siêu tham số | COMPLETED | Sáu lượt huấn luyện, báo cáo Validation và checkpoint đã xác thực |
-| Bài thực hành SVM Breast Cancer | COMPLETED | Chọn C=0,1 bằng Validation; checkpoint trước Test; ROC-AUC Test 0,9944; confusion matrix và top 10 đặc trưng |
+| Bài thực hành SVM Breast Cancer | COMPLETED | Chọn C=0,1 bằng Validation; checkpoint trước Test; ROC-AUC Test 0,9944; báo cáo nộp bài DOCX/PDF đã xem lại đủ 3 trang |
