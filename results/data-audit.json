@@ -1,0 +1,30 @@
+{
+  "raw_images": 10464,
+  "raw_counts": {
+    "masoud/glioma": 1800,
+    "masoud/meningioma": 1800,
+    "masoud/notumor": 1800,
+    "masoud/pituitary": 1800,
+    "sartaj/glioma": 926,
+    "sartaj/meningioma": 937,
+    "sartaj/notumor": 500,
+    "sartaj/pituitary": 901
+  },
+  "unique_model_inputs": 7428,
+  "near_pair_edges": 12567,
+  "conflicting_clusters": 27,
+  "quarantined_images": 157,
+  "kept_images": 7311,
+  "kept_clusters": 5192,
+  "kept_counts": {
+    "glioma": 2229,
+    "meningioma": 1659,
+    "notumor": 1661,
+    "pituitary": 1762
+  },
+  "cross_source_clusters": 1913,
+  "archives": {
+    "masoud": "882817250048c78ef7a759cf23e540d7b581f2327b16663c9d3db12f5d2ffdb4",
+    "sartaj": "b97a99ee09daf073bfa3e49a5a09002a582b4ee8478a26d3af3a2c67be62c79c"
+  }
+}

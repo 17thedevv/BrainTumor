@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.zip
+kaggle-clean/
+artifacts/
+*.log
