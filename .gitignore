@@ -2,7 +2,7 @@
 __pycache__/
 *.zip
 kaggle-clean/
-artifacts/
+artifacts/*.joblib
 *.log
 kaggle-clean-backup-*/
 BrainTumor-source.zip

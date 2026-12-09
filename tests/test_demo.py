@@ -15,7 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@unittest.skipUnless((ROOT/'artifacts/demo.joblib').exists(), 'Build demo checkpoint first')
+@unittest.skipUnless((ROOT/'artifacts/demo.npz').exists(), 'Build demo checkpoint first')
 class DemoTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

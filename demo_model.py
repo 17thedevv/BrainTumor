@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import joblib
+import checkpoint
 import numpy as np
 import torch
 from PIL import Image
@@ -43,7 +43,7 @@ def train(manifest, results, output):
                                  epochs=report['epochs'], versions=report['versions'],
                                  evaluation='duplicate clusters disjoint; patient identity unknown'))
     output.parent.mkdir(exist_ok=True, parents=True)
-    joblib.dump(payload, output)
+    checkpoint.save(payload, output)
     print(payload['metadata'])
 
 
@@ -65,6 +65,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('manifest', type=Path)
     parser.add_argument('--results', type=Path, default=Path('results/experiment.json'))
-    parser.add_argument('--out', type=Path, default=Path('artifacts/demo.joblib'))
+    parser.add_argument('--out', type=Path, default=Path('artifacts/demo.npz'))
     args = parser.parse_args()
     train(args.manifest, args.results, args.out)

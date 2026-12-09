@@ -64,12 +64,18 @@ def texture(a):
     return np.concatenate([hog(a, pixels_per_cell=(8, 8), cells_per_block=(2, 2)), *glcm])
 
 
-def representations(x, fixed, y, train, held, seed, epochs, device, return_model=False):
-    torch.manual_seed(seed)
+def build_model(class_count):
     encoder = nn.Sequential(nn.Conv2d(1, 8, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
                             nn.Conv2d(8, 16, 3, padding=1), nn.ReLU(), nn.AdaptiveAvgPool2d((3, 3)),
                             nn.Flatten(), nn.Linear(144, 32), nn.ReLU())
-    model = nn.Sequential(encoder, nn.Linear(32, len(np.unique(y[train])))).to(device)
+    model = nn.Sequential(encoder, nn.Linear(32, class_count))
+    return model
+
+
+def representations(x, fixed, y, train, held, seed, epochs, device, return_model=False):
+    torch.manual_seed(seed)
+    model = build_model(len(np.unique(y[train]))).to(device)
+    encoder = model[0]
     opt = torch.optim.Adam(model.parameters(), lr=0.002)
     rng = np.random.default_rng(seed)
 
