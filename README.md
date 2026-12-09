@@ -14,6 +14,16 @@
 | Lương Văn Vũ | Kiểm thử, đánh giá, viết báo cáo |
 | Lê Trung Kiên | Thu thập và làm sạch dữ liệu |
 
+## Mở tự động trên Windows
+
+Nếu đã giải nén repo hoặc bản demo kèm checkpoint, nhấp đúp `run_demo.bat`. File batch kiểm tra Python 3.12, tạo `.venv`, cài thư viện, chuẩn bị checkpoint khi thiếu và tự mở trình duyệt sau khi backend sẵn sàng. Lần sau dùng lại môi trường và checkpoint.
+
+Nếu chỉ tải một file, dùng `Start_BrainTumor.bat`. Đặt file ở nơi muốn lưu dự án rồi nhấp đúp. Nó tải repo thành thư mục `BrainTumor-main` ngay cạnh file batch. Chạy trực tiếp từ thư mục đã giải nén, tránh chạy bên trong ZIP. Nếu thiếu Python 3.12 x64, cửa sổ chỉ rõ cách cài.
+
+Bản tải repo qua GitHub không kèm checkpoint, nên lượt đầu tải khoảng 250 MB dữ liệu Kaggle và huấn luyện checkpoint fold 0. Bản ZIP demo riêng tư đã kèm checkpoint sẽ bỏ qua bước đó. Thư viện PyTorch còn cần tải riêng. Giữ cửa sổ batch mở khi demo, bấm Ctrl+C để dừng. URL/port thực tế hiện trong cửa sổ. Lỗi cài đặt và chuẩn bị được ghi vào `run-demo.log`.
+
+Batch được soát mã trên Linux; chưa chạy trực tiếp bằng Windows CMD. Nếu phép đối chiếu checkpoint khác giữa hai nền tảng, chương trình dừng và ghi nguyên nhân.
+
 ## Cài trên Windows PowerShell
 
 Dùng Python 3.12 x64. Các phiên bản trong requirements tái lập môi trường Linux CPU đã chạy; chưa xác minh Windows/NVIDIA.
