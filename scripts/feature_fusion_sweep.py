@@ -38,9 +38,12 @@ def resolved_trials(base, plan):
         yield trial_id, config
 
 
-def run_sweep(base_path, plan_path, manifest, output, device):
+def run_sweep(base_path, plan_path, manifest, output, device, *, class_weight_counts=None):
     plan = read_json(plan_path)
-    configs = list(resolved_trials(read_json(base_path), plan))
+    base = read_json(base_path)
+    if class_weight_counts is not None:
+        base["class_weight_counts"] = class_weight_counts
+    configs = list(resolved_trials(base, plan))
     output.mkdir(parents=True, exist_ok=False)
     manifest_hash = sha256(manifest)
     summary = {

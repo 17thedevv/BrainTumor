@@ -69,14 +69,31 @@ def build_encoder(image_size):
     )
 
 
+def fixed_class_counts(config):
+    counts = config.get("class_weight_counts")
+    if counts is None:
+        return None
+    if not isinstance(counts, dict) or set(counts) != set(CLASSES) or any(
+        type(value) is not int or value <= 0 for value in counts.values()
+    ):
+        raise ValueError("Số mẫu tham chiếu phải là số nguyên dương cho cả bốn lớp.")
+    return [counts[label] for label in CLASSES]
+
+
 def train_encoder(images, labels, valid_images, valid_labels, config, trial):
     seed_all(config["seed"])
     device = images.device
     encoder = build_encoder(config["image_size"])
     network = nn.Sequential(encoder, nn.Linear(32, len(CLASSES))).to(device)
     optimizer = torch.optim.Adam(network.parameters(), lr=config["learning_rate"])
-    counts = torch.bincount(labels, minlength=len(CLASSES)).float()
-    weights = len(labels) / (len(CLASSES) * counts) if trial["class_balanced"] else None
+    fixed = fixed_class_counts(config)
+    if fixed is not None:
+        counts = torch.tensor(fixed, device=device, dtype=torch.float32)
+        weights = sum(fixed) / (len(CLASSES) * counts)
+        print(f"{trial['id']} | Trọng số CNN {dict(zip(CLASSES, weights.tolist(), strict=True))}", flush=True)
+    else:
+        counts = torch.bincount(labels, minlength=len(CLASSES)).float()
+        weights = len(labels) / (len(CLASSES) * counts) if trial["class_balanced"] else None
     objective = nn.CrossEntropyLoss(weight=weights)
     validation_target = valid_labels.cpu().numpy()
     generator = torch.Generator().manual_seed(config["seed"])
@@ -111,8 +128,12 @@ def train_encoder(images, labels, valid_images, valid_labels, config, trial):
 def fit_svm(method, trial_id, train, validation, targets, valid_targets, config, output, rows, encoder_path=None):
     candidates = []
     best = best_model = best_prediction = None
+    fixed = fixed_class_counts(config)
+    class_weight = "balanced" if fixed is None else {
+        index: sum(fixed) / (len(CLASSES) * count) for index, count in enumerate(fixed)
+    }
     for c in config["svm_c"]:
-        estimator = make_pipeline(StandardScaler(), SVC(C=c, kernel="linear", class_weight="balanced",
+        estimator = make_pipeline(StandardScaler(), SVC(C=c, kernel="linear", class_weight=class_weight,
                                                          cache_size=512))
         estimator.fit(train, targets)
         predicted = estimator.predict(validation)
