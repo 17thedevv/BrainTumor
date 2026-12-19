@@ -19,3 +19,4 @@
 | Mở rộng. Kiểm tra seed ở ảnh 72 × 72 | COMPLETED | Chạy seed 43 và 44 trong Jupyter, lưu hai log riêng và đối chiếu chênh lệch với seed 42 trên Validation |
 | Mở rộng. Đối chiếu lỗi và độ trễ Feature Fusion | COMPLETED | So sánh dự đoán từng ảnh ở ba seed và đo bốn pipeline trên CPU với cùng mẫu Validation |
 | Dữ liệu. Đối chiếu số ảnh Train | COMPLETED | Giải trình 1.203 ảnh Training bị loại và xác minh manifest thử với 4.121 ảnh Train, cùng Validation và Test |
+| Dữ liệu. Khảo sát nguồn MRI bổ sung | COMPLETED | Rà trùng ảnh Mendeley với bộ gốc và xác minh hai volume T1w Gazi Brains khác nhóm |
