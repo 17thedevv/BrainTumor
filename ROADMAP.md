@@ -21,3 +21,4 @@
 | Dữ liệu. Đối chiếu số ảnh Train | COMPLETED | Giải trình 1.203 ảnh Training bị loại và xác minh manifest thử với 4.121 ảnh Train, cùng Validation và Test |
 | Dữ liệu. Khảo sát nguồn MRI bổ sung | COMPLETED | Rà trùng ảnh Mendeley với bộ gốc và xác minh hai volume T1w Gazi Brains khác nhóm |
 | Dữ liệu. Bổ sung T1w Gazi vào Train | COMPLETED | 758 lát của 100 ca, rà trùng với 7.023 ảnh gốc và đối chiếu từng hàng Validation, Test |
+| Mở rộng. Huấn luyện lại với 4.879 ảnh Train | COMPLETED | Ba seed ở 72 × 72 trong Jupyter, log riêng và bảng đối chiếu với lượt 3.833 ảnh trên cùng Validation |
