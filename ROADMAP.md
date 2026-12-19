@@ -13,3 +13,4 @@
 | 8. Bàn giao | COMPLETED | README, DEFENSE_GUIDE, báo cáo nghiên cứu và 14 kiểm thử đạt |
 | Mở rộng. Thử siêu tham số | COMPLETED | Sáu lượt huấn luyện, báo cáo Validation và checkpoint đã xác thực |
 | Bài thực hành SVM Breast Cancer | COMPLETED | Chọn C=0,1 bằng Validation; checkpoint trước Test; ROC-AUC Test 0,9944; báo cáo nộp bài DOCX/PDF đã xem lại đủ 3 trang |
+| Vận hành. Khôi phục dữ liệu MRI v1 | COMPLETED | Khôi phục 7.023 ảnh từ ZIP đúng SHA-256, đối chiếu 5.694 ảnh theo manifest đã khóa và chạy lại đủ 14 kiểm thử |

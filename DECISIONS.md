@@ -10,3 +10,4 @@
 - Thử thêm learning rate cho cả ba kiến trúc, microbatch cho Custom CNN và weight decay cho hai mô hình chuyển giao. Dùng baseline đã ghi của từng kiến trúc và cố định các thiết lập còn lại.
 - Kết quả siêu tham số được xếp theo macro F1 Validation trong đợt thử. Chênh lệch nhỏ ở ResNet18 và EfficientNet-B0 được báo cáo cùng giới hạn một seed.
 - Bài SVM Breast Cancer là thực nghiệm độc lập, không dùng manifest MRI của ứng dụng. Giữ Test đóng khi chọn C; chọn theo ROC-AUC Validation, hòa thì Accuracy rồi C nhỏ hơn. Sau khi khóa C, fit lại trên Train+Validation và lưu checkpoint trước khi đo Test. Mã hóa lớp ác tính thành positive để tính ROC-AUC.
+- Khi khôi phục dữ liệu MRI v1, dùng ZIP khớp SHA-256 đã ghim và đối chiếu ảnh theo manifest đã khóa. Giữ nguyên định danh ba tập và dùng lại các checkpoint đã xác thực cho kiểm thử hồi quy.
