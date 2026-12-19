@@ -29,3 +29,4 @@
 | Feature Fusion 72 × 72. Chốt theo Validation | COMPLETED | 21 checkpoint đối chiếu trên cùng 676 ảnh. Khóa encoder, SVM, manifest và mã chạy trong `configs/feature_fusion_test_lock.json` |
 | Feature Fusion 72 × 72. Test cuối | COMPLETED | Một lượt Jupyter trên 1.185 ảnh. Đủ log, dự đoán từng ảnh, ma trận CSV/PNG và đối chiếu chỉ số độc lập từ CSV |
 | Feature Fusion 72 × 72. Phân tích lỗi | COMPLETED | Đối chiếu 1.861 dự đoán, phân rã Macro F1 theo lớp, kiểm tra lỗi lặp và đề xuất thử nghiệm từ Validation |
+| Feature Fusion 72 × 72. Tỷ trọng hai khối đặc trưng | COMPLETED | 15 lượt Jupyter trên Train 4.121, đối chiếu Fusion cũ và HOG + GLCM theo ba seed, log và dự đoán riêng từng lượt |
