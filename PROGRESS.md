@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Hoàn tất bộ tài liệu bảo vệ Feature Fusion. Kết quả chính dùng `FF-IMG72-4121-S44`, Accuracy Test 83,04% và Macro F1 Test 82,44% trên 1.185 ảnh. Các kết quả CNN ×4 ở 72 × 72 và 96 × 96 dùng số liệu Validation. Đã đối chiếu chỉ số và ma trận nguồn, kiểm bố cục 4 trang Word và 10 slide PowerPoint. [Báo cáo](reports/final/Bao_cao_MRI_Feature_Fusion.docx) · [Slide](reports/final/Slide_bao_ve_MRI_Feature_Fusion.pptx)
+
 - Chốt `FF-IMG72-4121-S44` theo Macro F1 Validation 90,33%, cao nhất trong 21 checkpoint Feature Fusion 72 × 72 đã đối chiếu. Đã kiểm SHA-256 của encoder, SVM và các manifest. Đã xác nhận từng hàng Validation và Test trùng manifest MRI v1. [Khóa lựa chọn](configs/feature_fusion_test_lock.json)
 - Đã hoàn tất một lượt Test cuối trong Jupyter trên RTX 3050 sau khi nạp checkpoint đã khóa và tái tạo đúng 676/676 dự đoán Validation. Cả 1.185 ảnh Test khớp SHA-256 trong manifest. Dự đoán đúng 984/1.185, Accuracy 83,04%, Macro F1 82,44%. Recall thấp nhất là `meningioma` với 177/291 ảnh đúng (60,82%). Đã tính lại chỉ số và ma trận từ CSV dự đoán. Kiểm thử hồi quy đạt 14/14. Notebook có đầu ra tại `reports/metrics/feature_fusion_test_executed.ipynb`. Log, chỉ số, dự đoán và ma trận CSV/PNG ở `experiments/FEATURE-FUSION-72-TEST/`.
 - Đã đối chiếu 1.861 dự đoán đã lưu và tính lại hai ma trận. `meningioma` đóng góp 4,37 trong 7,89 điểm giảm Macro F1. Trong Validation, 28 ảnh `meningioma` sai ở cả ba seed trên Train 4.121, trong đó 21 ảnh đều nhầm `glioma`. [Phân tích lỗi và hướng cải tiến](docs/FEATURE_FUSION_ERROR_ANALYSIS.md)

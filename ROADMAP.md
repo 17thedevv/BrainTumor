@@ -31,3 +31,4 @@
 | Feature Fusion 72 × 72. Phân tích lỗi | COMPLETED | Đối chiếu 1.861 dự đoán, phân rã Macro F1 theo lớp, kiểm tra lỗi lặp và đề xuất thử nghiệm từ Validation |
 | Feature Fusion 72 × 72. Tỷ trọng hai khối đặc trưng | COMPLETED | 15 lượt Jupyter trên Train 4.121, đối chiếu Fusion cũ và HOG + GLCM theo ba seed, log và dự đoán riêng từng lượt |
 | Feature Fusion CNN ×4. Độ phân giải 96 × 96 | COMPLETED | Ba lượt Jupyter, đối chiếu 2.028 cặp dự đoán Validation với 72 × 72, phân tích lỗi `meningioma` → `glioma` |
+| Feature Fusion. Chốt báo cáo và slide | COMPLETED | Báo cáo Word và 10 slide bảo vệ trong `reports/final/`. Đối chiếu số liệu với kết quả đã khóa và kiểm bố cục trong Word, PowerPoint |
