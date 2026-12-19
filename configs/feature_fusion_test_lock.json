@@ -1,0 +1,153 @@
+{
+  "locked_at": "2026-12-20T01:09:40.295509+07:00",
+  "rule": "Macro F1 cao nhất trong các checkpoint Feature Fusion 72 × 72 trên cùng Validation. Khi bằng điểm ưu tiên ID rồi đường dẫn theo thứ tự từ điển.",
+  "selected": "FF-IMG72-4121-S44",
+  "seed": 44,
+  "epochs": 12,
+  "train_images": 4121,
+  "validation_images": 676,
+  "validation_macro_f1": 0.903312652608474,
+  "svm_c": 0.1,
+  "training_manifest": "data/manifests/split_train_group_variants_20261219_230630.csv",
+  "validation_report": "experiments/FEATURE-FUSION-4121-72-SEEDS-20261220_000712_138565/FF-IMG72-4121-S44/run/validation.json",
+  "candidates": [
+    {
+      "id": "FF-IMG72-4121-S44",
+      "macro_f1": 0.903312652608474,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-4121-72-SEEDS-20261220_000712_138565/FF-IMG72-4121-S44/run/validation.json"
+    },
+    {
+      "id": "FF-IMG72-S44",
+      "macro_f1": 0.8997536180701553,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-72-SEEDS-20261219_205314_526202/FF-IMG72-S44/run/validation.json"
+    },
+    {
+      "id": "FF-IMG72",
+      "macro_f1": 0.893540617398896,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-SWEEP-20261219_195402_572540/FF-IMG72/run/validation.json"
+    },
+    {
+      "id": "FF-IMG72-GAZI-W4121-S42",
+      "macro_f1": 0.8923886072642228,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-GAZI-W4121-72-SEEDS-20261220_001852_415913/FF-IMG72-GAZI-W4121-S42/run/validation.json"
+    },
+    {
+      "id": "FF-W4121-CNN-S42",
+      "macro_f1": 0.8923886072642228,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-WEIGHT-ABLATION-20261220_003646_774553/FF-W4121-CNN-S42/validation.json"
+    },
+    {
+      "id": "FF-IMG72-4121-S43",
+      "macro_f1": 0.8923272779658109,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-4121-72-SEEDS-20261220_000712_138565/FF-IMG72-4121-S43/run/validation.json"
+    },
+    {
+      "id": "FF-IMG72-S43",
+      "macro_f1": 0.8921915553104299,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-72-SEEDS-20261219_205314_526202/FF-IMG72-S43/run/validation.json"
+    },
+    {
+      "id": "FF-IMG72-GAZI-S44",
+      "macro_f1": 0.8852436774068234,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-GAZI-72-SEEDS-20261219_235644_606869/FF-IMG72-GAZI-S44/run/validation.json"
+    },
+    {
+      "id": "FF-W4121-SVM-S44",
+      "macro_f1": 0.8852436774068234,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-WEIGHT-ABLATION-20261220_003646_774553/FF-W4121-SVM-S44/validation.json"
+    },
+    {
+      "id": "FF-IMG72-4121-S42",
+      "macro_f1": 0.8843580908706028,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-4121-72-SEEDS-20261220_000712_138565/FF-IMG72-4121-S42/run/validation.json"
+    },
+    {
+      "id": "FF-GAZI-HALF-S44",
+      "macro_f1": 0.8830252590830638,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-GAZI-HALF-20261220_005322_081377/FF-GAZI-HALF-S44/run/validation.json"
+    },
+    {
+      "id": "FF-IMG72-GAZI-S43",
+      "macro_f1": 0.8786336268482109,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-GAZI-72-SEEDS-20261219_235644_606869/FF-IMG72-GAZI-S43/run/validation.json"
+    },
+    {
+      "id": "FF-W4121-SVM-S43",
+      "macro_f1": 0.8786336268482109,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-WEIGHT-ABLATION-20261220_003646_774553/FF-W4121-SVM-S43/validation.json"
+    },
+    {
+      "id": "FF-GAZI-HALF-S43",
+      "macro_f1": 0.8776505433035906,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-GAZI-HALF-20261220_005322_081377/FF-GAZI-HALF-S43/run/validation.json"
+    },
+    {
+      "id": "FF-IMG72-GAZI-W4121-S43",
+      "macro_f1": 0.877171209473248,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-GAZI-W4121-72-SEEDS-20261220_001852_415913/FF-IMG72-GAZI-W4121-S43/run/validation.json"
+    },
+    {
+      "id": "FF-W4121-CNN-S43",
+      "macro_f1": 0.877171209473248,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-WEIGHT-ABLATION-20261220_003646_774553/FF-W4121-CNN-S43/validation.json"
+    },
+    {
+      "id": "FF-IMG72-GAZI-W4121-S44",
+      "macro_f1": 0.8771147501918145,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-GAZI-W4121-72-SEEDS-20261220_001852_415913/FF-IMG72-GAZI-W4121-S44/run/validation.json"
+    },
+    {
+      "id": "FF-W4121-CNN-S44",
+      "macro_f1": 0.8771147501918145,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-WEIGHT-ABLATION-20261220_003646_774553/FF-W4121-CNN-S44/validation.json"
+    },
+    {
+      "id": "FF-GAZI-HALF-S42",
+      "macro_f1": 0.8765138494069803,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-GAZI-HALF-20261220_005322_081377/FF-GAZI-HALF-S42/run/validation.json"
+    },
+    {
+      "id": "FF-IMG72-GAZI-S42",
+      "macro_f1": 0.8760113385125596,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-GAZI-72-SEEDS-20261219_235644_606869/FF-IMG72-GAZI-S42/run/validation.json"
+    },
+    {
+      "id": "FF-W4121-SVM-S42",
+      "macro_f1": 0.8760113385125596,
+      "c": 0.1,
+      "validation_report": "experiments/FEATURE-FUSION-WEIGHT-ABLATION-20261220_003646_774553/FF-W4121-SVM-S42/validation.json"
+    }
+  ],
+  "sha256": {
+    "data/manifests/split.csv": "c8ec92eba7957819ef163f9ad8b73e72ac0a14fd1a666e4284ba26b2061f170c",
+    "data/manifests/split_train_group_variants_20261219_230630.csv": "7c5961bcf2bff1f3dee5c58198bfe17395a8a75ea24b2c4b7e5d3e950a4d3514",
+    "experiments/FEATURE-FUSION-4121-72-SEEDS-20261220_000712_138565/FF-IMG72-4121-S44/run/validation.json": "f4f1883bfc9945d3ce1d10eeb11fa5cb5e9f490284d0c8c529970793a37efad4",
+    "experiments/FEATURE-FUSION-4121-72-SEEDS-20261220_000712_138565/FF-IMG72-4121-S44/run/FF-IMG72-4121-S44.pt": "f605578791aa4ee349ca38da53162e3662792000941c3c0ce8c26f20c5ae3f10",
+    "experiments/FEATURE-FUSION-4121-72-SEEDS-20261220_000712_138565/FF-IMG72-4121-S44/run/fusion-FF-IMG72-4121-S44.joblib": "2f5b78075600f3ac31948d137a369235ebba20ac87602b9f516950b917ac1043",
+    "experiments/FEATURE-FUSION-4121-72-SEEDS-20261220_000712_138565/FF-IMG72-4121-S44/run/fusion-FF-IMG72-4121-S44-validation.csv": "150481517f138c1cccedba03964b21fe784a112d4346c089987d250c8c7eb7ed",
+    "notebooks/feature_fusion_test.ipynb": "a2e4d534cf1cef4f95058b68edaf69d0e3aef8047c3ab688898109e1a82cd777",
+    "scripts/feature_fusion_test.py": "85785132cda42089ec239934df1216cb3f70091fa07b1d447dd9cb6543d3ace9",
+    "src/feature_fusion.py": "fe591af817dfa4ed15f722707d9655f248b4a82081802132ec493eb920365251",
+    "src/data.py": "d888a9cbc6734af69a1562e6dfbe6969af0a6b3ed5fc222f0bdd4e6f3ea1e83a"
+  }
+}
