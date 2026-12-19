@@ -16,3 +16,4 @@
 | Vận hành. Khôi phục dữ liệu MRI v1 | COMPLETED | Khôi phục 7.023 ảnh từ ZIP đúng SHA-256, đối chiếu 5.694 ảnh theo manifest đã khóa và chạy lại đủ 14 kiểm thử |
 | Mở rộng. Feature Fusion trong Jupyter | COMPLETED | Bảy cấu hình nhánh trên Validation, notebook đã chạy bằng CUDA, checkpoint và dự đoán từng ảnh |
 | Mở rộng. So sánh siêu tham số Feature Fusion | COMPLETED | Một đối chứng và sáu biến thể trong Jupyter, bảy log, 21 bộ dự đoán Validation và bảng so sánh |
+| Mở rộng. Kiểm tra seed ở ảnh 72 × 72 | COMPLETED | Chạy seed 43 và 44 trong Jupyter, lưu hai log riêng và đối chiếu chênh lệch với seed 42 trên Validation |
