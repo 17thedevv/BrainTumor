@@ -18,3 +18,4 @@
 | Mở rộng. So sánh siêu tham số Feature Fusion | COMPLETED | Một đối chứng và sáu biến thể trong Jupyter, bảy log, 21 bộ dự đoán Validation và bảng so sánh |
 | Mở rộng. Kiểm tra seed ở ảnh 72 × 72 | COMPLETED | Chạy seed 43 và 44 trong Jupyter, lưu hai log riêng và đối chiếu chênh lệch với seed 42 trên Validation |
 | Mở rộng. Đối chiếu lỗi và độ trễ Feature Fusion | COMPLETED | So sánh dự đoán từng ảnh ở ba seed và đo bốn pipeline trên CPU với cùng mẫu Validation |
+| Dữ liệu. Đối chiếu số ảnh Train | COMPLETED | Giải trình 1.203 ảnh Training bị loại và xác minh manifest thử với 4.121 ảnh Train, cùng Validation và Test |
