@@ -42,3 +42,7 @@ Chọn checkpoint Feature Fusion 72 × 72 có Macro F1 cao nhất trên 676 ản
 ### Tỷ trọng đặc trưng trước SVM
 
 Giữ Train 4.121 ảnh, 676 ảnh Validation, kích thước 72 × 72 và encoder tương ứng seed 42, 43, 44. Với từng seed, chuẩn hóa đặc trưng ghép bằng thống kê Train, giữ hệ số khối HOG + GLCM bằng 1 và thử hệ số khối CNN embedding 0,5, 1, 2, 4 và 8. Nhân hệ số sau `StandardScaler` để giữ tác động của hệ số. Fit SVC kernel tuyến tính, C = 0,1 và giữ chính sách cân bằng lớp của bản Fusion cũ. Đối chiếu dự đoán từng ảnh với Fusion cũ và HOG + GLCM trên Validation. Lượt hệ số 1 phải tái tạo dự đoán Fusion cũ. Báo cáo Macro F1 và F1, precision, recall của `meningioma` theo seed và trung bình. Giữ SHA-256 của khóa và kết quả Test đã lưu. [Notebook](notebooks/feature_fusion_block_weights.ipynb)
+
+### Độ phân giải 96 × 96 với CNN ×4
+
+Huấn luyện lại encoder ở 96 × 96, giữ Train 4.121 ảnh, chính sách cân bằng lớp, 12 epoch, batch 64 và seed 42, 43, 44. Tính HOG + GLCM ở cùng độ phân giải. Giữ luật chia ô của HOG và giữ lưới pooling CNN 3 × 3 theo kích thước đầu vào. Chuẩn hóa bằng thống kê Train, nhân CNN ×4 và giữ HOG + GLCM ×1 trước SVC tuyến tính C = 0,1. Đối chiếu từng ảnh Validation với bản 72 × 72 CNN ×4 cùng seed. Báo cáo Macro F1, F1 và recall `meningioma`, số lượt nhầm sang `glioma` còn lặp, sửa được, chuyển sang lỗi khác và phát sinh. Giữ SHA-256 của khóa và kết quả Test đã lưu. [Notebook](notebooks/feature_fusion_96_cnn4.ipynb)

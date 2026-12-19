@@ -28,6 +28,15 @@ PREDICTION_FIELDS = ("path", "label", "prediction")
 SCORE_FIELDS = ("macro_f1", "meningioma_f1", "meningioma_recall", "meningioma_precision")
 
 
+def weighted_fusion_pipeline(reference, texture_width, feature_width, cnn_weight):
+    blocks = ColumnTransformer(
+        [("texture", "passthrough", slice(0, texture_width)),
+         ("cnn", "passthrough", slice(texture_width, feature_width))],
+        transformer_weights={"cnn": cnn_weight},
+    )
+    return make_pipeline(clone(reference[0]), blocks, clone(reference[-1]))
+
+
 def measure(truth, prediction):
     matrix = confusion_matrix(truth, prediction, labels=LABEL_IDS)
     glioma = CLASSES.index("glioma")
@@ -135,12 +144,7 @@ def run_block_weights(manifest, reference_root, output):
                               flush=True)
                         print(f"Manifest {manifest_hash} | encoder {old_fusion['encoder_sha256']}")
                         print(f"Đã tái tạo {len(valid_rows)}/{len(valid_rows)} dự đoán cho mỗi đối chứng.", flush=True)
-                        blocks = ColumnTransformer(
-                            [("texture", "passthrough", slice(0, texture_width)),
-                             ("cnn", "passthrough", slice(texture_width, train_features.shape[1]))],
-                            transformer_weights={"cnn": weight},
-                        )
-                        pipeline = make_pipeline(clone(old_model[0]), blocks, clone(old_model[-1]))
+                        pipeline = weighted_fusion_pipeline(old_model, texture_width, train_features.shape[1], weight)
                         pipeline.fit(train_features, train_labels)
                         prediction = pipeline.predict(valid_features)
                         if weight == 1 and not np.array_equal(prediction, references["fusion_old"]):
