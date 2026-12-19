@@ -2,6 +2,7 @@
 
 - Chốt `FF-IMG72-4121-S44` theo Macro F1 Validation 90,33%, cao nhất trong 21 checkpoint Feature Fusion 72 × 72 đã đối chiếu. Đã kiểm SHA-256 của encoder, SVM và các manifest. Đã xác nhận từng hàng Validation và Test trùng manifest MRI v1. [Khóa lựa chọn](configs/feature_fusion_test_lock.json)
 - Đã hoàn tất một lượt Test cuối trong Jupyter trên RTX 3050 sau khi nạp checkpoint đã khóa và tái tạo đúng 676/676 dự đoán Validation. Cả 1.185 ảnh Test khớp SHA-256 trong manifest. Dự đoán đúng 984/1.185, Accuracy 83,04%, Macro F1 82,44%. Recall thấp nhất là `meningioma` với 177/291 ảnh đúng (60,82%). Đã tính lại chỉ số và ma trận từ CSV dự đoán. Kiểm thử hồi quy đạt 14/14. Notebook có đầu ra tại `reports/metrics/feature_fusion_test_executed.ipynb`. Log, chỉ số, dự đoán và ma trận CSV/PNG ở `experiments/FEATURE-FUSION-72-TEST/`.
+- Đã đối chiếu 1.861 dự đoán đã lưu và tính lại hai ma trận. `meningioma` đóng góp 4,37 trong 7,89 điểm giảm Macro F1. Trong Validation, 28 ảnh `meningioma` sai ở cả ba seed trên Train 4.121, trong đó 21 ảnh đều nhầm `glioma`. [Phân tích lỗi và hướng cải tiến](docs/FEATURE_FUSION_ERROR_ANALYSIS.md)
 
 - Windows build 26200, Python 3.13.3, PyTorch 2.7.1 CUDA 12.6. GPU RTX 3050 Laptop 4.096 MiB, driver 610.88, CPU i5-12450H, RAM 16 GB. Phép nhân ma trận trên CUDA trả về đúng kết quả. `uv pip check` đạt.
 - 7.023 ảnh Kaggle phiên bản 1. Sau audit, Train 3.833 ảnh, Validation 676 ảnh, Test 1.185 ảnh. Manifest SHA-256 `c8ec92eba7957819ef163f9ad8b73e72ac0a14fd1a666e4284ba26b2061f170c`. Không có mã bệnh nhân.
