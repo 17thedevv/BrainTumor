@@ -1,0 +1,8 @@
+{
+  "reference": "FF-IMG72-4121-S42",
+  "trials": [
+    {"id": "FF-IMG72-4121-S42", "image_size": 72, "seed": 42},
+    {"id": "FF-IMG72-4121-S43", "image_size": 72, "seed": 43},
+    {"id": "FF-IMG72-4121-S44", "image_size": 72, "seed": 44}
+  ]
+}
