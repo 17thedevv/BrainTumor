@@ -69,9 +69,14 @@ def build_encoder(image_size):
     )
 
 
-def fixed_class_counts(config):
+def fixed_class_counts(config, stage=None):
     counts = config.get("class_weight_counts")
     if counts is None:
+        return None
+    scope = config.get("class_weight_scope", "both")
+    if scope not in ("both", "cnn", "svm"):
+        raise ValueError("Phạm vi trọng số cố định phải là both, cnn hoặc svm.")
+    if stage is not None and scope not in ("both", stage):
         return None
     if not isinstance(counts, dict) or set(counts) != set(CLASSES) or any(
         type(value) is not int or value <= 0 for value in counts.values()
@@ -86,7 +91,7 @@ def train_encoder(images, labels, valid_images, valid_labels, config, trial):
     encoder = build_encoder(config["image_size"])
     network = nn.Sequential(encoder, nn.Linear(32, len(CLASSES))).to(device)
     optimizer = torch.optim.Adam(network.parameters(), lr=config["learning_rate"])
-    fixed = fixed_class_counts(config)
+    fixed = fixed_class_counts(config, "cnn")
     if fixed is not None:
         counts = torch.tensor(fixed, device=device, dtype=torch.float32)
         weights = sum(fixed) / (len(CLASSES) * counts)
@@ -128,7 +133,7 @@ def train_encoder(images, labels, valid_images, valid_labels, config, trial):
 def fit_svm(method, trial_id, train, validation, targets, valid_targets, config, output, rows, encoder_path=None):
     candidates = []
     best = best_model = best_prediction = None
-    fixed = fixed_class_counts(config)
+    fixed = fixed_class_counts(config, "svm")
     class_weight = "balanced" if fixed is None else {
         index: sum(fixed) / (len(CLASSES) * count) for index, count in enumerate(fixed)
     }

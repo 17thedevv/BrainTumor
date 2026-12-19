@@ -25,3 +25,4 @@
 | Mở rộng. Đối chiếu ba tập Train | COMPLETED | Train trung gian 4.121 ảnh chạy đủ ba seed và so hai bước bổ sung trên cùng Validation |
 | Mở rộng. Cố định trọng số lớp nguồn 4.121 | COMPLETED | Ba seed trên Train 4.879 ảnh, xác minh trọng số CNN và SVM, đối chiếu cùng Validation |
 | Mở rộng. Tách trọng số CNN và SVM | COMPLETED | Sáu lượt SVM dùng encoder đã xác thực, sáu log và đối chiếu bốn cấu hình trên cùng Validation |
+| Mở rộng. Một nửa số ca Gazi | COMPLETED | 50 ca, ba seed trên Train 4.502 ảnh và đối chiếu cùng Validation với Train 4.121 và 4.879 |
