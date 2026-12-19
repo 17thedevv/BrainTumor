@@ -142,7 +142,24 @@ def fit_svm(method, trial_id, train, validation, targets, valid_targets, config,
     }
 
 
-def run_validation(config, manifest, output, device):
+def prepare_validation_inputs(manifest, size):
+    train_rows = read_manifest(manifest, "train")
+    valid_rows = read_manifest(manifest, "validation")
+    train_groups = {row["group_id"] for row in train_rows}
+    if train_groups.intersection(row["group_id"] for row in valid_rows):
+        raise ValueError("Trùng cụm giữa Train và Validation.")
+
+    train_images, train_labels = load_split(train_rows, size)
+    valid_images, valid_labels = load_split(valid_rows, size)
+    train_inputs = {image.tobytes() for image in train_images}
+    if any(image.tobytes() in train_inputs for image in valid_images):
+        raise ValueError(f"Trùng đầu vào {size} × {size} giữa Train và Validation.")
+    train_texture = texture_features(train_images)
+    valid_texture = texture_features(valid_images)
+    return train_images, train_labels, train_texture, valid_images, valid_labels, valid_texture, valid_rows
+
+
+def run_validation(config, manifest, output, device, input_cache=None):
     """Huấn luyện ba nhánh và ghi kết quả Validation vào một thư mục chạy mới."""
     started = time.perf_counter()
     device = torch.device(device)
@@ -152,22 +169,16 @@ def run_validation(config, manifest, output, device):
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / "config.json", config)
     manifest_hash = sha256(manifest)
-    train_rows = read_manifest(manifest, "train")
-    valid_rows = read_manifest(manifest, "validation")
-    train_groups = {row["group_id"] for row in train_rows}
-    if train_groups.intersection(row["group_id"] for row in valid_rows):
-        raise ValueError("Trùng cụm giữa Train và Validation.")
-
     size = config["image_size"]
-    train_images, train_labels = load_split(train_rows, size)
-    valid_images, valid_labels = load_split(valid_rows, size)
-    train_inputs = {image.tobytes() for image in train_images}
-    if any(image.tobytes() in train_inputs for image in valid_images):
-        raise ValueError(f"Trùng đầu vào {size} × {size} giữa Train và Validation.")
-    del train_inputs
-    print(f"{device} | Train {len(train_rows)} | Validation {len(valid_rows)} | ảnh {size} × {size}", flush=True)
-    train_texture = texture_features(train_images)
-    valid_texture = texture_features(valid_images)
+    cache = {} if input_cache is None else input_cache
+    cache_key = manifest_hash, size
+    if cache_key not in cache:
+        print(f"Chuẩn bị ảnh {size} × {size} và trích HOG + GLCM.", flush=True)
+        cache[cache_key] = prepare_validation_inputs(manifest, size)
+    else:
+        print(f"Dùng lại đặc trưng đầu vào {size} × {size} trong bộ nhớ.", flush=True)
+    train_images, train_labels, train_texture, valid_images, valid_labels, valid_texture, valid_rows = cache[cache_key]
+    print(f"{device} | Train {len(train_labels)} | Validation {len(valid_labels)} | ảnh {size} × {size}", flush=True)
     fixed_inputs = config, output, valid_rows
     results = [fit_svm("texture", "HOG-GLCM", train_texture, valid_texture,
                        train_labels, valid_labels, *fixed_inputs)]
@@ -199,7 +210,7 @@ def run_validation(config, manifest, output, device):
         raise RuntimeError("Manifest đã thay đổi trong lúc huấn luyện.")
     report = {
         "manifest_sha256": manifest_hash, "module_sha256": sha256(__file__), "config": config,
-        "classes": CLASSES, "train_images": len(train_rows), "validation_images": len(valid_rows),
+        "classes": CLASSES, "train_images": len(train_labels), "validation_images": len(valid_rows),
         "device": str(device), "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
         "python": platform.python_version(),
         "libraries": {name: version(name) for name in ("torch", "scikit-image", "scikit-learn", "numpy", "Pillow")},

@@ -58,6 +58,8 @@ uv pip install --python .venv/Scripts/python.exe -r notebooks/requirements.txt
 
 Chọn kernel Python của `.venv` rồi dùng **Run All Cells**. Notebook so sánh HOG + GLCM, CNN embedding và đặc trưng ghép trên Validation. Mỗi lượt lưu cấu hình, lịch sử huấn luyện, chỉ số, dự đoán và mô hình vào một thư mục mới trong `experiments/`. [Notebook Feature Fusion](notebooks/feature_fusion.ipynb) · [Cấu hình huấn luyện](configs/feature_fusion.json)
 
+Để so sánh nhiều cấu hình, mở [notebook thử siêu tham số](notebooks/feature_fusion_sweep.ipynb). Dùng [kế hoạch thí nghiệm](configs/feature_fusion_sweep.json) để chọn số epoch, learning rate, cỡ ảnh và seed. Trong `experiments/FEATURE-FUSION-SWEEP-*/`, mỗi ID có `train.log` và thư mục `run/` chứa cấu hình, lịch sử theo epoch, chỉ số, checkpoint và dự đoán. Bảng `comparison.csv` cập nhật sau từng lượt.
+
 ## Tệp bàn giao
 
 | Nội dung | Vị trí |

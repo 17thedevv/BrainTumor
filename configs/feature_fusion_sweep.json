@@ -1,0 +1,12 @@
+{
+  "reference": "FF-REF",
+  "trials": [
+    {"id": "FF-REF"},
+    {"id": "FF-E08", "epochs": 8},
+    {"id": "FF-E24", "epochs": 24},
+    {"id": "FF-LR001", "learning_rate": 0.001},
+    {"id": "FF-LR004", "learning_rate": 0.004},
+    {"id": "FF-IMG72", "image_size": 72},
+    {"id": "FF-SEED43", "seed": 43}
+  ]
+}
