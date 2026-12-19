@@ -12,3 +12,11 @@ Cấu hình chốt trước huấn luyện là 10 epoch cho EXP-01 và 8 epoch c
 Phân tích bổ sung chỉ dùng Validation. EXP-02 là đối chứng cố định cho hai biến thể tắt augmentation và đóng băng toàn bộ backbone. Lặp lại mô hình được chọn ở seed 43 trên cùng manifest để so với seed 42. Các biến thể giữ ngân sách epoch, quy tắc chọn checkpoint và các thiết lập khác của đối chứng. Kết quả bổ sung không thay đổi mô hình đã khóa cho Test và demo.
 
 Đợt thử siêu tham số dùng sáu cấu hình trong `configs/tuning.json`, hai biến thể cho mỗi kiến trúc. So sánh mỗi biến thể với lượt chính của kiến trúc đó bằng macro F1 tối đa trên cùng Validation. Các lượt giữ seed 42, augmentation, batch hiệu dụng 32 và giới hạn epoch của đối chứng. Ở các mô hình chuyển giao, biến thể learning rate nhân cùng một hệ số cho head và khối tinh chỉnh. Nếu macro F1 bằng nhau, giữ đối chứng trước rồi dùng thứ tự trong kế hoạch. Kết quả ở `reports/metrics/hyperparameter_tuning.json`.
+
+## Feature Fusion với dữ liệu MRI v1
+
+Ba nhánh HOG + GLCM, CNN embedding 32 chiều và đặc trưng ghép dùng cùng 3.833 ảnh Train và 676 ảnh Validation theo manifest MRI v1 đã khóa. Tiền xử lý giữ tỷ lệ ảnh trong khung 48 × 48, chuyển ảnh xám và co giãn cường độ theo từng ảnh. Chương trình đối chiếu cụm trùng và đầu vào đã tiền xử lý khi so sánh Train với Validation.
+
+CNN hai tầng học từ đầu với Adam, learning rate 0,002 và seed 42. So sánh checkpoint ở 2 epoch, 12 epoch và 12 epoch dùng trọng số nghịch tần suất lớp. Mọi nhánh dùng SVC với kernel tuyến tính và trọng số lớp, thử C lần lượt 0,1, 1 và 10. Scaler, CNN và SVM được fit trên Train. Chọn C và biến thể CNN theo Macro F1 Validation, giữ phương án chạy trước khi bằng điểm. Notebook lưu recall từng lớp, ma trận nhầm lẫn và dự đoán Validation để đối chiếu. Test dành cho lượt đánh giá sau khi chốt cấu hình cuối.
+
+Lượt MRI v1 dùng manifest của workspace để so sánh các biến thể trong cùng điều kiện. Lượt thăm dò trước của nhóm dùng Masoud v2 và SARTAJ v3 với đánh giá chéo theo cụm, nên số điểm của hai lượt dành cho hai thiết kế đánh giá riêng.

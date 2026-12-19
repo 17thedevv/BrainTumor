@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "image_size": 48,
+  "batch_size": 64,
+  "learning_rate": 0.002,
+  "svm_c": [0.1, 1.0, 10.0],
+  "cnn_trials": [
+    {"id": "CNN-02", "epochs": 2, "class_balanced": false},
+    {"id": "CNN-12", "epochs": 12, "class_balanced": false},
+    {"id": "CNN-12-BAL", "epochs": 12, "class_balanced": true}
+  ]
+}

@@ -47,6 +47,17 @@ Có thể dùng `--device cpu --workers 0` khi huấn luyện trên CPU. Để t
 
 Sau lượt chính và bước khóa lựa chọn, chạy `.venv/Scripts/python.exe -X utf8 -m scripts.tune --device cuda --workers 2` để tái lập sáu lượt thử siêu tham số trên Validation. Lệnh tiếp tục từ checkpoint khi bị gián đoạn. Kết quả và đường dẫn checkpoint được ghi tại `reports/metrics/hyperparameter_tuning.json`.
 
+## Huấn luyện Feature Fusion bằng Jupyter
+
+Cài thêm thư viện notebook vào môi trường `.venv` đã có PyTorch và các gói của dự án. Chạy từ thư mục gốc.
+
+```powershell
+uv pip install --python .venv/Scripts/python.exe -r notebooks/requirements.txt
+.venv/Scripts/python.exe -m jupyterlab notebooks/feature_fusion.ipynb
+```
+
+Chọn kernel Python của `.venv` rồi dùng **Run All Cells**. Notebook so sánh HOG + GLCM, CNN embedding và đặc trưng ghép trên Validation. Mỗi lượt lưu cấu hình, lịch sử huấn luyện, chỉ số, dự đoán và mô hình vào một thư mục mới trong `experiments/`. [Notebook Feature Fusion](notebooks/feature_fusion.ipynb) · [Cấu hình huấn luyện](configs/feature_fusion.json)
+
 ## Tệp bàn giao
 
 | Nội dung | Vị trí |

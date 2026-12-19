@@ -14,3 +14,4 @@
 | Mở rộng. Thử siêu tham số | COMPLETED | Sáu lượt huấn luyện, báo cáo Validation và checkpoint đã xác thực |
 | Bài thực hành SVM Breast Cancer | COMPLETED | Chọn C=0,1 bằng Validation; checkpoint trước Test; ROC-AUC Test 0,9944; báo cáo nộp bài DOCX/PDF đã xem lại đủ 3 trang |
 | Vận hành. Khôi phục dữ liệu MRI v1 | COMPLETED | Khôi phục 7.023 ảnh từ ZIP đúng SHA-256, đối chiếu 5.694 ảnh theo manifest đã khóa và chạy lại đủ 14 kiểm thử |
+| Mở rộng. Feature Fusion trong Jupyter | COMPLETED | Bảy cấu hình nhánh trên Validation, notebook đã chạy bằng CUDA, checkpoint và dự đoán từng ảnh |
