@@ -20,3 +20,4 @@
 | Mở rộng. Đối chiếu lỗi và độ trễ Feature Fusion | COMPLETED | So sánh dự đoán từng ảnh ở ba seed và đo bốn pipeline trên CPU với cùng mẫu Validation |
 | Dữ liệu. Đối chiếu số ảnh Train | COMPLETED | Giải trình 1.203 ảnh Training bị loại và xác minh manifest thử với 4.121 ảnh Train, cùng Validation và Test |
 | Dữ liệu. Khảo sát nguồn MRI bổ sung | COMPLETED | Rà trùng ảnh Mendeley với bộ gốc và xác minh hai volume T1w Gazi Brains khác nhóm |
+| Dữ liệu. Bổ sung T1w Gazi vào Train | COMPLETED | 758 lát của 100 ca, rà trùng với 7.023 ảnh gốc và đối chiếu từng hàng Validation, Test |

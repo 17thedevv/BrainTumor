@@ -60,6 +60,8 @@ Chọn kernel Python của `.venv` rồi dùng **Run All Cells**. Notebook so s�
 
 Để so sánh nhiều cấu hình, mở [notebook thử siêu tham số](notebooks/feature_fusion_sweep.ipynb). Dùng [kế hoạch thí nghiệm](configs/feature_fusion_sweep.json) để chọn số epoch, learning rate, cỡ ảnh và seed. Trong `experiments/FEATURE-FUSION-SWEEP-*/`, mỗi ID có `train.log` và thư mục `run/` chứa cấu hình, lịch sử theo epoch, chỉ số, checkpoint và dự đoán. Bảng `comparison.csv` cập nhật sau từng lượt.
 
+Để chuẩn bị dữ liệu Gazi, cài `uv pip install --python .venv/Scripts/python.exe -r requirements-gazi.txt`, rồi chạy `python -m scripts.download_gazi` và `python -m scripts.prepare_gazi --help` bằng Python của `.venv`. Trong notebook, gán `MANIFEST` thành đường dẫn manifest mở rộng do bước chuẩn bị tạo. Dùng cùng tệp đó cho cả ba nhánh và chọn cấu hình trên Validation. [Quy trình trích lát và rà trùng](docs/DATASET.md)
+
 ## Tệp bàn giao
 
 | Nội dung | Vị trí |
