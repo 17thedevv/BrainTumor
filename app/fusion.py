@@ -7,6 +7,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app.fusion_steps import processing_steps
 from src.common import CLASSES, DATA, LABELS, ROOT, read_json, read_manifest, sample_rows, sha256
 from src.fusion_inference import LOCK, FusionPredictor, locked_selection
 from src.inference import decode_image
@@ -194,6 +195,9 @@ def prediction_panel(selection):
                 result["image"], width=192, clamp=True,
                 caption=f"Ảnh xám đưa vào mô hình · {selection.size} × {selection.size} px",
             )
+
+    if st.toggle("Xem từng bước xử lý ảnh", key="show_fusion_steps"):
+        processing_steps(result, predictor)
 
 
 def evaluation_panel(selection):

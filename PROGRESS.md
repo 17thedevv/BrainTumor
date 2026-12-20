@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Đã bổ sung mục xem từng bước xử lý trên web Feature Fusion. Đối chiếu 676 dự đoán Validation và tổng phiếu SVM, gồm 12 trường hợp đồng phiếu. Kiểm đủ tám ma trận GLCM trên một ảnh mỗi lớp, xác nhận khóa và kết quả Test đã lưu khớp SHA-256. Trình duyệt đã kiểm năm bước, đổi khoảng cách và góc GLCM, ảnh tải lên và giao diện điện thoại. Kiểm thử hồi quy đạt 16/16. Log tại `reports/metrics/fusion_web_steps_trace.log`, `fusion_web_steps_browser_final.log` và `fusion_web_steps_pytest.log`.
+
 - Đã thêm phản hồi trực quan khi web Feature Fusion dự đoán. Chrome ghi nhận hiệu ứng hiện nhãn và ảnh xem trước. Đã kiểm chuyển trạng thái khi tải JPEG, bỏ kết quả cũ khi gặp tệp lỗi và tắt chuyển động theo tùy chọn thiết bị. Kiểm thử đạt 16/16. Log tại `reports/metrics/fusion_web_motion_browser.log` và `fusion_web_motion_pytest.log`.
 
 - Đã chạy web Feature Fusion từ `app/fusion.py` trên máy cục bộ. CPU tái tạo đúng pixel tiền xử lý và nhãn dự đoán của 676/676 ảnh Validation. Đã kiểm trình duyệt trên máy tính và bố cục điện thoại, chọn ảnh mẫu, tải JPEG, từ chối PNG lỗi và đọc chỉ số Test đã lưu. Kiểm thử hồi quy đạt 16/16. Bằng chứng trong `reports/metrics/fusion_web_validation_parity.json`, `fusion_web_browser.log` và `fusion_web_pytest.log`.

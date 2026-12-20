@@ -33,15 +33,25 @@ def test_locked_fusion_demo_matches_saved_validation():
     threads = torch.get_num_threads()
     try:
         torch.set_num_threads(2)
-        result = FusionPredictor(selection).predict(decode_image(payload))
+        predictor = FusionPredictor(selection)
+        result = predictor.predict(decode_image(payload))
         assert result["image"].dtype == np.uint8
         assert result["image"].shape == (72, 72)
         assert CLASSES[result["prediction"]] == sample["prediction"]
+        assert result["texture"].shape == (2336,) and result["embedding"].shape == (32,)
+        details = predictor.svm_details(result)
+        assert details["feature_count"] == 2368
+        assert len(details["comparisons"]) == sum(details["votes"]) == 6
+        assert details["votes"].index(max(details["votes"])) == result["prediction"]
+        assert predictor.svm[-1].decision_function_shape == "ovr"
 
         demo = AppTest.from_file(str(ROOT / "app" / "fusion.py"), default_timeout=30).run()
         demo.radio[0].set_value("Ảnh mẫu Validation").run()
         demo.selectbox[0].set_value("U màng não").run()
         assert not demo.exception and not demo.error
         assert any("Nhãn mô hình" in item.value for item in demo.markdown)
+        demo.toggle(key="show_fusion_steps").set_value(True).run()
+        assert not demo.exception and not demo.error
+        assert any(item.value == "Từng bước xử lý ảnh" for item in demo.subheader)
     finally:
         torch.set_num_threads(threads)

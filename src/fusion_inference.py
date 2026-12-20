@@ -1,11 +1,15 @@
 """Suy luận ảnh đơn với encoder và SVM Feature Fusion đã khóa."""
 
+from copy import copy
 from dataclasses import dataclass
+from itertools import combinations
+from math import prod
 from pathlib import Path
 
 import joblib
 import numpy as np
 import torch
+from skimage.feature import graycomatrix, hog
 
 from src.common import CLASSES, ROOT, read_json, sha256
 from src.data import frame
@@ -14,6 +18,11 @@ from src.train import load_checkpoint
 
 
 LOCK = ROOT / "configs" / "feature_fusion_test_lock.json"
+GLCM_DISTANCES = (1, 3)
+GLCM_ANGLES = (0, 45, 90, 135)
+GLCM_PROPERTIES = ("Contrast", "Homogeneity", "Energy", "Correlation")
+GLCM_SHAPE = (len(GLCM_PROPERTIES), len(GLCM_DISTANCES), len(GLCM_ANGLES))
+GLCM_FEATURES = prod(GLCM_SHAPE)
 
 
 @dataclass(frozen=True)
@@ -65,6 +74,21 @@ def prepare_image(image, size):
     return np.round((gray - gray.min()) * (255 / span)).astype(np.uint8)
 
 
+def hog_preview(gray):
+    # Dùng cùng tham số HOG đã khóa, chỉ bật thêm ảnh minh họa.
+    _, preview = hog(gray, pixels_per_cell=(8, 8), cells_per_block=(2, 2), visualize=True)
+    peak = float(preview.max())
+    if peak > 0:
+        preview = np.rint(preview * (255 / peak))
+    return preview.astype(np.uint8)
+
+
+def glcm_preview(gray, distance, angle):
+    return graycomatrix(
+        gray // 16, [distance], [np.deg2rad(angle)], levels=16, symmetric=True, normed=True,
+    )[:, :, 0, 0]
+
+
 class FusionPredictor:
     def __init__(self, selection):
         self.selection = selection
@@ -94,4 +118,30 @@ class FusionPredictor:
             embedding = self.encoder(tensor).numpy()
         features = np.column_stack((texture, embedding))
         prediction = int(self.svm.predict(features)[0])
-        return {"prediction": prediction, "image": gray}
+        return {"prediction": prediction, "image": gray, "texture": texture[0], "embedding": embedding[0]}
+
+    def svm_details(self, result):
+        features = np.concatenate((result["texture"], result["embedding"]))[None]
+        scaler = self.svm.named_steps["standardscaler"]
+        scaled = scaler.transform(features)
+        # Đọc điểm từng cặp mà không đổi cấu hình của SVC dùng chung.
+        pairwise = copy(self.svm.named_steps["svc"])
+        pairwise.decision_function_shape = "ovo"
+        margins = pairwise.decision_function(scaled)[0]
+        votes = [0] * len(CLASSES)
+        comparisons = []
+        for (left, right), margin in zip(combinations(range(len(CLASSES)), 2), margins, strict=True):
+            winner = left if margin > 0 else right
+            votes[winner] += 1
+            comparisons.append({"left": left, "right": right, "margin": float(margin), "winner": winner})
+        if votes.index(max(votes)) != result["prediction"]:
+            raise ValueError("Phiếu theo cặp không khớp nhãn SVM đã trả.")
+
+        contrast_index = result["texture"].size - GLCM_FEATURES
+        return {
+            "votes": votes, "comparisons": comparisons, "feature_count": features.shape[1],
+            "contrast": {
+                "raw": float(features[0, contrast_index]), "scaled": float(scaled[0, contrast_index]),
+                "mean": float(scaler.mean_[contrast_index]), "scale": float(scaler.scale_[contrast_index]),
+            },
+        }

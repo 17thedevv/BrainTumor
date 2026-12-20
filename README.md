@@ -16,6 +16,8 @@ Web suy luận CPU bằng checkpoint đã khóa `FF-IMG72-4121-S44`. Từ thư m
 
 Mở [http://127.0.0.1:8501](http://127.0.0.1:8501) để tải ảnh JPEG hoặc PNG tối đa 10 MB, hoặc chọn ảnh mẫu Validation. Web hiển thị nhãn do SVM dự đoán và ảnh xám 72 × 72 mà mô hình đã dùng. Ảnh tải lên được xử lý trong bộ nhớ. Tab **Kết quả Test** đọc chỉ số và ma trận nhầm lẫn đã lưu.
 
+Sau khi có dự đoán, bật **Xem từng bước xử lý ảnh** để xem ảnh xám, hình HOG, ma trận GLCM theo khoảng cách và góc, biểu đồ 32 chiều CNN, cùng sáu quyết định theo cặp của SVM. Điểm phân cách và số phiếu đọc từ bộ phân loại đã fit. [Cách scikit-image vẽ HOG](https://scikit-image.org/docs/0.25.x/api/skimage.feature.html#skimage.feature.hog) · [Cách SVC xử lý nhiều lớp](https://scikit-learn.org/1.7/modules/generated/sklearn.svm.SVC.html)
+
 Ứng dụng cần encoder `.pt`, pipeline `.joblib` và báo cáo Validation ở các vị trí trong [khóa lựa chọn](configs/feature_fusion_test_lock.json). Ảnh mẫu cần manifest và dữ liệu gốc cục bộ. Với ảnh tải lên, ứng dụng có thể suy luận trực tiếp từ checkpoint.
 
 ## Chạy demo EfficientNet-B0

@@ -32,3 +32,4 @@
 - Dùng tài liệu Markdown riêng để học và lần theo mã. Ví dụ số học dùng ma trận giả lập, phần đối chiếu trên ảnh thật dùng dự đoán Validation tái tạo từ checkpoint đã khóa. Kết quả Test trong tài liệu lấy từ hiện vật đánh giá đã lưu.
 - Web Feature Fusion dùng encoder và pipeline SVM của `FF-IMG72-4121-S44`, đối chiếu checksum trước khi nạp. Dùng CPU và ảnh mẫu từ Validation. Giao diện hiển thị nhãn SVM, ảnh đã tiền xử lý và số liệu Test đọc từ kết quả đã lưu. Ảnh tải lên xử lý trong bộ nhớ.
 - Web chuyển trạng thái xử lý thành nhãn ngay khi suy luận hoàn tất. Hiệu ứng chạy trên giao diện và theo tùy chọn giảm chuyển động của thiết bị.
+- Phần minh họa trên web dùng đúng ảnh đã tiền xử lý và các vectơ đưa vào bộ phân loại. GLCM cho phép xem từng khoảng cách và góc. Phiếu SVM được tái dựng bằng điểm phân cách one-vs-one của checkpoint đã khóa, giữ nguyên phương thức dự đoán của pipeline.
