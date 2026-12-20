@@ -6,7 +6,19 @@ EfficientNet-B0 được chọn theo macro F1 Validation 97,54% và đạt 92,91
 
 **Ứng dụng phục vụ mục đích nghiên cứu và học tập, không thay thế chẩn đoán của bác sĩ.**
 
-## Chạy demo
+## Chạy web Feature Fusion
+
+Web suy luận CPU bằng checkpoint đã khóa `FF-IMG72-4121-S44`. Từ thư mục dự án, dùng Python của `.venv` đã cài các thư viện tại [mục huấn luyện Feature Fusion](#huấn-luyện-feature-fusion-bằng-jupyter).
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -m streamlit run app/fusion.py
+```
+
+Mở [http://127.0.0.1:8501](http://127.0.0.1:8501) để tải ảnh JPEG hoặc PNG tối đa 10 MB, hoặc chọn ảnh mẫu Validation. Web hiển thị nhãn do SVM dự đoán và ảnh xám 72 × 72 mà mô hình đã dùng. Ảnh tải lên được xử lý trong bộ nhớ. Tab **Kết quả Test** đọc chỉ số và ma trận nhầm lẫn đã lưu.
+
+Ứng dụng cần encoder `.pt`, pipeline `.joblib` và báo cáo Validation ở các vị trí trong [khóa lựa chọn](configs/feature_fusion_test_lock.json). Ảnh mẫu cần manifest và dữ liệu gốc cục bộ. Với ảnh tải lên, ứng dụng có thể suy luận trực tiếp từ checkpoint.
+
+## Chạy demo EfficientNet-B0
 
 Với checkpoint và kết quả đã có trong workspace, từ thư mục dự án chạy:
 

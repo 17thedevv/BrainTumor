@@ -33,3 +33,4 @@
 | Feature Fusion CNN ×4. Độ phân giải 96 × 96 | COMPLETED | Ba lượt Jupyter, đối chiếu 2.028 cặp dự đoán Validation với 72 × 72, phân tích lỗi `meningioma` → `glioma` |
 | Feature Fusion. Chốt báo cáo và slide | COMPLETED | Báo cáo Word và 10 slide bảo vệ trong `reports/final/`. Đối chiếu số liệu với kết quả đã khóa và kiểm bố cục trong Word, PowerPoint |
 | Feature Fusion. Tài liệu học từ đầu | COMPLETED | Tài liệu Markdown mô tả luồng từ ảnh đến nhãn, có ví dụ tính tay và hai ảnh Validation đối chiếu với checkpoint đã khóa |
+| Feature Fusion. Web suy luận | COMPLETED | Demo tải JPEG/PNG, ảnh mẫu Validation và chỉ số Test đã lưu. Suy luận CPU khớp 676/676 dự đoán Validation |

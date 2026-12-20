@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Đã chạy web Feature Fusion từ `app/fusion.py` trên máy cục bộ. CPU tái tạo đúng pixel tiền xử lý và nhãn dự đoán của 676/676 ảnh Validation. Đã kiểm trình duyệt trên máy tính và bố cục điện thoại, chọn ảnh mẫu, tải JPEG, từ chối PNG lỗi và đọc chỉ số Test đã lưu. Kiểm thử hồi quy đạt 16/16. Bằng chứng trong `reports/metrics/fusion_web_validation_parity.json`, `fusion_web_browser.log` và `fusion_web_pytest.log`.
+
 - Đã viết tài liệu học Feature Fusion từ đầu, gồm ví dụ tính gradient, histogram HOG, ma trận GLCM, embedding CNN, SVM và chỉ số đánh giá. Nạp lại checkpoint đã khóa trên 676 ảnh Validation, xác nhận khớp CSV gốc và ghi giá trị trung gian của hai ảnh minh họa. Đã kiểm ví dụ tính tay, số chiều đặc trưng và liên kết bằng chứng. [Tài liệu tự học](docs/HOC_TU_DAU_MRI_FEATURE_FUSION.md)
 
 - Hoàn tất bộ tài liệu bảo vệ Feature Fusion. Kết quả chính dùng `FF-IMG72-4121-S44`, Accuracy Test 83,04% và Macro F1 Test 82,44% trên 1.185 ảnh. Các kết quả CNN ×4 ở 72 × 72 và 96 × 96 dùng số liệu Validation. Đã đối chiếu chỉ số và ma trận nguồn, kiểm bố cục 4 trang Word và 10 slide PowerPoint. [Báo cáo](reports/final/Bao_cao_MRI_Feature_Fusion.docx) · [Slide](reports/final/Slide_bao_ve_MRI_Feature_Fusion.pptx)
