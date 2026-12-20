@@ -49,6 +49,8 @@ Sau lượt chính và bước khóa lựa chọn, chạy `.venv/Scripts/python.
 
 ## Huấn luyện Feature Fusion bằng Jupyter
 
+[Tài liệu học từ đầu về MRI Feature Fusion](docs/HOC_TU_DAU_MRI_FEATURE_FUSION.md) giải thích từng bước từ chia dữ liệu, tính tay HOG và GLCM đến checkpoint đã khóa.
+
 Cài thêm thư viện notebook vào môi trường `.venv` đã có PyTorch và các gói của dự án. Chạy từ thư mục gốc.
 
 ```powershell
