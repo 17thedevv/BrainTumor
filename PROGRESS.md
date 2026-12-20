@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Đã thêm Grad-CAM theo cặp lớp vào web Feature Fusion. Đối chiếu 676 nhãn Validation và 2.028 bản đồ có điểm phân cách khớp SVM gốc, sai số tuyệt đối lớn nhất 6,25 × 10⁻⁸. Có 2.024 bản đồ hiện viền ở ngưỡng hiển thị. Đã kiểm ảnh mẫu, đổi lớp đối chiếu, ảnh tải lên và bố cục điện thoại. Kiểm thử đạt 16/16. Khóa và kết quả Test khớp SHA-256 đã lưu. Log tại `reports/metrics/fusion_web_gradcam_verify.log` và `fusion_web_gradcam_browser_verified.log`.
+
 - Đã bổ sung mục xem từng bước xử lý trên web Feature Fusion. Đối chiếu 676 dự đoán Validation và tổng phiếu SVM, gồm 12 trường hợp đồng phiếu. Kiểm đủ tám ma trận GLCM trên một ảnh mỗi lớp, xác nhận khóa và kết quả Test đã lưu khớp SHA-256. Trình duyệt đã kiểm năm bước, đổi khoảng cách và góc GLCM, ảnh tải lên và giao diện điện thoại. Kiểm thử hồi quy đạt 16/16. Log tại `reports/metrics/fusion_web_steps_trace.log`, `fusion_web_steps_browser_final.log` và `fusion_web_steps_pytest.log`.
 
 - Đã thêm phản hồi trực quan khi web Feature Fusion dự đoán. Chrome ghi nhận hiệu ứng hiện nhãn và ảnh xem trước. Đã kiểm chuyển trạng thái khi tải JPEG, bỏ kết quả cũ khi gặp tệp lỗi và tắt chuyển động theo tùy chọn thiết bị. Kiểm thử đạt 16/16. Log tại `reports/metrics/fusion_web_motion_browser.log` và `fusion_web_motion_pytest.log`.

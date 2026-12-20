@@ -18,6 +18,8 @@ Mở [http://127.0.0.1:8501](http://127.0.0.1:8501) để tải ảnh JPEG hoặ
 
 Sau khi có dự đoán, bật **Xem từng bước xử lý ảnh** để xem ảnh xám, hình HOG, ma trận GLCM theo khoảng cách và góc, biểu đồ 32 chiều CNN, cùng sáu quyết định theo cặp của SVM. Điểm phân cách và số phiếu đọc từ bộ phân loại đã fit. [Cách scikit-image vẽ HOG](https://scikit-image.org/docs/0.25.x/api/skimage.feature.html#skimage.feature.hog) · [Cách SVC xử lý nhiều lớp](https://scikit-learn.org/1.7/modules/generated/sklearn.svm.SVC.html)
 
+Bật **Xem Grad-CAM và viền vùng ảnh hưởng** để so sánh nhãn dự đoán với một lớp khác. Web lấy gradient của điểm SVM cho cặp lớp qua 32 đặc trưng CNN, giữ các giá trị HOG + GLCM cố định. Viền hiển thị phần bản đồ có cường độ từ 60% mức cao nhất của ảnh. Đây là minh họa vùng ảnh hưởng của nhánh CNN. Xác định đường biên khối u cần mô hình phân đoạn và dữ liệu mask để đánh giá. [Phương pháp Grad-CAM](https://openaccess.thecvf.com/content_ICCV_2017/html/Selvaraju_Grad-CAM_Visual_Explanations_ICCV_2017_paper.html)
+
 Ứng dụng cần encoder `.pt`, pipeline `.joblib` và báo cáo Validation ở các vị trí trong [khóa lựa chọn](configs/feature_fusion_test_lock.json). Ảnh mẫu cần manifest và dữ liệu gốc cục bộ. Với ảnh tải lên, ứng dụng có thể suy luận trực tiếp từ checkpoint.
 
 ## Chạy demo EfficientNet-B0

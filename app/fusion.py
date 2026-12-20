@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.fusion_steps import processing_steps
 from src.common import CLASSES, DATA, LABELS, ROOT, read_json, read_manifest, sample_rows, sha256
-from src.fusion_inference import LOCK, FusionPredictor, locked_selection
+from src.fusion_inference import CAM_THRESHOLD, LOCK, FusionPredictor, locked_selection
 from src.inference import decode_image
 
 
@@ -139,6 +139,30 @@ def read_input():
         return None, None
 
 
+def gradcam_panel(result, predictor):
+    target = result["prediction"]
+    votes = predictor.svm_details(result)["votes"]
+    opponents = sorted((index for index in range(len(CLASSES)) if index != target), key=lambda index: -votes[index])
+    with st.container(border=True, key="fusion_gradcam"):
+        st.subheader("Grad-CAM của nhánh CNN")
+        st.caption("Bản đồ cho thấy vùng ảnh ảnh hưởng đến điểm SVM qua CNN. Xác định đường biên khối u cần mô hình phân đoạn.")
+        opponent = st.selectbox(
+            "Lớp đối chiếu", opponents, format_func=lambda index: f"{LABELS[index]} ({CLASSES[index]})",
+            key="fusion_cam_opponent",
+        )
+        cam = predictor.gradcam(result, opponent)
+        st.write(f"So sánh **{LABELS[target]}** với **{LABELS[opponent]}**. Điểm theo hướng lớp dự đoán là {cam['margin']:+.3f}.")
+        original, explanation = st.columns(2)
+        with original:
+            st.image(result["image"], clamp=True, width=260, caption="Ảnh xám đưa vào mô hình")
+        with explanation:
+            st.image(cam["overlay"], width=260, output_format="PNG", caption="Bản đồ Grad-CAM chồng lên ảnh xám")
+        if cam["has_region"]:
+            st.caption(f"Viền xanh bao vùng đạt từ {CAM_THRESHOLD:.0%} mức ảnh hưởng cao nhất trên ảnh này.")
+        else:
+            st.info("Ảnh này chưa có vùng đạt ngưỡng hiển thị cho cặp lớp đã chọn.")
+
+
 def prediction_panel(selection):
     left, right = st.columns((1, 1), gap="large")
     image = None
@@ -196,7 +220,11 @@ def prediction_panel(selection):
                 caption=f"Ảnh xám đưa vào mô hình · {selection.size} × {selection.size} px",
             )
 
-    if st.toggle("Xem từng bước xử lý ảnh", key="show_fusion_steps"):
+    show_steps = st.toggle("Xem từng bước xử lý ảnh", key="show_fusion_steps")
+    show_cam = st.toggle("Xem Grad-CAM và viền vùng ảnh hưởng", key="show_fusion_cam")
+    if show_cam:
+        gradcam_panel(result, predictor)
+    if show_steps:
         processing_steps(result, predictor)
 
 

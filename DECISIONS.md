@@ -33,3 +33,4 @@
 - Web Feature Fusion dùng encoder và pipeline SVM của `FF-IMG72-4121-S44`, đối chiếu checksum trước khi nạp. Dùng CPU và ảnh mẫu từ Validation. Giao diện hiển thị nhãn SVM, ảnh đã tiền xử lý và số liệu Test đọc từ kết quả đã lưu. Ảnh tải lên xử lý trong bộ nhớ.
 - Web chuyển trạng thái xử lý thành nhãn ngay khi suy luận hoàn tất. Hiệu ứng chạy trên giao diện và theo tùy chọn giảm chuyển động của thiết bị.
 - Phần minh họa trên web dùng đúng ảnh đã tiền xử lý và các vectơ đưa vào bộ phân loại. GLCM cho phép xem từng khoảng cách và góc. Phiếu SVM được tái dựng bằng điểm phân cách one-vs-one của checkpoint đã khóa, giữ nguyên phương thức dự đoán của pipeline.
+- Grad-CAM lấy gradient của điểm SVM theo hướng lớp dự đoán so với lớp đối chiếu qua nhánh CNN. HOG + GLCM được giữ cố định khi lấy gradient. Viền theo 60% đỉnh bản đồ là ngưỡng hiển thị tương đối của từng ảnh.

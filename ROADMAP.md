@@ -36,3 +36,4 @@
 | Feature Fusion. Web suy luận | COMPLETED | Demo tải JPEG/PNG, ảnh mẫu Validation và chỉ số Test đã lưu. Suy luận CPU khớp 676/676 dự đoán Validation |
 | Feature Fusion. Phản hồi khi dự đoán | COMPLETED | Trạng thái xử lý, hiệu ứng hiện kết quả và hỗ trợ giảm chuyển động đã kiểm trong trình duyệt |
 | Feature Fusion. Minh họa từng bước xử lý | COMPLETED | Web hiển thị ảnh xám, HOG, 8 ma trận GLCM, embedding CNN và sáu quyết định SVM theo cặp |
+| Feature Fusion. Grad-CAM trên web | COMPLETED | Bản đồ ảnh hưởng qua CNN và viền theo ngưỡng hiển thị, khớp điểm SVM trên 2.028 cặp Validation |

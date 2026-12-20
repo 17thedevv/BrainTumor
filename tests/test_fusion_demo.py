@@ -44,14 +44,26 @@ def test_locked_fusion_demo_matches_saved_validation():
         assert len(details["comparisons"]) == sum(details["votes"]) == 6
         assert details["votes"].index(max(details["votes"])) == result["prediction"]
         assert predictor.svm[-1].decision_function_shape == "ovr"
+        prediction = result["prediction"]
+        opponent = next(index for index in range(len(CLASSES)) if index != prediction)
+        left, right = sorted((prediction, opponent))
+        pair = next(row for row in details["comparisons"] if (row["left"], row["right"]) == (left, right))
+        cam = predictor.gradcam(result, opponent)
+        expected = pair["margin"] if prediction == left else -pair["margin"]
+        assert cam["margin"] == pytest.approx(expected, abs=1e-5)
+        assert cam["heat"].shape == (72, 72) and cam["overlay"].shape == (72, 72, 3)
+        assert np.isfinite(cam["heat"]).all() and 0 <= cam["heat"].min() <= cam["heat"].max() <= 1
+        assert all(parameter.grad is None for parameter in predictor.encoder.parameters())
 
         demo = AppTest.from_file(str(ROOT / "app" / "fusion.py"), default_timeout=30).run()
         demo.radio[0].set_value("Ảnh mẫu Validation").run()
         demo.selectbox[0].set_value("U màng não").run()
         assert not demo.exception and not demo.error
         assert any("Nhãn mô hình" in item.value for item in demo.markdown)
-        demo.toggle(key="show_fusion_steps").set_value(True).run()
+        demo.toggle(key="show_fusion_steps").set_value(True)
+        demo.toggle(key="show_fusion_cam").set_value(True).run()
         assert not demo.exception and not demo.error
         assert any(item.value == "Từng bước xử lý ảnh" for item in demo.subheader)
+        assert any(item.value == "Grad-CAM của nhánh CNN" for item in demo.subheader)
     finally:
         torch.set_num_threads(threads)

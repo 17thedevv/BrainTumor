@@ -45,6 +45,21 @@ def restore_model(path):
     return model, config, checkpoint["epoch"]
 
 
+def gradcam_map(score, feature_map, output_size):
+    gradient = torch.autograd.grad(score, feature_map)[0]
+    weights = gradient.mean(dim=(2, 3), keepdim=True)
+    cam = (weights * feature_map).sum(dim=1, keepdim=True).relu()
+    cam = torch.nn.functional.interpolate(cam, size=output_size, mode="bilinear", align_corners=False)[0, 0]
+    return (cam / cam.amax().clamp_min(torch.finfo(cam.dtype).eps)).detach().cpu().numpy()
+
+
+def heat_overlay(canvas, heat):
+    color = matplotlib.colormaps["turbo"](heat)[..., :3]
+    alpha = heat[..., None] * 0.55
+    overlay = np.asarray(canvas) * (1 - alpha) + color * 255 * alpha
+    return overlay.astype(np.uint8)
+
+
 def gradcam(model, name, image_tensor):
     activation = []
 
@@ -56,15 +71,8 @@ def gradcam(model, name, image_tensor):
         with torch.enable_grad():
             logits = model(image_tensor.detach().requires_grad_(True))
             predicted = int(logits.argmax(dim=1).item())
-            feature_map = activation[0]
-            gradient = torch.autograd.grad(logits[0, predicted], feature_map)[0]
-            weights = gradient.mean(dim=(2, 3), keepdim=True)
-            cam = (weights * feature_map).sum(dim=1, keepdim=True).relu()
-            cam = torch.nn.functional.interpolate(
-                cam, size=image_tensor.shape[-2:], mode="bilinear", align_corners=False,
-            ).squeeze()
-            cam = cam / cam.amax().clamp_min(torch.finfo(cam.dtype).eps)
-            return logits[0].detach().softmax(dim=0).cpu().numpy(), cam.detach().cpu().numpy()
+            cam = gradcam_map(logits[0, predicted], activation[0], image_tensor.shape[-2:])
+            return logits[0].detach().softmax(dim=0).cpu().numpy(), cam
     finally:
         handle.remove()
 
@@ -80,10 +88,7 @@ class Predictor:
             probabilities, heat = gradcam(
                 self.model, self.config["model"], to_tensor(canvas).unsqueeze(0),
             )
-        color = matplotlib.colormaps["turbo"](heat)[..., :3]
-        alpha = heat[..., None] * 0.55
-        overlay = np.asarray(canvas) * (1 - alpha) + color * 255 * alpha
         return {
             "probabilities": probabilities, "prediction": int(probabilities.argmax()),
-            "frame": canvas, "heatmap": heat, "overlay": Image.fromarray(overlay.astype(np.uint8)),
+            "frame": canvas, "heatmap": heat, "overlay": Image.fromarray(heat_overlay(canvas, heat)),
         }

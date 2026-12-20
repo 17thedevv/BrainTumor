@@ -9,11 +9,13 @@ from pathlib import Path
 import joblib
 import numpy as np
 import torch
+from scipy.ndimage import binary_erosion
 from skimage.feature import graycomatrix, hog
 
 from src.common import CLASSES, ROOT, read_json, sha256
 from src.data import frame
 from src.feature_fusion import build_encoder, texture_features
+from src.inference import gradcam_map, heat_overlay
 from src.train import load_checkpoint
 
 
@@ -23,6 +25,8 @@ GLCM_ANGLES = (0, 45, 90, 135)
 GLCM_PROPERTIES = ("Contrast", "Homogeneity", "Energy", "Correlation")
 GLCM_SHAPE = (len(GLCM_PROPERTIES), len(GLCM_DISTANCES), len(GLCM_ANGLES))
 GLCM_FEATURES = prod(GLCM_SHAPE)
+SVM_PAIRS = tuple(combinations(range(len(CLASSES)), 2))
+CAM_THRESHOLD = 0.6
 
 
 @dataclass(frozen=True)
@@ -130,7 +134,7 @@ class FusionPredictor:
         margins = pairwise.decision_function(scaled)[0]
         votes = [0] * len(CLASSES)
         comparisons = []
-        for (left, right), margin in zip(combinations(range(len(CLASSES)), 2), margins, strict=True):
+        for (left, right), margin in zip(SVM_PAIRS, margins, strict=True):
             winner = left if margin > 0 else right
             votes[winner] += 1
             comparisons.append({"left": left, "right": right, "margin": float(margin), "winner": winner})
@@ -145,3 +149,39 @@ class FusionPredictor:
                 "mean": float(scaler.mean_[contrast_index]), "scale": float(scaler.scale_[contrast_index]),
             },
         }
+
+    def gradcam(self, result, opponent):
+        """Lấy gradient điểm SVM của cặp lớp qua các đặc trưng CNN."""
+        target = result["prediction"]
+        if opponent == target or opponent not in range(len(CLASSES)):
+            raise ValueError("Hãy chọn một lớp đối chiếu khác nhãn dự đoán.")
+        gray = result["image"]
+        pair = tuple(sorted((target, opponent)))
+        pair_index = SVM_PAIRS.index(pair)
+        direction = 1 if target == pair[0] else -1
+        scaler = self.svm.named_steps["standardscaler"]
+        svm = self.svm.named_steps["svc"]
+        texture_count = result["texture"].size
+        texture_scaled = scaler.transform(np.concatenate((result["texture"], result["embedding"]))[None])[
+            0, :texture_count
+        ]
+        weights = svm.coef_[pair_index]
+        fixed_score = weights[:texture_count] @ texture_scaled + svm.intercept_[pair_index]
+        cnn_weights = torch.tensor(weights[texture_count:])
+        cnn_mean = torch.as_tensor(scaler.mean_[texture_count:])
+        cnn_scale = torch.as_tensor(scaler.scale_[texture_count:])
+
+        with torch.enable_grad():
+            tensor = (torch.as_tensor(gray, dtype=torch.float32)[None, None] / 255).requires_grad_(True)
+            # Tầng tích chập cuối sau ReLU, ngay trước AvgPool.
+            activation = self.encoder[:5](tensor)
+            embedding = self.encoder[5:](activation)[0]
+            cnn_scaled = (embedding - cnn_mean) / cnn_scale
+            score = direction * (torch.dot(cnn_weights, cnn_scaled) + float(fixed_score))
+            heat = gradcam_map(score, activation, gray.shape)
+
+        region = heat >= CAM_THRESHOLD
+        boundary = region & ~binary_erosion(region)
+        overlay = heat_overlay(gray[..., None], heat)
+        overlay[boundary] = (164, 255, 237)
+        return {"heat": heat, "overlay": overlay, "margin": float(score.detach()), "has_region": bool(region.any())}
