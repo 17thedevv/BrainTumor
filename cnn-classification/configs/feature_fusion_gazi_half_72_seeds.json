@@ -1,0 +1,8 @@
+{
+  "reference": "FF-GAZI-HALF-S42",
+  "trials": [
+    {"id": "FF-GAZI-HALF-S42", "image_size": 72, "seed": 42},
+    {"id": "FF-GAZI-HALF-S43", "image_size": 72, "seed": 43},
+    {"id": "FF-GAZI-HALF-S44", "image_size": 72, "seed": 44}
+  ]
+}

@@ -13,3 +13,26 @@
 | 8. Bàn giao | COMPLETED | README, DEFENSE_GUIDE, báo cáo nghiên cứu và 14 kiểm thử đạt |
 | Mở rộng. Thử siêu tham số | COMPLETED | Sáu lượt huấn luyện, báo cáo Validation và checkpoint đã xác thực |
 | Bài thực hành SVM Breast Cancer | COMPLETED | Chọn C=0,1 bằng Validation; checkpoint trước Test; ROC-AUC Test 0,9944; báo cáo nộp bài DOCX/PDF đã xem lại đủ 3 trang |
+| Vận hành. Khôi phục dữ liệu MRI v1 | COMPLETED | Khôi phục 7.023 ảnh từ ZIP đúng SHA-256, đối chiếu 5.694 ảnh theo manifest đã khóa và chạy lại đủ 14 kiểm thử |
+| Mở rộng. Feature Fusion trong Jupyter | COMPLETED | Bảy cấu hình nhánh trên Validation, notebook đã chạy bằng CUDA, checkpoint và dự đoán từng ảnh |
+| Mở rộng. So sánh siêu tham số Feature Fusion | COMPLETED | Một đối chứng và sáu biến thể trong Jupyter, bảy log, 21 bộ dự đoán Validation và bảng so sánh |
+| Mở rộng. Kiểm tra seed ở ảnh 72 × 72 | COMPLETED | Chạy seed 43 và 44 trong Jupyter, lưu hai log riêng và đối chiếu chênh lệch với seed 42 trên Validation |
+| Mở rộng. Đối chiếu lỗi và độ trễ Feature Fusion | COMPLETED | So sánh dự đoán từng ảnh ở ba seed và đo bốn pipeline trên CPU với cùng mẫu Validation |
+| Dữ liệu. Đối chiếu số ảnh Train | COMPLETED | Giải trình 1.203 ảnh Training bị loại và xác minh manifest thử với 4.121 ảnh Train, cùng Validation và Test |
+| Dữ liệu. Khảo sát nguồn MRI bổ sung | COMPLETED | Rà trùng ảnh Mendeley với bộ gốc và xác minh hai volume T1w Gazi Brains khác nhóm |
+| Dữ liệu. Bổ sung T1w Gazi vào Train | COMPLETED | 758 lát của 100 ca, rà trùng với 7.023 ảnh gốc và đối chiếu từng hàng Validation, Test |
+| Mở rộng. Huấn luyện lại với 4.879 ảnh Train | COMPLETED | Ba seed ở 72 × 72 trong Jupyter, log riêng và bảng đối chiếu với lượt 3.833 ảnh trên cùng Validation |
+| Mở rộng. Đối chiếu ba tập Train | COMPLETED | Train trung gian 4.121 ảnh chạy đủ ba seed và so hai bước bổ sung trên cùng Validation |
+| Mở rộng. Cố định trọng số lớp nguồn 4.121 | COMPLETED | Ba seed trên Train 4.879 ảnh, xác minh trọng số CNN và SVM, đối chiếu cùng Validation |
+| Mở rộng. Tách trọng số CNN và SVM | COMPLETED | Sáu lượt SVM dùng encoder đã xác thực, sáu log và đối chiếu bốn cấu hình trên cùng Validation |
+| Mở rộng. Một nửa số ca Gazi | COMPLETED | 50 ca, ba seed trên Train 4.502 ảnh và đối chiếu cùng Validation với Train 4.121 và 4.879 |
+| Feature Fusion 72 × 72. Chốt theo Validation | COMPLETED | 21 checkpoint đối chiếu trên cùng 676 ảnh. Khóa encoder, SVM, manifest và mã chạy trong `configs/feature_fusion_test_lock.json` |
+| Feature Fusion 72 × 72. Test cuối | COMPLETED | Một lượt Jupyter trên 1.185 ảnh. Đủ log, dự đoán từng ảnh, ma trận CSV/PNG và đối chiếu chỉ số độc lập từ CSV |
+| Feature Fusion 72 × 72. Phân tích lỗi | COMPLETED | Đối chiếu 1.861 dự đoán, phân rã Macro F1 theo lớp, kiểm tra lỗi lặp và đề xuất thử nghiệm từ Validation |
+| Feature Fusion 72 × 72. Tỷ trọng hai khối đặc trưng | COMPLETED | 15 lượt Jupyter trên Train 4.121, đối chiếu Fusion cũ và HOG + GLCM theo ba seed, log và dự đoán riêng từng lượt |
+| Feature Fusion CNN ×4. Độ phân giải 96 × 96 | COMPLETED | Ba lượt Jupyter, đối chiếu 2.028 cặp dự đoán Validation với 72 × 72, phân tích lỗi `meningioma` → `glioma` |
+| Feature Fusion. Chốt báo cáo và slide | COMPLETED | Báo cáo Word và 10 slide bảo vệ trong `reports/final/`. Đối chiếu số liệu với kết quả đã khóa và kiểm bố cục trong Word, PowerPoint |
+| Feature Fusion. Tài liệu học từ đầu | COMPLETED | Tài liệu Markdown mô tả luồng từ ảnh đến nhãn, có ví dụ tính tay và hai ảnh Validation đối chiếu với checkpoint đã khóa |
+| Feature Fusion. Web suy luận | COMPLETED | Demo tải JPEG/PNG, ảnh mẫu Validation và chỉ số Test đã lưu. Suy luận CPU khớp 676/676 dự đoán Validation |
+| Feature Fusion. Phản hồi khi dự đoán | COMPLETED | Trạng thái xử lý, hiệu ứng hiện kết quả và hỗ trợ giảm chuyển động đã kiểm trong trình duyệt |
+| Feature Fusion. Minh họa từng bước xử lý | COMPLETED | Web hiển thị ảnh xám, HOG, 8 ma trận GLCM, embedding CNN và sáu quyết định SVM theo cặp |

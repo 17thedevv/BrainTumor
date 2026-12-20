@@ -1,0 +1,147 @@
+"""Suy luận ảnh đơn với encoder và SVM Feature Fusion đã khóa."""
+
+from copy import copy
+from dataclasses import dataclass
+from itertools import combinations
+from math import prod
+from pathlib import Path
+
+import joblib
+import numpy as np
+import torch
+from skimage.feature import graycomatrix, hog
+
+from src.common import CLASSES, ROOT, read_json, sha256
+from src.data import frame
+from src.feature_fusion import build_encoder, texture_features
+from src.train import load_checkpoint
+
+
+LOCK = ROOT / "configs" / "feature_fusion_test_lock.json"
+GLCM_DISTANCES = (1, 3)
+GLCM_ANGLES = (0, 45, 90, 135)
+GLCM_PROPERTIES = ("Contrast", "Homogeneity", "Energy", "Correlation")
+GLCM_SHAPE = (len(GLCM_PROPERTIES), len(GLCM_DISTANCES), len(GLCM_ANGLES))
+GLCM_FEATURES = prod(GLCM_SHAPE)
+
+
+@dataclass(frozen=True)
+class FusionSelection:
+    name: str
+    size: int
+    train_images: int
+    seed: int
+    manifest_sha256: str
+    validation_f1: float
+    encoder_path: Path
+    svm_path: Path
+    encoder_sha256: str
+    svm_sha256: str
+
+
+def locked_selection():
+    lock = read_json(LOCK)
+    report_name = lock["validation_report"]
+    report_path = ROOT / report_name
+    if sha256(report_path) != lock["sha256"][report_name]:
+        raise ValueError("Báo cáo Validation khác bản đã khóa.")
+    report = read_json(report_path)
+    fusion = report["best_by_method"]["fusion"]
+    encoder = report_path.parent / fusion["encoder"]
+    svm = report_path.parent / fusion["checkpoint"]
+    manifest_hash = lock["sha256"][lock["training_manifest"]]
+    if (
+        fusion["trial"] != lock["selected"] or report["config"]["seed"] != lock["seed"]
+        or fusion["c"] != lock["svm_c"] or fusion["macro_f1"] != lock["validation_macro_f1"]
+        or report["manifest_sha256"] != manifest_hash or report["train_images"] != lock["train_images"]
+        or fusion["encoder_sha256"] != lock["sha256"][encoder.relative_to(ROOT).as_posix()]
+        or fusion["checkpoint_sha256"] != lock["sha256"][svm.relative_to(ROOT).as_posix()]
+    ):
+        raise ValueError("Cấu hình suy luận khác bản đã khóa.")
+    return FusionSelection(
+        lock["selected"], report["config"]["image_size"], report["train_images"], lock["seed"],
+        manifest_hash, fusion["macro_f1"], encoder, svm,
+        fusion["encoder_sha256"], fusion["checkpoint_sha256"],
+    )
+
+
+def prepare_image(image, size):
+    # Giữ phép tính của load_split trong src/feature_fusion.py tại mốc đã khóa.
+    gray = np.asarray(frame(image, size).convert("L"), dtype=np.float32)
+    span = float(np.ptp(gray))
+    if span == 0:
+        raise ValueError("Ảnh đồng màu sau tiền xử lý. Hãy chọn ảnh MRI khác.")
+    return np.round((gray - gray.min()) * (255 / span)).astype(np.uint8)
+
+
+def hog_preview(gray):
+    # Dùng cùng tham số HOG đã khóa, chỉ bật thêm ảnh minh họa.
+    _, preview = hog(gray, pixels_per_cell=(8, 8), cells_per_block=(2, 2), visualize=True)
+    peak = float(preview.max())
+    if peak > 0:
+        preview = np.rint(preview * (255 / peak))
+    return preview.astype(np.uint8)
+
+
+def glcm_preview(gray, distance, angle):
+    return graycomatrix(
+        gray // 16, [distance], [np.deg2rad(angle)], levels=16, symmetric=True, normed=True,
+    )[:, :, 0, 0]
+
+
+class FusionPredictor:
+    def __init__(self, selection):
+        self.selection = selection
+        if (
+            sha256(selection.encoder_path) != selection.encoder_sha256
+            or sha256(selection.svm_path) != selection.svm_sha256
+        ):
+            raise ValueError("Checksum checkpoint khác bản đã khóa.")
+        checkpoint = load_checkpoint(selection.encoder_path)
+        if (
+            checkpoint["trial"]["id"] != selection.name or checkpoint["image_size"] != selection.size
+            or checkpoint["manifest_sha256"] != selection.manifest_sha256
+            or tuple(checkpoint["classes"]) != CLASSES
+        ):
+            raise ValueError("Encoder không khớp cấu hình đã khóa.")
+        self.encoder = build_encoder(selection.size).eval()
+        self.encoder.load_state_dict(checkpoint["encoder"])
+        self.svm = joblib.load(selection.svm_path)
+        if self.svm.classes_.tolist() != list(range(len(CLASSES))):
+            raise ValueError("Thứ tự lớp của SVM không tương thích.")
+
+    def predict(self, image):
+        gray = prepare_image(image, self.selection.size)
+        texture = texture_features(gray[None])
+        tensor = torch.as_tensor(gray, dtype=torch.float32)[None, None] / 255
+        with torch.inference_mode():
+            embedding = self.encoder(tensor).numpy()
+        features = np.column_stack((texture, embedding))
+        prediction = int(self.svm.predict(features)[0])
+        return {"prediction": prediction, "image": gray, "texture": texture[0], "embedding": embedding[0]}
+
+    def svm_details(self, result):
+        features = np.concatenate((result["texture"], result["embedding"]))[None]
+        scaler = self.svm.named_steps["standardscaler"]
+        scaled = scaler.transform(features)
+        # Đọc điểm từng cặp mà không đổi cấu hình của SVC dùng chung.
+        pairwise = copy(self.svm.named_steps["svc"])
+        pairwise.decision_function_shape = "ovo"
+        margins = pairwise.decision_function(scaled)[0]
+        votes = [0] * len(CLASSES)
+        comparisons = []
+        for (left, right), margin in zip(combinations(range(len(CLASSES)), 2), margins, strict=True):
+            winner = left if margin > 0 else right
+            votes[winner] += 1
+            comparisons.append({"left": left, "right": right, "margin": float(margin), "winner": winner})
+        if votes.index(max(votes)) != result["prediction"]:
+            raise ValueError("Phiếu theo cặp không khớp nhãn SVM đã trả.")
+
+        contrast_index = result["texture"].size - GLCM_FEATURES
+        return {
+            "votes": votes, "comparisons": comparisons, "feature_count": features.shape[1],
+            "contrast": {
+                "raw": float(features[0, contrast_index]), "scaled": float(scaled[0, contrast_index]),
+                "mean": float(scaler.mean_[contrast_index]), "scale": float(scaler.scale_[contrast_index]),
+            },
+        }

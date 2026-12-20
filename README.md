@@ -1,5 +1,15 @@
 # BrainTumor — MRI feature fusion
 
+## Web Feature Fusion và tài liệu đồ án
+
+Phiên bản mới nằm trong [cnn-classification/](cnn-classification/).
+
+- [Hướng dẫn chạy web Feature Fusion](cnn-classification/README.md#chạy-web-feature-fusion)
+- [Tài liệu học từ đầu đến checkpoint cuối](cnn-classification/docs/HOC_TU_DAU_MRI_FEATURE_FUSION.md)
+- [Báo cáo Word](cnn-classification/reports/final/Bao_cao_MRI_Feature_Fusion.docx) và [slide bảo vệ](cnn-classification/reports/final/Slide_bao_ve_MRI_Feature_Fusion.pptx)
+
+## Demo và thử nghiệm thăm dò ban đầu
+
 Đồ án so sánh HOG + GLCM → SVM, CNN embedding → SVM và phép nối hai nhóm đặc trưng → SVM. CNN học từ đầu. Có app demo cục bộ tải ảnh và xem ba nhãn dự đoán.
 
 - [Phân công nhóm](docs/phan-cong-nhom.md)
