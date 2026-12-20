@@ -45,10 +45,57 @@ header[data-testid=stHeader] { background: transparent; }
 .fusion-model { border-left: 1px solid #6aaba2; padding-left: 1.3rem; min-width: 12rem; }
 .fusion-model strong { color: #fff; font-size: 1.25rem; }
 .fusion-model div { color: #add9d2; font-size: .88rem; margin-top: .2rem; }
-.fusion-result { border-left: 4px solid #06766f; padding: .85rem 1.05rem; background: #e8f4f2; border-radius: 0 9px 9px 0; }
+.fusion-result {
+    border-left: 4px solid #06766f;
+    padding: .85rem 1.05rem;
+    border-radius: 0 9px 9px 0;
+    background: linear-gradient(108deg, #e8f4f2 35%, #f6fcfa 50%, #e8f4f2 65%);
+    background-size: 240% 100%;
+    animation: fusion-reveal .32s ease-out both, fusion-highlight .7s ease-out both;
+}
 .fusion-result strong { color: #102d36; font-size: 1.6rem; line-height: 1.25; }
 .fusion-result span { display: block; color: #446168; font-size: .92rem; margin-top: .2rem; }
 .fusion-idle { background: #edf5f5; color: #23454e; border-radius: 9px; padding: .9rem 1.05rem; }
+.fusion-processing {
+    background: #edf5f5;
+    color: #23454e;
+    border-radius: 9px;
+    padding: .9rem 1.05rem;
+}
+.fusion-progress {
+    height: 3px;
+    margin-top: .65rem;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #cce1df;
+}
+.fusion-progress::after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 42%;
+    border-radius: inherit;
+    background: #06766f;
+    animation: fusion-progress 1.05s ease-in-out infinite;
+}
+.st-key-fusion_prepared [data-testid=stImage] { animation: fusion-reveal .38s ease-out .07s both; }
+@keyframes fusion-progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(240%); }
+}
+@keyframes fusion-reveal {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fusion-highlight {
+    from { background-position: 100% 50%; }
+    to { background-position: 0 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fusion-result, .fusion-progress::after, .st-key-fusion_prepared [data-testid=stImage] {
+        animation: none;
+    }
+}
 @media (max-width: 640px) {
     .block-container { padding-top: 1.2rem; }
     .fusion-hero { padding: 1.3rem; align-items: flex-start; flex-direction: column; gap: 1rem; }
@@ -116,31 +163,37 @@ def prediction_panel(selection):
                 unsafe_allow_html=True,
             )
             return
-        with st.spinner("Đang trích đặc trưng và phân loại…"):
-            try:
-                stamps = tuple((path.stat().st_mtime_ns, path.stat().st_size)
-                               for path in (selection.encoder_path, selection.svm_path))
-                predictor = cached_predictor(selection, stamps)
-            except (OSError, RuntimeError, ValueError, KeyError, AttributeError):
-                st.error("Không nạp được encoder hoặc SVM. Kiểm tra checkpoint và checksum đã khóa.")
-                return
-            try:
-                result = predictor.predict(image)
-            except ValueError as error:
-                st.error(str(error))
-                return
+        status = st.empty()
+        status.markdown(
+            '<div class="fusion-processing" role="status">Đang trích đặc trưng và phân loại…'
+            '<div class="fusion-progress" aria-hidden="true"></div></div>',
+            unsafe_allow_html=True,
+        )
+        try:
+            stamps = tuple((path.stat().st_mtime_ns, path.stat().st_size)
+                           for path in (selection.encoder_path, selection.svm_path))
+            predictor = cached_predictor(selection, stamps)
+        except (OSError, RuntimeError, ValueError, KeyError, AttributeError):
+            status.error("Không nạp được encoder hoặc SVM. Kiểm tra checkpoint và checksum đã khóa.")
+            return
+        try:
+            result = predictor.predict(image)
+        except ValueError as error:
+            status.error(str(error))
+            return
 
         index = result["prediction"]
-        st.markdown(
-            f'<div class="fusion-result"><strong>{LABELS[index]}</strong>'
+        status.markdown(
+            f'<div class="fusion-result" role="status"><strong>{LABELS[index]}</strong>'
             f'<span>Nhãn mô hình · {CLASSES[index]}</span></div>', unsafe_allow_html=True,
         )
         if reference is not None:
             st.caption(f"Nhãn gốc của ảnh mẫu · {reference}")
-        st.image(
-            result["image"], width=192, clamp=True,
-            caption=f"Ảnh xám đưa vào mô hình · {selection.size} × {selection.size} px",
-        )
+        with st.container(key="fusion_prepared"):
+            st.image(
+                result["image"], width=192, clamp=True,
+                caption=f"Ảnh xám đưa vào mô hình · {selection.size} × {selection.size} px",
+            )
 
 
 def evaluation_panel(selection):

@@ -31,3 +31,4 @@
 - Chốt `FF-IMG72-4121-S44` làm checkpoint báo cáo và kết thúc chuỗi thử cấu hình trong phạm vi đợt này. Báo cáo chính dùng lượt Test đã khóa trên 1.185 ảnh. Các lượt CNN ×4 ở 72 × 72 và 96 × 96 là thực nghiệm bổ sung trên Validation, với Macro F1, recall và lỗi theo lớp được ghi rõ theo từng cấu hình.
 - Dùng tài liệu Markdown riêng để học và lần theo mã. Ví dụ số học dùng ma trận giả lập, phần đối chiếu trên ảnh thật dùng dự đoán Validation tái tạo từ checkpoint đã khóa. Kết quả Test trong tài liệu lấy từ hiện vật đánh giá đã lưu.
 - Web Feature Fusion dùng encoder và pipeline SVM của `FF-IMG72-4121-S44`, đối chiếu checksum trước khi nạp. Dùng CPU và ảnh mẫu từ Validation. Giao diện hiển thị nhãn SVM, ảnh đã tiền xử lý và số liệu Test đọc từ kết quả đã lưu. Ảnh tải lên xử lý trong bộ nhớ.
+- Web chuyển trạng thái xử lý thành nhãn ngay khi suy luận hoàn tất. Hiệu ứng chạy trên giao diện và theo tùy chọn giảm chuyển động của thiết bị.
