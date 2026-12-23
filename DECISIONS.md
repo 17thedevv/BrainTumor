@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Giữ checkpoint và cách gộp đã khóa. Luyện lại đầu phân loại, chuẩn hóa, cắt nền, augmentation gamma và lấy mẫu theo bệnh nhân chưa đạt điều kiện chuyển ứng viên sang đánh giá độc lập. [Đối chứng đầu phân loại](docs/RESEARCH_AUDIT.md)
+
 - Probe nguồn báo cáo riêng lớp `glioma` vì đây là lớp duy nhất có ca từ cả Figshare và Gazi. Diễn giải khả năng đọc được nguồn từ embedding và mức độ đồng biến giữa nguồn với nhãn trong giới hạn thiết kế. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)
 
 - Dùng Train/Validation Figshare–Gazi để khảo sát tín hiệu nguồn. Các kết quả Test hiện có chỉ cung cấp mức tham chiếu đã khóa. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)

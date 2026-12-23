@@ -35,3 +35,25 @@ Trên 10 ca `glioma` Gazi Validation, mask xác nhận 67/67 lát chọn theo qu
 ```powershell
 .venv/Scripts/python.exe -X utf8 -u -m scripts.research_generalization
 ```
+
+## Phase 3 · Thay đổi từng yếu tố trên Validation
+
+Tất cả lượt giữ cùng 2.244 lát Train và 900 lát của 67 ca Validation. Encoder ResNet18 đã khóa giữ trọng số. Đầu phân loại khởi tạo từ ResNet18 đã khóa rồi luyện 5 epoch, batch 64, cùng AdamW và cùng số lượt lấy mẫu. Lượt lấy mẫu theo bệnh nhân đặt trọng số mỗi lát bằng nghịch đảo số lát của ca. Đối chứng dùng trọng số lát đều. Lượt augmentation chỉ đổi gamma lúc Train. Lượt cắt nền dùng thành phần tiền cảnh lớn nhất có chừa biên. Lượt chuẩn hóa dùng p1–p99 trên pixel dương theo lát. Luật gộp và resize được thử riêng với đầu phân loại đã khóa để tránh trộn với việc huấn luyện lại.
+
+| Biến thể luyện đầu phân loại | Macro F1 cấp ca, cả seed 42/43/44 | Δ so với đầu phân loại đối chứng |
+|---|---:|---:|
+| Đối chứng | 84,02% | — |
+| Cửa sổ p1–p99 theo lát | 85,21% | +1,19 điểm |
+| Cắt theo tiền cảnh | 82,61% | −1,41 điểm |
+| Augmentation gamma | 82,62% | −1,40 điểm |
+| Lấy mẫu cân bằng theo bệnh nhân | 84,02% | 0,00 điểm |
+
+Chọn trên Validation yêu cầu cải thiện ít nhất 2 điểm ở cả ba seed và cận dưới bootstrap dương. Lượt p1–p99 đúng thêm một ca ở mỗi seed, khoảng 95% [0,00, +3,68] điểm. Các biến thể chưa đạt ngưỡng, và tất cả có Macro F1 thấp hơn checkpoint đã khóa với majority (86,95%). Ba seed đo độ nhạy với lấy mẫu khi giữ nguyên encoder và khởi tạo. Các kết quả giống nhau ở cấp ca trong phạm vi này.
+
+Với checkpoint đã khóa, gộp xác suất trung bình hoặc bỏ phiếu bằng nửa số lát có margin cao đều đạt 88,35%, đúng thêm 1/67 ca, với Δ +1,40 điểm và khoảng 95% [0,00, +4,38]. Hai cách gộp này chưa được chốt vì chưa xác nhận lợi ích trên cohort mới. Hạ ảnh trung gian xuống 120 hoặc 80 rồi đưa lên 160 đạt lần lượt 85,50% và 84,63%, với cả hai khoảng ghép cặp chứa 0. Thí nghiệm resize đo mất thông tin do giảm độ phân giải thêm và không đo tác động của huấn luyện ở độ phân giải cao hơn.
+
+`experiments/RESEARCH-GENERALIZATION-V1/controlled/results.json` lưu Accuracy, Macro F1, precision, recall và F1 từng lớp, chênh lệch ghép cặp và mã băm các đầu phân loại. CSV cấp ca và log nằm trong thư mục lượt chạy và `reports/metrics/research_generalization_controlled.log`.
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -u -m scripts.research_controlled
+```

@@ -2,6 +2,7 @@
 
 - Nhánh `research/generalization-improvement` có hồ sơ kiểm toán phân mức và kế hoạch thực nghiệm. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)
 - Hoàn thành khảo sát tín hiệu nguồn trên Validation, gồm probe giữ cố định nhãn `glioma`, PCA và ma trận nhầm theo nguồn. [Kết quả](docs/RESEARCH_AUDIT.md)
+- Hoàn thành đối chứng 5 biến thể đầu phân loại qua 3 seed và thử gộp lát, resize với checkpoint cũ. [Kết quả](docs/RESEARCH_AUDIT.md)
 
 | Phase | Trạng thái | Bằng chứng cần có |
 |---|---|---|

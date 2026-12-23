@@ -1,0 +1,14 @@
+{
+  "id": "RESEARCH-GENERALIZATION-V1",
+  "preprocessing": "tighter_axial",
+  "seeds": [42, 43, 44],
+  "epochs": 5,
+  "batch_size": 64,
+  "learning_rate": 0.0005,
+  "patient_bootstrap": 5000,
+  "head_variants": ["control", "window", "crop", "augmentation", "patient_balance"],
+  "aggregation": ["majority", "mean_probability", "top_half"],
+  "promotion": "Một biến thể luyện đầu phân loại cần hơn control ít nhất 2 điểm Macro F1 ở cả ba seed và cận dưới khoảng bootstrap 95% vượt 0 ở cả ba seed. Sau đó checkpoint còn cần hơn mô hình đã khóa trên cùng Validation. Kết quả dùng cùng Validation nhiều lần chỉ là thăm dò.",
+  "fusion_pca_components": 64,
+  "fusion_seed": 42
+}
