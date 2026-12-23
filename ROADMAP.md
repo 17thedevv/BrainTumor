@@ -39,5 +39,6 @@
 | Feature Fusion. Grad-CAM trên web | COMPLETED | Bản đồ ảnh hưởng qua CNN và viền theo ngưỡng hiển thị, khớp điểm SVM trên 2.028 cặp Validation |
 | Đối chiếu Fusion và CNN đã khóa | COMPLETED | 676 ảnh Validation, 1.185 dự đoán Test đã lưu, hai lượt CPU chung trên 64 ảnh và kiểm tra độ bao phủ mã bệnh nhân |
 | Sắp xếp kho mã nguồn | COMPLETED | README dẫn tới `app/fusion.py`, demo EfficientNet-B0 và bài SVM nằm trong `archive/`, 17 kiểm thử đạt |
-| Đánh giá độc lập theo bệnh nhân | BLOCKED | Hai manifest MRI thiếu mã bệnh nhân ở mọi ảnh. Cần nguồn đủ bốn nhãn với mã ca đã xác minh và Test tách theo bệnh nhân |
+| Xác minh bệnh nhân trên benchmark Nickparvar v1 | BLOCKED | Hai manifest MRI v1 thiếu mã bệnh nhân ở mọi ảnh |
+| Benchmark Figshare và Gazi tách theo bệnh nhân | COMPLETED | 3.822 ảnh của 333 ca, 199 Train, 67 Validation, 67 Test. Đủ bốn nhãn và 0 ca giao giữa các tập |
 | Đồng bộ tài liệu bảo vệ với kết quả đối chiếu | COMPLETED | Báo cáo Word 4 trang và PowerPoint 11 slide. Bảng số liệu khớp kết quả đã lưu và phần giới hạn nêu rõ thiếu mã bệnh nhân |

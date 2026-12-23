@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Tạo benchmark có mã ca từ Figshare và Gazi. Chia theo bệnh nhân và phân tầng theo nguồn, nhãn. Chuẩn bị manifest mới cho toàn bộ mô hình CNN và Fusion. Khác biệt giữa nhãn, nguồn và chuỗi chụp được ghi cùng kết quả. [Thiết kế đánh giá tách theo bệnh nhân](docs/PATIENT_BENCHMARK.md)
+
 - Dùng cùng một bảng số liệu trong báo cáo Word và slide bảo vệ. Accuracy lấy từ 1.185 dự đoán Test đã khóa, kết quả hai nhánh thành phần lấy từ 676 ảnh Validation của lượt báo cáo, độ trễ p50 lấy từ phép đo chung trên 64 ảnh Validation. Đặt phần thiếu mã bệnh nhân trong mục thiết kế đánh giá và kết luận để làm rõ phạm vi của số đo theo ảnh. [Nguồn đối chiếu](docs/BENCHMARK_REVIEW.md)
 
 - Dùng Feature Fusion làm demo chính của đề tài ghép đặc trưng. Báo cáo Accuracy Test cao nhất thuộc ResNet18 và lựa chọn Validation trong nhóm CNN thuộc EfficientNet-B0. So nhánh thành phần và đo độ trễ trên Validation, đọc lại Test từ dự đoán đã lưu. CNN dùng cùng manifest, và hai manifest đã khóa giữ đúng các hàng Validation và Test giữa CNN và Fusion. [Bằng chứng đối chiếu](docs/BENCHMARK_REVIEW.md)
