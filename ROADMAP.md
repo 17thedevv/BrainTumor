@@ -40,3 +40,4 @@
 | Đối chiếu Fusion và CNN đã khóa | COMPLETED | 676 ảnh Validation, 1.185 dự đoán Test đã lưu, hai lượt CPU chung trên 64 ảnh và kiểm tra độ bao phủ mã bệnh nhân |
 | Sắp xếp kho mã nguồn | COMPLETED | README dẫn tới `app/fusion.py`, demo EfficientNet-B0 và bài SVM nằm trong `archive/`, 17 kiểm thử đạt |
 | Đánh giá độc lập theo bệnh nhân | BLOCKED | Hai manifest MRI thiếu mã bệnh nhân ở mọi ảnh. Cần nguồn đủ bốn nhãn với mã ca đã xác minh và Test tách theo bệnh nhân |
+| Đồng bộ tài liệu bảo vệ với kết quả đối chiếu | COMPLETED | Báo cáo Word 4 trang và PowerPoint 11 slide. Bảng số liệu khớp kết quả đã lưu và phần giới hạn nêu rõ thiếu mã bệnh nhân |

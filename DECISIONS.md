@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Dùng cùng một bảng số liệu trong báo cáo Word và slide bảo vệ. Accuracy lấy từ 1.185 dự đoán Test đã khóa, kết quả hai nhánh thành phần lấy từ 676 ảnh Validation của lượt báo cáo, độ trễ p50 lấy từ phép đo chung trên 64 ảnh Validation. Đặt phần thiếu mã bệnh nhân trong mục thiết kế đánh giá và kết luận để làm rõ phạm vi của số đo theo ảnh. [Nguồn đối chiếu](docs/BENCHMARK_REVIEW.md)
+
 - Dùng Feature Fusion làm demo chính của đề tài ghép đặc trưng. Báo cáo Accuracy Test cao nhất thuộc ResNet18 và lựa chọn Validation trong nhóm CNN thuộc EfficientNet-B0. So nhánh thành phần và đo độ trễ trên Validation, đọc lại Test từ dự đoán đã lưu. CNN dùng cùng manifest, và hai manifest đã khóa giữ đúng các hàng Validation và Test giữa CNN và Fusion. [Bằng chứng đối chiếu](docs/BENCHMARK_REVIEW.md)
 - Yêu cầu bảng mã bệnh nhân đã xác minh cho đánh giá cấp bệnh nhân. Dùng `patient_id` để chặn manifest thiếu mã hoặc có chung bệnh nhân giữa các tập. Dùng `group_id` cho cụm trùng ảnh ở benchmark hiện tại. [Quy trình kiểm tra](docs/EXPERIMENT_PROTOCOL.md#kiểm-tra-độc-lập-theo-bệnh-nhân)
 - Đưa demo EfficientNet-B0 và bài SVM Breast Cancer vào `archive/`. Đặt quy trình, hướng dẫn tái lập và tài liệu bảo vệ MRI trong `docs/`. Giữ app Feature Fusion là điểm vào từ README. [Mục lục lưu trữ](archive/INDEX.md)
