@@ -9,8 +9,5 @@ checkpoints/
 experiments/
 reports/figures/
 reports/metrics/
-/docx_render/
-/submission_render/
-/submission_render_checked/
-/submission_render_final/
+/tmp/
 ~$*

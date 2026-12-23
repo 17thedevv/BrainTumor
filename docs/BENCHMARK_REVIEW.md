@@ -13,7 +13,7 @@ Feature Fusion là phương pháp được khảo sát và trình diễn để q
 
 Trên cùng 676 ảnh Validation, Fusion cao hơn HOG + GLCM 1,33 điểm phần trăm Macro F1 và cao hơn CNN embedding 14,01 điểm. So theo từng ảnh với HOG + GLCM, Fusion sửa đúng 11 ảnh và phát sinh 4 lỗi mới. Chênh lệch này mô tả một cấu hình đã chọn trên Validation. Các kết quả qua ba seed và thử tỷ trọng cho thấy hiệu quả ghép phụ thuộc cấu hình. Hai nhánh thành phần chỉ có số đo Validation trong thiết kế này. [Phân tích đối chứng và lỗi lặp](FEATURE_FUSION_ERROR_ANALYSIS.md)
 
-Trên 1.185 dự đoán Test đã lưu, Fusion và ResNet18 cùng đúng 962 ảnh, cùng sai 40 ảnh. ResNet18 đúng riêng 161 ảnh, Fusion đúng riêng 22 ảnh. Chênh lệch là 139 ảnh, tương đương **11,73 điểm phần trăm Accuracy**. Kết quả này mô tả hai pipeline đã huấn luyện với kích thước đầu vào, dữ liệu Train và cách khởi tạo riêng. [Báo cáo ba CNN](RESEARCH_REPORT.md)
+Trên 1.185 dự đoán Test đã lưu, Fusion và ResNet18 cùng đúng 962 ảnh, cùng sai 40 ảnh. ResNet18 đúng riêng 161 ảnh, Fusion đúng riêng 22 ảnh. Chênh lệch là 139 ảnh, tương đương **11,73 điểm phần trăm Accuracy**. Kết quả này mô tả hai pipeline đã huấn luyện với kích thước đầu vào, dữ liệu Train và cách khởi tạo riêng. [Báo cáo ba CNN](../archive/mri_v1/RESEARCH_REPORT.md)
 
 ## Độ trễ và khả năng trình diễn
 

@@ -51,3 +51,4 @@
 | Đồng bộ bản bảo vệ với benchmark chốt mô hình | COMPLETED | Báo cáo Word 6 trang và PowerPoint 14 slide. Chốt ResNet18 theo Validation, bổ sung bảng ba checkpoint và Test ngoài nguồn. Kiểm trên Word, PowerPoint và đối chiếu 52 SHA-256 |
 | Đối chứng ghép riêng HOG và GLCM | COMPLETED | Tám biến thể trên cùng 900 lát của 67 ca Validation. Khớp hai SVM embedding gốc, tính lại số liệu ghép cặp từ CSV và kiểm 52 SHA-256 Test |
 | Đồng bộ đối chứng HOG và GLCM vào bản bảo vệ | COMPLETED | Bảng 11 trong báo cáo Word 7 trang và slide 14 trong PowerPoint 15 slide. Đối chiếu số liệu Validation, giữ lựa chọn ResNet18 và kiểm 52 SHA-256 Test |
+| Dọn thư mục và mục lục dự án | COMPLETED | README dẫn tới kết quả chốt, demo và bộ bảo vệ. Tách tài liệu MRI v1 giai đoạn đầu vào `archive/`, gom bản render cục bộ và kiểm lại liên kết, mã băm cùng 18 kiểm thử |

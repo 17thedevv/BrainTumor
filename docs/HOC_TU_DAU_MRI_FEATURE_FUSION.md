@@ -24,9 +24,9 @@ flowchart LR
 
 Ở phiên bản đầu, dự án xây pipeline ảnh RGB 224 × 224 để so sánh **Custom CNN**, **ResNet18** và **EfficientNet-B0**. Custom CNN học từ đầu. Hai kiến trúc còn lại dùng trọng số có sẵn từ ImageNet và tinh chỉnh những phần được chọn. Nhóm kiểm tra batch thật, forward/backward, thử cho Custom CNN học thuộc 16 ảnh để kiểm đường truyền loss và thử tiếp tục từ checkpoint. Phép học thuộc là kiểm tra xem đường ống huấn luyện có chạy đúng trên mẫu nhỏ.
 
-EfficientNet-B0 được chọn để làm demo Streamlit vì đứng đầu Validation trong ba lượt chính. Tab demo hiển thị nhãn, điểm softmax và Grad-CAM từ mạng đó. Sang giai đoạn Feature Fusion, nhóm dùng chung một loại bộ phân loại SVM để hỏi **cách biểu diễn HOG + GLCM, CNN và đặc trưng ghép cho kết quả khác nhau thế nào?** Demo EfficientNet-B0 và checkpoint Fusion dùng hai bộ tệp mô hình riêng. [Báo cáo giai đoạn đầu](RESEARCH_REPORT.md) · [Đặc tả dự án](PROJECT_SPEC.md)
+EfficientNet-B0 được chọn để làm demo Streamlit vì đứng đầu Validation trong ba lượt chính. Tab demo hiển thị nhãn, điểm softmax và Grad-CAM từ mạng đó. Sang giai đoạn Feature Fusion, nhóm dùng chung một loại bộ phân loại SVM để hỏi **cách biểu diễn HOG + GLCM, CNN và đặc trưng ghép cho kết quả khác nhau thế nào?** Demo EfficientNet-B0 và checkpoint Fusion dùng hai bộ tệp mô hình riêng. [Báo cáo giai đoạn đầu](../archive/mri_v1/RESEARCH_REPORT.md) · [Đặc tả ban đầu](../archive/mri_v1/PROJECT_SPEC.md)
 
-Máy chạy thực nghiệm Fusion dùng Windows, Python 3.13.3, PyTorch 2.7.1 CUDA 12.6, RTX 3050 Laptop 4 GB, scikit-image 0.25.2 và scikit-learn 1.7.0. **Jupyter** cung cấp các ô mã, văn bản giải thích và đầu ra có thể đọc lại. Kernel là tiến trình Python chạy các ô. Chọn kernel của `.venv` để notebook dùng đúng thư viện đã cài. GPU thực hiện forward/backward của CNN. Trích HOG, GLCM và fit SVC dùng CPU. Chạy bằng notebook có ích vì ta có thể mở lại mã và đầu ra của từng lượt, với log chi tiết nằm cạnh checkpoint. Phiên bản thư viện, manifest, seed và cấu hình mới là những thông tin giúp tái lập. [Môi trường và lệnh cài](../README.md#cài-môi-trường) · [Yêu cầu notebook](../notebooks/requirements.txt)
+Máy chạy thực nghiệm Fusion dùng Windows, Python 3.13.3, PyTorch 2.7.1 CUDA 12.6, RTX 3050 Laptop 4 GB, scikit-image 0.25.2 và scikit-learn 1.7.0. **Jupyter** cung cấp các ô mã, văn bản giải thích và đầu ra có thể đọc lại. Kernel là tiến trình Python chạy các ô. Chọn kernel của `.venv` để notebook dùng đúng thư viện đã cài. GPU thực hiện forward/backward của CNN. Trích HOG, GLCM và fit SVC dùng CPU. Chạy bằng notebook có ích vì ta có thể mở lại mã và đầu ra của từng lượt, với log chi tiết nằm cạnh checkpoint. Phiên bản thư viện, manifest, seed và cấu hình mới là những thông tin giúp tái lập. [Môi trường và lệnh cài](REPRODUCIBILITY.md#cài-môi-trường) · [Yêu cầu notebook](../notebooks/requirements.txt)
 
 ### Từng mốc thực tế đã đi qua
 
@@ -34,7 +34,7 @@ Máy chạy thực nghiệm Fusion dùng Windows, Python 3.13.3, PyTorch 2.7.1 C
 |---|---|---|
 | Khởi tạo | Python và CUDA chạy được trên máy này chưa? | `scripts/environment.py`, `reports/metrics/environment.json` |
 | Dữ liệu | ZIP đúng phiên bản? Ảnh có mở được? Các tập có trùng nhóm ảnh? | `scripts/download.py`, `src/audit.py`, `data/manifests/split.csv` |
-| Dòng mô hình ban đầu | Mạng học được và có thể tiếp tục sau gián đoạn? | `scripts/smoke.py`, `scripts/experiments.py`, `docs/RESEARCH_REPORT.md` |
+| Dòng mô hình ban đầu | Mạng học được và có thể tiếp tục sau gián đoạn? | `scripts/smoke.py`, `scripts/experiments.py`, [báo cáo MRI v1](../archive/mri_v1/RESEARCH_REPORT.md) |
 | Feature Fusion | Tín hiệu từ hai cách biểu diễn có bổ sung nhau khi cùng dùng SVM? | `notebooks/feature_fusion.ipynb`, `src/feature_fusion.py` |
 | Đối chiếu | Cỡ ảnh, seed, nguồn ảnh và trọng số tác động thế nào? | Các notebook thử cấu hình và thư mục chạy có CSV Validation |
 | Khóa và Test | Kết quả của checkpoint đã chọn trên dữ liệu giữ lại là bao nhiêu? | `configs/feature_fusion_test_lock.json`, log và CSV của `FEATURE-FUSION-72-TEST` |
@@ -81,7 +81,7 @@ Nhóm rà lại những ảnh bị loại ở bước giữ một đại diện.
 | Validation | 198 | 184 | 78 | 216 | 676 |
 | Test | 299 | 291 | 295 | 300 | 1.185 |
 
-Nhóm cũng thử **Gazi Brains v2** để bổ sung trường hợp có mã ca. Quy trình thử đọc MRI 3D T1w, chuẩn hóa hướng, chọn lát axial, dùng mask glioma để chọn lát phù hợp rồi lưu lát nguyên khung. Chọn tối đa tám lát mỗi ca, rà cặp gần trùng với MRI v1 và trong Gazi trước khi nhập. 100 ca `glioma` và `notumor` cho 758 lát hợp lệ, nâng Train từ 4.121 lên 4.879. Tập con 50 ca giữ 381 lát, cho 4.502 Train. Các ca Gazi nằm trong Train theo mã ca. Một bệnh nhân có thể tạo nhiều lát, vì vậy số ảnh và số ca được ghi riêng. [Cách chuẩn bị Gazi](DATASET.md#bổ-sung-lát-t1w-từ-gazi-brains) · [Nhật ký các mốc](../PROGRESS.md)
+Nhóm cũng thử **Gazi Brains v2** để bổ sung trường hợp có mã ca. Quy trình thử đọc MRI 3D T1w, chuẩn hóa hướng, chọn lát axial, dùng mask glioma để chọn lát phù hợp rồi lưu lát nguyên khung. Chọn tối đa tám lát mỗi ca, rà cặp gần trùng với MRI v1 và trong Gazi trước khi nhập. 100 ca `glioma` và `notumor` cho 758 lát hợp lệ, nâng Train từ 4.121 lên 4.879. Tập con 50 ca giữ 381 lát, cho 4.502 Train. Các ca Gazi nằm trong Train theo mã ca. Một bệnh nhân có thể tạo nhiều lát, vì vậy số ảnh và số ca được ghi riêng. [Cách chuẩn bị Gazi](DATASET.md#bổ-sung-lát-t1w-của-gazi-brains) · [Nhật ký các mốc](../PROGRESS.md)
 
 ## 2. Mở tệp và biến ảnh thành ma trận dùng chung
 
