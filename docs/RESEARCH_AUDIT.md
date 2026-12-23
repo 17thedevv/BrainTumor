@@ -1,0 +1,16 @@
+# Kiểm toán thực nghiệm MRI và khả năng tổng quát hóa
+
+## Phase 1 · Phát hiện và phạm vi
+
+| Mức | Phát hiện | Bằng chứng và hệ quả |
+|---|---|---|
+| Critical | Không xác nhận được tính độc lập theo bệnh nhân của MRI v1 | Manifest 676 ảnh Validation và 1.185 ảnh Test thiếu mã ca. SHA-256, pHash và SSIM có thể phát hiện ảnh gần trùng, nhưng hai lát khác nhau của một ca vẫn có thể đi vào các tập khác nhau. Điểm theo ảnh MRI v1 cần được diễn giải trong phạm vi benchmark này. [Đối chiếu MRI v1](BENCHMARK_REVIEW.md) |
+| High | Nguồn đồng biến mạnh với nhãn | Trong benchmark 333 ca, Gazi chỉ cung cấp `glioma` và `notumor`, Figshare chỉ cung cấp `glioma`, `meningioma` và `pituitary`. Chỉ có `glioma` hiện diện ở cả hai nguồn. V2 cũng có toàn bộ `pituitary` từ một nguồn. Mô hình có thể dùng dấu hiệu thu nhận thay cho đặc trưng bệnh. [Benchmark bệnh nhân](PATIENT_BENCHMARK.md) · [Test V2](EXTERNAL_MRI_TEST_V2.md) |
+| High | Thay đổi đồng thời cách lấy lát, chuỗi và tiền xử lý | Figshare phát hành lát 2D đã tuyển chọn, từ nhiều mặt phẳng, được co giãn min–max từng lát. Gazi Train/Validation gốc dùng mask để tuyển lát `glioma` và cửa sổ theo volume. Test ngoài nguồn chọn lát gần axial theo tiền cảnh, với các chuỗi và trường nhìn khác nhau. Bỏ phiếu cho ca có thể nhận nhiều lát không đi qua u. [Đối chứng tiền xử lý](MRI_PREPROCESSING_VALIDATION.md) |
+| High | Các lớp giữa nguồn có phạm vi khác nhau | `notumor` của hai Test là nhóm chứng theo nhãn nguồn. Nhãn `glioma` của BTC_preop bao gồm một ca ependymoma theo nhóm gốc. Nhóm `pituitary` Praha chỉ có adenoma không chức năng. Chưa có đọc lại mù bởi chuyên gia. [Test V1](EXTERNAL_MRI_TEST.md) · [Test V2](EXTERNAL_MRI_TEST_V2.md) |
+| High | Validation đã dùng nhiều lần | Cùng 67 ca dùng để chọn checkpoint, cách lấy lát, và so sánh bổ sung các khối đặc trưng. Chênh lệch nhỏ dễ phụ thuộc vào một vài ca. Các thử nghiệm mới trên cùng Validation mang tính thăm dò. Cần tập đánh giá mới để kiểm chứng ứng viên. [Chốt mô hình](FINAL_MODEL_BENCHMARK.md) · [Đối chứng HOG/GLCM](TEXTURE_ABLATION_VALIDATION.md) |
+| Medium | So sánh kiến trúc chịu ảnh hưởng của ngân sách và đầu vào | MRI v1 giữ cùng Validation/Test nhưng Fusion dùng 4.121 ảnh Train, CNN dùng 3.833. Benchmark theo bệnh nhân dùng cùng manifest, nhưng CNN chính nhận 160 × 160, Fusion dùng nhánh thủ công ở 96 × 96, số epoch và kiểu phân loại khác nhau. Kết quả so sánh pipeline hoàn chỉnh. [Benchmark bệnh nhân](PATIENT_BENCHMARK.md) |
+| Medium | Kiểm trùng theo hình có giới hạn | Manifest Figshare–Gazi có 333 mã ca và 0 mã giao nhau. Bộ lọc kiểm pixel, pHash + SSIM và ảnh quy về 96/160. Mã ca theo phạm vi nguồn và còn khả năng trùng người giữa bộ dữ liệu, đặc biệt với các bộ ảnh tổng hợp thiếu mã. [Nguồn và chuẩn bị dữ liệu](DATASET.md) |
+| Low | Tái lập cần hiện vật cục bộ | Manifest, checkpoint, log và dữ liệu bị Git bỏ qua. Lock ghi đầu vào và mã băm. Một checkout chỉ có mã cần những hiện vật nêu trong hướng dẫn. [Tái lập](REPRODUCIBILITY.md) |
+
+Kế hoạch thực thi theo thứ tự là xác minh hiện vật cũ, đo tín hiệu nguồn trên Train/Validation, thực hiện các đối chứng có một yếu tố thay đổi, so sánh chuẩn hóa Fusion, khảo sát dữ liệu độc lập, rồi cập nhật demo và tài liệu. Các Test đã khóa chỉ được đối chiếu từ dự đoán đã lưu. Đơn vị đánh giá là bệnh nhân, chọn theo Macro F1 trên Validation.

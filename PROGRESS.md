@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Bắt đầu kiểm toán tổng quát hóa. Đối chiếu giao thức, manifest theo bệnh nhân, tài liệu và hiện vật chứa kết quả đã khóa. [Phát hiện Phase 1](docs/RESEARCH_AUDIT.md)
+
 - Đã rút gọn README quanh demo, kết quả chốt và bộ bảo vệ. Đưa đặc tả, phân công và báo cáo ba CNN giai đoạn đầu vào `archive/mri_v1/`. Gom năm thư mục tạm ở thư mục gốc vào `reports/metrics/local_archive/repo_cleanup/` và đối chiếu SHA-256 của 11 tệp render. Kiểm liên kết tài liệu, mã băm 69 tệp được bảo toàn và 18/18 kiểm thử. Log, danh sách tệp đã chuyển và kết quả rà liên kết tại `reports/metrics/repo_cleanup/`. [Mục lục tài liệu](docs/INDEX.md) · [Lưu trữ](archive/INDEX.md)
 
 - Đã đưa bảng đối chứng từng khối HOG và GLCM vào Bảng 11 của báo cáo Word và slide 14 của bản bảo vệ. Hai bản nêu mức tăng 10,18 điểm Macro F1 khi thêm riêng HOG vào CNN nhỏ và kết quả cấp ca giữ nguyên khi thêm riêng từng khối vào embedding ResNet18. Kiểm tài liệu trên Microsoft Word và PowerPoint, thử chỉnh bảng slide, đối chiếu 52 SHA-256 Test. Log tại `reports/metrics/texture_ablation_package/`. [Báo cáo Word](reports/final/Bao_cao_MRI_Feature_Fusion.docx) · [Slide bảo vệ](reports/final/Slide_bao_ve_MRI_Feature_Fusion.pptx)

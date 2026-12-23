@@ -1,5 +1,7 @@
 # Lộ trình
 
+- Nhánh `research/generalization-improvement` có hồ sơ kiểm toán phân mức và kế hoạch thực nghiệm. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)
+
 | Phase | Trạng thái | Bằng chứng cần có |
 |---|---|---|
 | 0. Khởi tạo | COMPLETED | `reports/metrics/environment.json`, phép nhân ma trận CUDA, `uv pip check` |

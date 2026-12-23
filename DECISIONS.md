@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Dùng Train/Validation Figshare–Gazi để khảo sát tín hiệu nguồn. Các kết quả Test hiện có chỉ cung cấp mức tham chiếu đã khóa. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)
+
 - Dùng README làm điểm vào cho demo, kết quả chốt và hai tệp bảo vệ. Giữ tài liệu tái lập và kết quả thực nghiệm trong `docs/`, gom đặc tả và báo cáo MRI v1 giai đoạn đầu vào `archive/mri_v1/`. Bản render kiểm tra thuộc dữ liệu cục bộ tại `reports/metrics/`. [Mục lục tài liệu](docs/INDEX.md) · [Mục lục lưu trữ](archive/INDEX.md)
 
 - Bản bảo vệ dùng phép đối chứng trên cùng 67 ca Validation ở 55% để diễn giải từng khối HOG và GLCM. HOG đóng góp lớn nhất trong các khối ghép riêng với CNN nhỏ, còn ghép từng khối với embedding ResNet18 giữ nguyên dự đoán cấp ca. Mô hình báo cáo chính vẫn là ResNet18 `EXP-02`, chọn theo Macro F1 86,95% ở benchmark Validation. [Đối chứng từng khối](docs/TEXTURE_ABLATION_VALIDATION.md) · [Benchmark chốt mô hình](docs/FINAL_MODEL_BENCHMARK.md)
