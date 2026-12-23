@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Probe nguồn báo cáo riêng lớp `glioma` vì đây là lớp duy nhất có ca từ cả Figshare và Gazi. Diễn giải khả năng đọc được nguồn từ embedding và mức độ đồng biến giữa nguồn với nhãn trong giới hạn thiết kế. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)
+
 - Dùng Train/Validation Figshare–Gazi để khảo sát tín hiệu nguồn. Các kết quả Test hiện có chỉ cung cấp mức tham chiếu đã khóa. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)
 
 - Dùng README làm điểm vào cho demo, kết quả chốt và hai tệp bảo vệ. Giữ tài liệu tái lập và kết quả thực nghiệm trong `docs/`, gom đặc tả và báo cáo MRI v1 giai đoạn đầu vào `archive/mri_v1/`. Bản render kiểm tra thuộc dữ liệu cục bộ tại `reports/metrics/`. [Mục lục tài liệu](docs/INDEX.md) · [Mục lục lưu trữ](archive/INDEX.md)

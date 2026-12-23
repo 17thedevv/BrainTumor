@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Đã đo tín hiệu nguồn trên 67 ca Validation. Trong riêng `glioma`, probe nguồn đạt 100% balanced accuracy bằng embedding ResNet18 và 95% bằng đặc trưng độ sáng, histogram và viền. Đã lưu PCA, ma trận theo nguồn từ dự đoán sẵn có và đối chiếu 52 SHA-256 Test. [Bằng chứng Phase 2](docs/RESEARCH_AUDIT.md#phase-2--kiểm-chứng-tín-hiệu-nguồn)
+
 - Bắt đầu kiểm toán tổng quát hóa. Đối chiếu giao thức, manifest theo bệnh nhân, tài liệu và hiện vật chứa kết quả đã khóa. [Phát hiện Phase 1](docs/RESEARCH_AUDIT.md)
 
 - Đã rút gọn README quanh demo, kết quả chốt và bộ bảo vệ. Đưa đặc tả, phân công và báo cáo ba CNN giai đoạn đầu vào `archive/mri_v1/`. Gom năm thư mục tạm ở thư mục gốc vào `reports/metrics/local_archive/repo_cleanup/` và đối chiếu SHA-256 của 11 tệp render. Kiểm liên kết tài liệu, mã băm 69 tệp được bảo toàn và 18/18 kiểm thử. Log, danh sách tệp đã chuyển và kết quả rà liên kết tại `reports/metrics/repo_cleanup/`. [Mục lục tài liệu](docs/INDEX.md) · [Lưu trữ](archive/INDEX.md)
