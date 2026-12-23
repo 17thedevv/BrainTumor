@@ -111,3 +111,7 @@ Fusion ResNet18 đúng thêm ba ca `notumor` so với ResNet18. Cả ba mô hìn
 Demo giữ quy trình Feature Fusion MRI v1 để trình bày ảnh đầu vào, HOG, GLCM, embedding, điểm phân cách SVM và Grad-CAM. Người xem có thể thêm ba dự đoán từ checkpoint Figshare–Gazi trên đúng ảnh đầu vào hiện tại. Các bản đồ tích chập là kích hoạt của bốn kênh ở tầng cuối của nhánh CNN. Grad-CAM giải thích ảnh hưởng qua nhánh CNN khi giữ HOG và GLCM cố định. Bảng Test đọc các hiện vật tổng hợp đã khóa và tách chỉ số theo lát với theo ca. Ảnh tải lên được xử lý trong bộ nhớ.
 
 Gói CPU `reports/metrics/research_demo/BrainTumor-demo.zip` đi kèm checkpoint, tài liệu chạy và SHA-256 cho 36 tệp. Chạy từ bản giải nén hiển thị đủ 12 dòng kết quả của bốn cohort. Dự đoán CPU của ba checkpoint trên bốn lát Validation khớp 12/12 nhãn lưu từ benchmark. Toàn bộ 18 kiểm thử hồi quy đạt. [Hướng dẫn gói demo](REPRODUCIBILITY.md#gói-demo-bảo-vệ)
+
+## Phase 7 · Bộ bảo vệ
+
+Báo cáo Word bổ sung phép đo tín hiệu nguồn, đối chứng tiền xử lý và gộp lát, đối chứng cân khối và pilot V3. Slide trình bày cùng số liệu trong bốn bảng chỉnh sửa được. Hai tài liệu vẫn ghi giới hạn MRI v1 thiếu mã ca và giữ ResNet18 `EXP-02` theo Macro F1 Validation. Đã đối chiếu nội dung với JSON, mở và kết xuất bằng Word và PowerPoint, và kiểm tra toàn bộ 52 mã băm các khóa và kết quả Test trước đó. [Báo cáo Word](../reports/final/Bao_cao_MRI_Feature_Fusion.docx) · [Slide PowerPoint](../reports/final/Slide_bao_ve_MRI_Feature_Fusion.pptx) · [Câu hỏi phản biện](DEFENSE_GUIDE.md)

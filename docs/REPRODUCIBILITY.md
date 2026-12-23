@@ -31,7 +31,7 @@ Get-FileHash reports/metrics/research_demo/BrainTumor-demo.zip -Algorithm SHA256
 Chuẩn bị khóa, manifest và checkpoint Figshare–Gazi, kết quả đối chứng HOG/GLCM, chỉ số benchmark đã khóa và 10 volume Gazi Validation. Các script so mã băm trước và sau để bảo toàn 52 hiện vật Test. Dùng bản sao workspace với các thư mục đầu ra của lượt nghiên cứu còn trống. Mỗi lệnh tạo hiện vật mới ngoài Git.
 
 ```powershell
-uv pip install --python .venv/Scripts/python.exe h5py nibabel remotezip
+uv pip install --python .venv/Scripts/python.exe h5py==3.16.0 nibabel==5.3.2 remotezip==0.12.6
 .venv/Scripts/python.exe -X utf8 -u -m scripts.research_generalization
 .venv/Scripts/python.exe -X utf8 -u -m scripts.research_controlled
 .venv/Scripts/python.exe -X utf8 -u -m scripts.research_fusion

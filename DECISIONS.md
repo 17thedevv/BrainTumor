@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Báo cáo và slide giữ ResNet18 `EXP-02` là kết quả chính theo Validation. Đặt pilot V3 cùng phân tích nguồn, sai số và giới hạn cơ cấu nhãn. [Bộ bảo vệ](docs/RESEARCH_AUDIT.md#phase-7--bộ-bảo-vệ)
+
 - Dùng tùy chọn so sánh ba checkpoint chuẩn Figshare–Gazi trên cùng lát. Giữ minh họa HOG, GLCM, Grad-CAM và SVM theo pipeline MRI v1. Dùng gói cục bộ có checksum và checkpoint để bảo vệ. [Kiểm toán và demo](docs/RESEARCH_AUDIT.md)
 
 - Dùng bốn nguồn tạo pilot có mã ca vì chưa xác minh được một bộ độc lập chứa đủ bốn nhãn. Chốt 8 ca mỗi nhãn, 55% và ba checkpoint trước suy luận. Dùng V3 để đo mức chuyển sang bốn nguồn này. ResNet18 được chọn theo Validation Figshare–Gazi. [Giao thức và kết quả V3](docs/RESEARCH_AUDIT.md)

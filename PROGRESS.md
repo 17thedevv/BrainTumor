@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Đã cập nhật bộ bảo vệ và tài liệu nghiên cứu. Kết xuất Word 8 trang và PowerPoint 19 slide, đối chiếu bảng với JSON và xác minh 52 SHA-256 Test. [Bộ bảo vệ](docs/RESEARCH_AUDIT.md#phase-7--bộ-bảo-vệ)
+
 - Demo so sánh ba checkpoint trên một lát, hiển thị chỉ số theo ca và theo lát của bốn cohort. Gói ZIP CPU xác minh 36 mã băm. Bản giải nén khớp 12 dự đoán Validation. Bộ hồi quy đạt 18/18. [Gói demo](docs/REPRODUCIBILITY.md#gói-demo-bảo-vệ)
 
 - Đã khóa và đánh giá pilot ngoài nguồn V3 trên 32 ca từ bốn nguồn. Macro F1 lần lượt là 29,23% cho ResNet18, 34,24% cho Fusion ResNet18 và 10,00% cho Fusion CNN nhỏ. Rà trùng 11.326 ảnh tham chiếu, kiểm 52 SHA-256 Test cũ. [Kết quả Phase 5](docs/RESEARCH_AUDIT.md)

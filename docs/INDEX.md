@@ -3,7 +3,7 @@
 | Cần tìm | Tài liệu |
 |---|---|
 | Kết quả chốt và bảo vệ | [Benchmark chốt mô hình](FINAL_MODEL_BENCHMARK.md), [hướng dẫn bảo vệ](DEFENSE_GUIDE.md), [báo cáo Word](../reports/final/Bao_cao_MRI_Feature_Fusion.docx) và [slide PowerPoint](../reports/final/Slide_bao_ve_MRI_Feature_Fusion.pptx) |
-| Tách theo bệnh nhân và Test ngoài nguồn | [Benchmark Figshare–Gazi](PATIENT_BENCHMARK.md), [Test ngoài nguồn V1](EXTERNAL_MRI_TEST.md) và [V2](EXTERNAL_MRI_TEST_V2.md) |
+| Tách theo bệnh nhân và Test ngoài nguồn | [Benchmark Figshare–Gazi](PATIENT_BENCHMARK.md), [Test ngoài nguồn V1](EXTERNAL_MRI_TEST.md), [V2](EXTERNAL_MRI_TEST_V2.md) và [pilot V3](RESEARCH_AUDIT.md#phase-5--pilot-ngoài-nguồn-v3) |
 | Các đối chứng trên Validation | [Lấy lát và tiền xử lý](MRI_PREPROCESSING_VALIDATION.md), [ghép riêng HOG và GLCM](TEXTURE_ABLATION_VALIDATION.md) |
 | Kiểm toán nghiên cứu | [Rủi ro rò rỉ và tổng quát hóa](RESEARCH_AUDIT.md) |
 | Kết quả MRI v1 theo ảnh | [Đối chiếu Fusion với CNN](BENCHMARK_REVIEW.md), [phân tích lỗi](FEATURE_FUSION_ERROR_ANALYSIS.md) và [báo cáo ba CNN giai đoạn đầu](../archive/mri_v1/RESEARCH_REPORT.md) |
