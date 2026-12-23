@@ -14,9 +14,11 @@ Chuẩn bị môi trường Python và artifact của checkpoint `FF-IMG72-4121-
 
 Mở ứng dụng tại địa chỉ bên dưới. Có thể tải ảnh JPEG/PNG tối đa 10 MB hoặc chọn ảnh mẫu Validation nếu đã có manifest và dữ liệu cục bộ. Ảnh tải lên được xử lý trong bộ nhớ. [Mở demo trên máy này](http://127.0.0.1:8501)
 
-Trong **Xem từng bước xử lý ảnh**, demo hiển thị ảnh xám 72 × 72, HOG, GLCM, embedding CNN 32 chiều và sáu quyết định SVM theo cặp. **Xem Grad-CAM và viền vùng ảnh hưởng** minh họa phần ảnh tác động lên điểm SVM qua nhánh CNN khi giữ HOG và GLCM cố định. Tab **Kết quả Test** đọc các số đo và ma trận đã lưu. [Hướng dẫn đọc demo và các đặc trưng](docs/HOC_TU_DAU_MRI_FEATURE_FUSION.md)
+Trong **Xem từng bước xử lý ảnh**, demo hiển thị ảnh xám 72 × 72, HOG, GLCM, embedding CNN 32 chiều và sáu quyết định SVM theo cặp. **Xem Grad-CAM và viền vùng ảnh hưởng** minh họa phần ảnh tác động lên điểm SVM qua nhánh CNN khi giữ HOG và GLCM cố định. **Test theo ảnh** đọc kết quả MRI v1. **Test theo bệnh nhân** đọc kết quả của các mô hình huấn luyện lại trên Figshare và Gazi. [Hướng dẫn đọc demo và các đặc trưng](docs/HOC_TU_DAU_MRI_FEATURE_FUSION.md)
 
-## Kết quả đã khóa
+Demo hiển thị cạnh nhau dự đoán của **HOG + GLCM**, **CNN embedding** và **Feature Fusion** trên cùng ảnh. Chọn **Ảnh demo so sánh ba nhánh** để xem một mẫu Validation có nhãn gốc `meningioma` và ba dự đoán khác nhau. Hai nhánh đối chứng nạp pipeline `.joblib` từ cùng báo cáo Validation của lượt đã khóa. [Khóa lựa chọn](configs/feature_fusion_test_lock.json)
+
+## Kết quả MRI v1 theo ảnh
 
 | Phương pháp | Macro F1 Validation | Accuracy Test | Macro F1 Test |
 |---|---:|---:|---:|
@@ -27,7 +29,11 @@ Trong **Xem từng bước xử lý ảnh**, demo hiển thị ảnh xám 72 × 
 
 Ba CNN dùng cùng manifest. Feature Fusion dùng bản mở rộng Train và giữ đúng 676 ảnh Validation, 1.185 ảnh Test của CNN. EfficientNet-B0 đứng đầu Validation trong nhóm CNN. Feature Fusion là đối tượng nghiên cứu ghép đặc trưng và là demo chính. ResNet18 có Accuracy Test cao hơn Feature Fusion 11,73 điểm phần trăm. [Đối chiếu hiệu năng, tốc độ CPU và hai nhánh Fusion](docs/BENCHMARK_REVIEW.md)
 
-Các chỉ số được tính theo ảnh. Benchmark thiếu mã bệnh nhân, nên tính độc lập ở cấp bệnh nhân vẫn cần được xác minh trên một bộ dữ liệu có mã ca. Với Feature Fusion, Macro F1 giảm 7,89 điểm phần trăm từ Validation sang Test. Riêng F1 của `meningioma` giảm 17,46 điểm. [Nguồn dữ liệu](docs/DATASET.md) · [Phân tích lỗi](docs/FEATURE_FUSION_ERROR_ANALYSIS.md)
+Các chỉ số ở bảng trên được tính theo ảnh. MRI v1 thiếu mã bệnh nhân. Với Feature Fusion, Macro F1 giảm 7,89 điểm phần trăm từ Validation sang Test. Riêng F1 của `meningioma` giảm 17,46 điểm. [Nguồn dữ liệu](docs/DATASET.md) · [Phân tích lỗi](docs/FEATURE_FUSION_ERROR_ANALYSIS.md)
+
+## Benchmark tách theo bệnh nhân
+
+Figshare và Gazi cung cấp 3.822 lát của 333 bệnh nhân. Train, Validation và Test có 199, 67 và 67 bệnh nhân, đủ bốn nhãn và 0 mã ca giao nhau. ResNet18 đứng đầu Validation ở cấp ca. Trên 67 ca Test, ResNet18 đạt 92,40% Macro F1, Fusion dùng ResNet18 đạt 94,17% và Fusion dùng CNN nhỏ đạt 86,59%. [Quy trình, kết quả và cách chạy](docs/PATIENT_BENCHMARK.md)
 
 ## Tài liệu và mã nguồn
 

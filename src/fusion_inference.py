@@ -1,4 +1,4 @@
-"""Suy luận ảnh đơn với encoder và SVM Feature Fusion đã khóa."""
+"""Suy luận ba nhánh trên cùng ảnh với checkpoint đã lưu."""
 
 from copy import copy
 from dataclasses import dataclass
@@ -30,6 +30,14 @@ CAM_THRESHOLD = 0.6
 
 
 @dataclass(frozen=True)
+class BranchCheckpoint:
+    method: str
+    path: Path
+    sha256: str
+    dimensions: int
+
+
+@dataclass(frozen=True)
 class FusionSelection:
     name: str
     size: int
@@ -41,6 +49,7 @@ class FusionSelection:
     svm_path: Path
     encoder_sha256: str
     svm_sha256: str
+    comparisons: tuple[BranchCheckpoint, ...]
 
 
 def locked_selection():
@@ -50,7 +59,8 @@ def locked_selection():
     if sha256(report_path) != lock["sha256"][report_name]:
         raise ValueError("Báo cáo Validation khác bản đã khóa.")
     report = read_json(report_path)
-    fusion = report["best_by_method"]["fusion"]
+    methods = report["best_by_method"]
+    texture, cnn, fusion = (methods[method] for method in ("texture", "cnn", "fusion"))
     encoder = report_path.parent / fusion["encoder"]
     svm = report_path.parent / fusion["checkpoint"]
     manifest_hash = lock["sha256"][lock["training_manifest"]]
@@ -60,12 +70,20 @@ def locked_selection():
         or report["manifest_sha256"] != manifest_hash or report["train_images"] != lock["train_images"]
         or fusion["encoder_sha256"] != lock["sha256"][encoder.relative_to(ROOT).as_posix()]
         or fusion["checkpoint_sha256"] != lock["sha256"][svm.relative_to(ROOT).as_posix()]
+        or cnn["trial"] != fusion["trial"] or cnn["encoder"] != fusion["encoder"]
+        or cnn["encoder_sha256"] != fusion["encoder_sha256"]
+        or texture["dimensions"] + cnn["dimensions"] != fusion["dimensions"]
     ):
         raise ValueError("Cấu hình suy luận khác bản đã khóa.")
+    comparisons = tuple(
+        BranchCheckpoint(method, report_path.parent / entry["checkpoint"], entry["checkpoint_sha256"],
+                         entry["dimensions"])
+        for method, entry in (("texture", texture), ("cnn", cnn))
+    )
     return FusionSelection(
         lock["selected"], report["config"]["image_size"], report["train_images"], lock["seed"],
         manifest_hash, fusion["macro_f1"], encoder, svm,
-        fusion["encoder_sha256"], fusion["checkpoint_sha256"],
+        fusion["encoder_sha256"], fusion["checkpoint_sha256"], comparisons,
     )
 
 
@@ -93,13 +111,19 @@ def glcm_preview(gray, distance, angle):
     )[:, :, 0, 0]
 
 
+def load_svm(path, checksum):
+    if sha256(path) != checksum:
+        raise ValueError("Checksum checkpoint khác bản đã khóa.")
+    svm = joblib.load(path)
+    if svm.classes_.tolist() != list(range(len(CLASSES))):
+        raise ValueError("Thứ tự lớp của SVM không tương thích.")
+    return svm
+
+
 class FusionPredictor:
     def __init__(self, selection):
         self.selection = selection
-        if (
-            sha256(selection.encoder_path) != selection.encoder_sha256
-            or sha256(selection.svm_path) != selection.svm_sha256
-        ):
+        if sha256(selection.encoder_path) != selection.encoder_sha256:
             raise ValueError("Checksum checkpoint khác bản đã khóa.")
         checkpoint = load_checkpoint(selection.encoder_path)
         if (
@@ -110,9 +134,16 @@ class FusionPredictor:
             raise ValueError("Encoder không khớp cấu hình đã khóa.")
         self.encoder = build_encoder(selection.size).eval()
         self.encoder.load_state_dict(checkpoint["encoder"])
-        self.svm = joblib.load(selection.svm_path)
-        if self.svm.classes_.tolist() != list(range(len(CLASSES))):
-            raise ValueError("Thứ tự lớp của SVM không tương thích.")
+        self.svm = load_svm(selection.svm_path, selection.svm_sha256)
+        self.comparisons = {}
+        for branch in selection.comparisons:
+            try:
+                pipeline = load_svm(branch.path, branch.sha256)
+                if pipeline.n_features_in_ == branch.dimensions:
+                    self.comparisons[branch.method] = pipeline
+            except (OSError, RuntimeError, ValueError, AttributeError):
+                # Giữ khả năng chạy Fusion nếu một đối chứng cục bộ chưa sẵn sàng.
+                continue
 
     def predict(self, image):
         gray = prepare_image(image, self.selection.size)
@@ -122,7 +153,14 @@ class FusionPredictor:
             embedding = self.encoder(tensor).numpy()
         features = np.column_stack((texture, embedding))
         prediction = int(self.svm.predict(features)[0])
-        return {"prediction": prediction, "image": gray, "texture": texture[0], "embedding": embedding[0]}
+        branch_features = {"texture": texture, "cnn": embedding}
+        comparison = {method: int(pipeline.predict(branch_features[method])[0])
+                      for method, pipeline in self.comparisons.items()}
+        comparison["fusion"] = prediction
+        return {
+            "prediction": prediction, "predictions": comparison, "image": gray,
+            "texture": texture[0], "embedding": embedding[0],
+        }
 
     def svm_details(self, result):
         features = np.concatenate((result["texture"], result["embedding"]))[None]

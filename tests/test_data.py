@@ -5,6 +5,7 @@ import torch
 from PIL import Image
 
 from scripts.audit_patient_split import audit_patient_split
+from scripts.patient_benchmark import patient_votes
 from src.audit import duplicate_groups, make_splits, structural_similarity
 from src.common import CLASSES, DATA, MANIFEST, read_manifest, sha256
 from src.data import EpochSampler, MRIImages, frame, make_loader
@@ -59,6 +60,21 @@ def test_patient_audit_requires_complete_ids_and_keeps_each_patient_in_one_split
     assert incomplete["images_missing_patient_id"]["test"] == 1
     assert incomplete["known_patients_in_multiple_splits"] == 0
     assert not incomplete["complete_and_disjoint_by_supplied_id"]
+
+
+def test_patient_votes_uses_all_slices_and_rejects_conflicting_truth():
+    rows = [
+        {"patient_id": "case-01", "source": "Figshare", "label_id": 1},
+        {"patient_id": "case-02", "source": "Gazi", "label_id": 2},
+        {"patient_id": "case-01", "source": "Figshare", "label_id": 1},
+    ]
+    assert patient_votes(rows, [1, 2, 0]) == [
+        {"patient_id": "case-01", "source": "Figshare", "truth": "meningioma", "prediction": "glioma", "images": 2},
+        {"patient_id": "case-02", "source": "Gazi", "truth": "notumor", "prediction": "notumor", "images": 1},
+    ]
+    rows[-1]["label_id"] = 0
+    with pytest.raises(ValueError, match="cùng một mã bệnh nhân"):
+        patient_votes(rows, [1, 2, 0])
 
 
 def test_pipeline_shape_and_deterministic_augmentation(tmp_path):

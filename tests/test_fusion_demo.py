@@ -39,6 +39,14 @@ def test_locked_fusion_demo_matches_saved_validation():
         assert result["image"].shape == (72, 72)
         assert CLASSES[result["prediction"]] == sample["prediction"]
         assert result["texture"].shape == (2336,) and result["embedding"].shape == (32,)
+        assert result["predictions"]["fusion"] == result["prediction"]
+        for branch in selection.comparisons:
+            if not branch.path.is_file():
+                assert branch.method not in result["predictions"]
+                continue
+            archived = read_manifest(branch.path.with_name(branch.path.stem + "-validation.csv"))
+            expected_label = next(item["prediction"] for item in archived if item["path"] == sample["path"])
+            assert CLASSES[result["predictions"][branch.method]] == expected_label
         details = predictor.svm_details(result)
         assert details["feature_count"] == 2368
         assert len(details["comparisons"]) == sum(details["votes"]) == 6
@@ -59,11 +67,15 @@ def test_locked_fusion_demo_matches_saved_validation():
         demo.radio[0].set_value("Ảnh mẫu Validation").run()
         demo.selectbox[0].set_value("U màng não").run()
         assert not demo.exception and not demo.error
-        assert any("Nhãn mô hình" in item.value for item in demo.markdown)
+        assert any("fusion-comparison" in item.value and "HOG + GLCM" in item.value and "CNN embedding" in item.value
+                   for item in demo.markdown)
         demo.toggle(key="show_fusion_steps").set_value(True)
         demo.toggle(key="show_fusion_cam").set_value(True).run()
         assert not demo.exception and not demo.error
         assert any(item.value == "Từng bước xử lý ảnh" for item in demo.subheader)
         assert any(item.value == "Grad-CAM của nhánh CNN" for item in demo.subheader)
+        if (ROOT / "experiments/PATIENT-BENCHMARK-V1/test/summary.json").is_file():
+            assert any("bệnh nhân Test" in item.value and "Figshare" in item.value for item in demo.caption)
+            assert any("Macro F1 Test (ca)" in item.value.columns for item in demo.dataframe)
     finally:
         torch.set_num_threads(threads)

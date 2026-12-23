@@ -15,7 +15,7 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 
 Để chạy đúng `FF-IMG72-4121-S44` từ một bản clone mới, cần sao chép thư mục `run/` đã bàn giao vào đường dẫn chứa `validation_report` trong khóa lựa chọn. Thư mục này chứa `validation.json`, encoder `.pt` và pipeline Fusion `.joblib`. Demo kiểm tra mã SHA-256 khi nạp. Một lượt huấn luyện mới tạo artifact và đường dẫn của lượt mới. [Khóa lựa chọn Feature Fusion](../configs/feature_fusion_test_lock.json)
 
-Để dùng ảnh mẫu Validation, đặt dữ liệu MRI v1 tại `data/raw/mri-v1/` và manifest tại `data/manifests/split.csv`. Để bật số liệu trong tab **Kết quả Test**, khôi phục `experiments/FEATURE-FUSION-72-TEST/test_metrics.json` và `confusion_matrix.png` từ lượt Test đã bàn giao.
+Để dùng ảnh mẫu Validation, đặt dữ liệu MRI v1 tại `data/raw/mri-v1/` và manifest tại `data/manifests/split.csv`. Tab **Test theo ảnh** đọc `experiments/FEATURE-FUSION-72-TEST/test_metrics.json` và `confusion_matrix.png`. Tab **Test theo bệnh nhân** đọc khóa và báo cáo Test cục bộ của lượt Figshare + Gazi. [Chạy lại benchmark tách theo bệnh nhân](PATIENT_BENCHMARK.md)
 
 ## Tái lập ba mô hình CNN
 

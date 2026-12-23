@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Trong benchmark tách theo bệnh nhân, chọn ResNet18 theo Macro F1 Validation cấp ca. Báo cáo riêng Fusion dùng ResNet18 có điểm Test cao nhất trong tám pipeline và Fusion dùng CNN nhỏ có độ trễ thấp hơn. Một ca Test tạo ra chênh lệch giữa Fusion dùng ResNet18 và ResNet18 ở cấp bệnh nhân. Giữ thứ hạng Validation làm căn cứ chọn. [Kết quả và độ trễ](docs/PATIENT_BENCHMARK.md)
+
 - Tạo benchmark có mã ca từ Figshare và Gazi. Chia theo bệnh nhân và phân tầng theo nguồn, nhãn. Chuẩn bị manifest mới cho toàn bộ mô hình CNN và Fusion. Khác biệt giữa nhãn, nguồn và chuỗi chụp được ghi cùng kết quả. [Thiết kế đánh giá tách theo bệnh nhân](docs/PATIENT_BENCHMARK.md)
 
 - Dùng cùng một bảng số liệu trong báo cáo Word và slide bảo vệ. Accuracy lấy từ 1.185 dự đoán Test đã khóa, kết quả hai nhánh thành phần lấy từ 676 ảnh Validation của lượt báo cáo, độ trễ p50 lấy từ phép đo chung trên 64 ảnh Validation. Đặt phần thiếu mã bệnh nhân trong mục thiết kế đánh giá và kết luận để làm rõ phạm vi của số đo theo ảnh. [Nguồn đối chiếu](docs/BENCHMARK_REVIEW.md)

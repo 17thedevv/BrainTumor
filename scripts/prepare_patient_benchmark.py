@@ -9,7 +9,6 @@ import os
 from pathlib import Path
 from zipfile import ZipFile
 
-import h5py
 import numpy as np
 from PIL import Image
 from sklearn.model_selection import train_test_split
@@ -34,6 +33,8 @@ SEED = 42
 
 
 def convert_figshare(directory):
+    import h5py
+
     records = []
     for span, checksum in ARCHIVES.items():
         archive = directory / f"brainTumorDataPublic_{span}.zip"
@@ -42,14 +43,14 @@ def convert_figshare(directory):
         with ZipFile(archive) as bundle:
             for member in sorted(bundle.namelist(), key=lambda name: int(Path(name).stem)):
                 with h5py.File(BytesIO(bundle.read(member))) as source:
-                    MRI = source["cjdata"]
-                    pid = "".join(chr(int(c)) for c in MRI["PID"][()].ravel()).strip()
-                    label = FIGSHARE_LABELS[int(MRI["label"][()].item())]
-                    pixels = MRI["image"][()].T.astype(np.float32)
-                span = float(np.ptp(pixels))
-                if not pid or not np.isfinite(span) or span <= 0:
+                    sample = source["cjdata"]
+                    pid = "".join(chr(int(c)) for c in sample["PID"][()].ravel()).strip()
+                    label = FIGSHARE_LABELS[int(sample["label"][()].item())]
+                    pixels = sample["image"][()].T.astype(np.float32)
+                intensity_range = float(np.ptp(pixels))
+                if not pid or not np.isfinite(intensity_range) or intensity_range <= 0:
                     raise ValueError(f"Ảnh đồng màu hoặc thiếu mã ca: {member}")
-                image = Image.fromarray(np.rint((pixels - pixels.min()) * (255 / span)).astype(np.uint8))
+                image = Image.fromarray(np.rint((pixels - pixels.min()) * (255 / intensity_range)).astype(np.uint8))
                 path = IMAGES / label / f"{int(Path(member).stem):04d}.png"
                 path.parent.mkdir(parents=True, exist_ok=True)
                 image.save(path)
