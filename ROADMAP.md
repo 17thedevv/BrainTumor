@@ -44,4 +44,5 @@
 | Đánh giá và cập nhật bản bàn giao theo benchmark bệnh nhân | COMPLETED | Tám pipeline khóa theo Validation, 67 ca Test, đo CPU trên 64 lát Validation, tab Test theo bệnh nhân, báo cáo 5 trang và 12 slide |
 | Test MRI ngoài nguồn | COMPLETED | 80 ca có mã từ ba nguồn, đủ bốn nhãn, 880 lát axial. Đã khóa manifest, đánh giá ba pipeline, lưu dự đoán và kiểm lại chỉ số |
 | Rà soát cách lấy lát và tiền xử lý MRI | COMPLETED | Đối chứng theo ca trên Validation, tám cấu hình, kiểm độ phủ vùng u bằng mask Gazi và đối chiếu 31 SHA-256 của khóa và kết quả Test |
+| Khóa cohort MRI ngoài nguồn V2 | COMPLETED | 44 mã BIDS từ hai snapshot OpenNeuro, 11 ca mỗi nhãn, 484 lát mỗi ngưỡng. Khóa manifest chung sau khi rà với 10.396 ảnh từ các tập đã dùng |
 | Đồng bộ tài liệu bảo vệ với kết quả đối chiếu | COMPLETED | Báo cáo Word 4 trang và PowerPoint 11 slide. Bảng số liệu khớp kết quả đã lưu và phần giới hạn nêu rõ thiếu mã bệnh nhân |

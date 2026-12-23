@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Chốt cohort ghép `EXTERNAL-MRI-V2` từ hai snapshot OpenNeuro với 11 ca ở mỗi nhãn. Giữ `tighter_axial` 55% đã chọn trên Validation và thêm đối chứng `reference_wide` 25% ghép cặp trên cùng 44 ca. Ba checkpoint dùng chung manifest. Chốt checksum đầu vào và kiểm các kết quả Test cũ trước suy luận. [Giao thức V2](docs/EXTERNAL_MRI_TEST_V2.md)
+
 - Chọn ngưỡng diện tích tiền cảnh 55% làm ứng viên chung từ Validation. Giữ cửa sổ theo volume, toàn khung và biểu quyết trên mọi lát được chọn. Mức tăng trung bình 0,35 điểm Macro F1 và các khoảng bootstrap ghép cặp chứa 0. Cấu hình ứng viên cần một tập đánh giá mới để kiểm chứng ngoài nguồn. [Đối chứng Validation](docs/MRI_PREPROCESSING_VALIDATION.md)
 
 - Giữ kết quả Test ngoài nguồn theo kế hoạch đã khóa. Ba pipeline đều suy giảm mạnh và hai khoảng bootstrap ghép cặp so với ResNet18 chứa 0. Khi trình bày kết quả, nêu đồng thời khác biệt nguồn, chuỗi MRI và quy tắc lấy lát, vì lần chạy này chưa đo riêng đóng góp của từng yếu tố. [Phân tích Test ngoài nguồn](docs/EXTERNAL_MRI_TEST.md)
