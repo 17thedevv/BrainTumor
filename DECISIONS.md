@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Bản bảo vệ dùng phép đối chứng trên cùng 67 ca Validation ở 55% để diễn giải từng khối HOG và GLCM. HOG đóng góp lớn nhất trong các khối ghép riêng với CNN nhỏ, còn ghép từng khối với embedding ResNet18 giữ nguyên dự đoán cấp ca. Mô hình báo cáo chính vẫn là ResNet18 `EXP-02`, chọn theo Macro F1 86,95% ở benchmark Validation. [Đối chứng từng khối](docs/TEXTURE_ABLATION_VALIDATION.md) · [Benchmark chốt mô hình](docs/FINAL_MODEL_BENCHMARK.md)
+
 - Diễn giải đóng góp của HOG và GLCM theo từng encoder và trên cùng Validation cấp ca. HOG đóng góp phần lớn mức tăng quan sát được ở CNN nhỏ, còn lợi ích tăng thêm khi ghép GLCM sau HOG chưa rõ. Ở ResNet18 embedding + SVM, ghép riêng HOG hoặc GLCM giữ cùng dự đoán của 67 ca. [Đối chứng từng khối đặc trưng](docs/TEXTURE_ABLATION_VALIDATION.md)
 
 - Trình bày ResNet18 `EXP-02` là mô hình chính theo benchmark Validation cấp ca ở cấu hình `tighter_axial`. Giữ các bảng kết quả đã khóa của MRI v1 và benchmark bệnh nhân để truy nguyên phép đo. Trong phần đóng góp của Feature Fusion, nêu đối chứng HOG + GLCM theo từng embedding trên Validation dùng lát gốc cùng giới hạn tổng quát hóa quan sát được trên hai Test ngoài nguồn. [Benchmark chốt mô hình](docs/FINAL_MODEL_BENCHMARK.md)

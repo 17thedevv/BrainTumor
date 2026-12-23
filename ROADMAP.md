@@ -50,3 +50,4 @@
 | Đồng bộ tài liệu bảo vệ với kết quả đối chiếu | COMPLETED | Báo cáo Word 4 trang và PowerPoint 11 slide. Bảng số liệu khớp kết quả đã lưu và phần giới hạn nêu rõ thiếu mã bệnh nhân |
 | Đồng bộ bản bảo vệ với benchmark chốt mô hình | COMPLETED | Báo cáo Word 6 trang và PowerPoint 14 slide. Chốt ResNet18 theo Validation, bổ sung bảng ba checkpoint và Test ngoài nguồn. Kiểm trên Word, PowerPoint và đối chiếu 52 SHA-256 |
 | Đối chứng ghép riêng HOG và GLCM | COMPLETED | Tám biến thể trên cùng 900 lát của 67 ca Validation. Khớp hai SVM embedding gốc, tính lại số liệu ghép cặp từ CSV và kiểm 52 SHA-256 Test |
+| Đồng bộ đối chứng HOG và GLCM vào bản bảo vệ | COMPLETED | Bảng 11 trong báo cáo Word 7 trang và slide 14 trong PowerPoint 15 slide. Đối chiếu số liệu Validation, giữ lựa chọn ResNet18 và kiểm 52 SHA-256 Test |
