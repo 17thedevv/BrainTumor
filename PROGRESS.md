@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Đã xác minh các chỉ mục ca từ TCGA-LGG, UCLA CNP và Paired Head CT-MRI. Thử đọc ảnh TCGA-LGG và NIfTI từ Zenodo, xác minh trục ảnh và quy tắc chọn 11 lát. Đã ghi kế hoạch 20 ca mỗi lớp, dùng ba checkpoint của PATIENT-BENCHMARK-V1. Bằng chứng khảo sát ở `reports/metrics/external_mri_zenodo_index.log` và `external_mri_v1_input_check.log`. [Thiết kế Test ngoài nguồn](docs/EXTERNAL_MRI_TEST.md)
+
 - Đã huấn luyện lại ba CNN và năm pipeline SVM trên cùng manifest có mã bệnh nhân. Khóa Validation chọn ResNet18, Macro F1 91,32% cấp ca. Trên 67 ca Test đã giữ riêng, ResNet18 đạt 92,40% Macro F1 và Fusion dùng ResNet18 đạt 94,17%, hơn một ca `meningioma` đúng. Fusion dùng CNN nhỏ đạt 86,59% Macro F1 Test với CPU p50 8,05 ms, so với 17,76 ms của ResNet18. Bằng chứng trong `experiments/PATIENT-BENCHMARK-V1/`, log `reports/metrics/patient_benchmark_v1_*.log` và bảng đối chiếu ghép cặp. [Kết quả theo bệnh nhân](docs/PATIENT_BENCHMARK.md)
 
 - Đã hoàn thiện phần so sánh ba nhánh trong demo và thêm tab **Test theo bệnh nhân** đọc kết quả từ khóa cục bộ. README dẫn đến đúng một ứng dụng chính. Đã cập nhật báo cáo Word 5 trang và deck PowerPoint 12 slide, đối chiếu bảng với kết quả lưu. Kiểm thử đạt 18/18, gồm giao diện, bỏ phiếu theo ca và kiểm tra mã bệnh nhân. Bằng chứng render và kiểm tài liệu trong `reports/metrics/final_package_review/`. [Báo cáo Word](reports/final/Bao_cao_MRI_Feature_Fusion.docx) · [Slide](reports/final/Slide_bao_ve_MRI_Feature_Fusion.pptx)

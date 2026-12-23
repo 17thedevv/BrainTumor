@@ -1,0 +1,44 @@
+{
+  "id": "EXTERNAL-MRI-V1",
+  "locked_study": "PATIENT-BENCHMARK-V1",
+  "models": ["EXP-02", "FF-RESNET", "FF-COMPACT"],
+  "labels": ["glioma", "meningioma", "notumor", "pituitary"],
+  "patients_per_label": 20,
+  "selection_seed": 42,
+  "slices_per_patient": 11,
+  "foreground_min_fraction_of_peak": 0.25,
+  "foreground_min_normalized_intensity": 0.08,
+  "intensity_percentiles_positive": [1, 99],
+  "sources": {
+    "glioma": {
+      "name": "TCGA-LGG-Mask",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/mateuszbuda/lgg-mri-segmentation",
+      "archive_sha256": "cac105de01272f0ca28dc56178f8d164a7df85d118a5b4baca388d6bcb4e854e",
+      "sequence": "CE-T1w"
+    },
+    "meningioma": {
+      "name": "Paired-Head-CT-MRI-17486320",
+      "url": "https://zenodo.org/api/records/17486320/files/meningioma.zip/content",
+      "archive_bytes": 4517987493,
+      "sequence": "CE-T1w"
+    },
+    "notumor": {
+      "name": "OpenNeuro-ds000030",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds000030",
+      "sequence": "T1w",
+      "control_filter": "diagnosis=CONTROL, T1w=1, ghost_NoGhost=No_ghost"
+    },
+    "pituitary": {
+      "name": "Paired-Head-CT-MRI-17486320",
+      "url": "https://zenodo.org/api/records/17486320/files/pituitary-tumor.zip/content",
+      "archive_bytes": 26706558487,
+      "sequence": "CE-T1w"
+    }
+  },
+  "rules": {
+    "selection": "Sắp xếp ca đủ điều kiện theo SHA-256 của seed, nhãn và mã ca. Lấy 20 ca mỗi nhãn. Bỏ ca thiếu chuỗi, không đủ lát hoặc có ảnh khớp nguồn phát triển và lấy ca tiếp theo theo cùng thứ tự.",
+    "axial_slices": "Không dùng mask. Chọn 11 lát axial phân bố đều trên các lát có diện tích tiền cảnh từ 25% đỉnh trở lên. Giữ toàn khung.",
+    "patient_vote": "Gộp nhãn lát theo đa số, hòa thì theo thứ tự CLASSES của checkpoint gốc.",
+    "inference": "Dùng nguyên khóa PATIENT-BENCHMARK-V1. Giữ tiền xử lý, trọng số, thứ tự nhãn và quy tắc bỏ phiếu. Khóa manifest Test ngoài nguồn trước khi suy luận."
+  }
+}
