@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Đã khóa và đánh giá pilot ngoài nguồn V3 trên 32 ca từ bốn nguồn. Macro F1 lần lượt là 29,23% cho ResNet18, 34,24% cho Fusion ResNet18 và 10,00% cho Fusion CNN nhỏ. Rà trùng 11.326 ảnh tham chiếu, kiểm 52 SHA-256 Test cũ. [Kết quả Phase 5](docs/RESEARCH_AUDIT.md)
+
 - Đã đo sáu biến thể cân khối và PCA. HOG + GLCM nâng CNN nhỏ lên 84,07% Macro F1. Ba biến thể ghép ResNet18 giữ nguyên dự đoán cấp ca. Đã lưu bảng độ trễ CPU và kích thước các pipeline. [Kết quả Phase 4](docs/RESEARCH_AUDIT.md)
 
 - Đã đối chứng 15 lượt luyện đầu phân loại với encoder giữ nguyên và cùng Validation. Cửa sổ p1–p99 tăng 1,19 điểm so với đối chứng, thấp hơn ResNet18 đã khóa. Gộp xác suất và top-half margin cùng đúng thêm một ca khi giữ checkpoint. [Kết quả Phase 3](docs/RESEARCH_AUDIT.md)

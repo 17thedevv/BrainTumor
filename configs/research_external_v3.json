@@ -1,0 +1,15 @@
+{
+  "id": "RESEARCH-EXTERNAL-V3",
+  "patients_per_label": 8,
+  "sampling_seed": 42,
+  "models": ["EXP-02", "FF-RESNET", "FF-COMPACT"],
+  "preprocessing": "tighter_axial",
+  "sources": {
+    "glioma": {"id": "ds007045", "version": "3.0.0", "tree": "54239f20935604b5e4c900850c1c9e4832c6affa", "license": "CC0", "series": "run-02_T1w"},
+    "meningioma": {"id": "ds007345", "version": "1.0.2", "tree": "c83e1d3ca8883d3695b6528441d255cc12b39e96", "license": "CC0", "series": "run-02_T1w"},
+    "notumor": {"id": "ds004173", "version": "1.0.2", "tree": "fb45b349f21faa4b65ad23089788bbea30d07d74", "license": "CC0", "series": "acq-standard_T1w"},
+    "pituitary": {"id": "figshare-27894084", "file_id": 50793273, "bytes": 47245902155, "license": "CC BY", "series": "T1-CE"}
+  },
+  "criteria": "Mã ca gốc và một volume T1w mỗi ca. Các nhóm u dùng ảnh trước mổ sau tiêm, nhóm chứng dùng MPRAGE. Xếp theo SHA-256(seed:nguồn:mã ca) trong từng nhãn. Rà trùng các manifest trước. Chốt đủ bốn nhãn trước suy luận, bỏ ca thiếu đúng chuỗi hoặc không vượt kiểm tra dữ liệu.",
+  "analysis": "Macro F1 và Accuracy cấp ca, chỉ số từng lớp, nhầm theo nguồn. Đây là thăm dò bốn nguồn với nhãn đồng biến với nguồn; không dùng để chọn hay điều chỉnh cấu hình."
+}

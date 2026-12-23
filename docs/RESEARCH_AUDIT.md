@@ -80,3 +80,28 @@ HOG + GLCM cân khối tăng 11,60 điểm cho CNN nhỏ với khoảng bootstra
 ```powershell
 .venv/Scripts/python.exe -X utf8 -u -m scripts.research_fusion
 ```
+
+## Phase 5 · Pilot ngoài nguồn V3
+
+Chưa xác minh được một bộ mới đủ bốn nhãn có mã ca, vì vậy pilot ghép bốn nguồn công khai. Mỗi nhãn có 8 ca. Rà nguồn dùng trang dữ liệu, chỉ mục ca, tệp mô tả chuỗi và metadata phát hành. Định nghĩa từng nhãn bám theo hồ sơ gốc và hẹp hơn bài toán bốn lớp.
+
+| Nhãn | Nguồn, phiên bản | Giấy phép | Ca ứng viên | Chuỗi và phạm vi nhãn |
+|---|---|---|---:|---|
+| `glioma` | [OpenNeuro ds007045 v3.0.0](https://openneuro.org/datasets/ds007045/versions/3.0.0) | CC0 | 363 | T1w sau gadolinium `run-02` trước mổ. Glioblastoma nguyên phát. [Mô tả bộ dữ liệu](https://github.com/OpenNeuroDatasets/ds007045/tree/3.0.0) |
+| `meningioma` | [OpenNeuro ds007345 v1.0.2](https://openneuro.org/datasets/ds007345/versions/1.0.2) | CC0 | 37 | T1w sau tiêm `run-02` có xác nhận trong sidecar, trước mổ. U màng não rãnh khứu. [Báo cáo nguồn](https://pmc.ncbi.nlm.nih.gov/articles/PMC13194104/) |
+| `notumor` | [MR-ART ds004173 v1.0.2](https://openneuro.org/datasets/ds004173/versions/1.0.2) | CC0 | 148 | Một volume MPRAGE `acq-standard_T1w` mỗi người, nhóm tình nguyện khỏe mạnh. [Báo cáo nguồn](https://www.nature.com/articles/s41597-022-01694-8) |
+| `pituitary` | [Pandit và cộng sự, Figshare 27894084](https://doi.org/10.6084/m9.figshare.27894084) | CC BY 4.0 | 136 | NIfTI T1w sau tiêm trước mổ đã qua tiền xử lý của nguồn. U thần kinh nội tiết tuyến yên. [Báo cáo nguồn](https://www.nature.com/articles/s41597-024-04218-8) |
+
+**Kiểm tra trước suy luận.** Xếp ca theo SHA-256 từ seed 42, nguồn và mã ca. Bản mirror ds007045 theo v3.0.0, khiến kiểm tra checksum với chỉ mục v2.0.1 thất bại. Dùng đúng chỉ mục v3.0.0 trước khi chốt. Nhóm chứng ban đầu ds000117 thiếu tệp tương ứng trên mirror nên thay bằng MR-ART trước suy luận. Bỏ một ca u màng não thiếu xác nhận tiêm và một ca có volume trả 404. Chọn các ca kế theo cùng thứ tự xếp. Pandit tải từng volume theo phạm vi byte trong ZIP chính thức và đối chiếu dung lượng, CRC và SHA-256. Không có lựa chọn ca dựa trên điểm mô hình.
+
+32 mã ca và 352 lát qua điều kiện hợp lệ đều nằm trong manifest mới. Mỗi ca có 11 lát axial theo tiền cảnh 55%, không cần mask u. Rà trùng với 11.326 ảnh tham chiếu từ MRI v1, Figshare–Gazi và V1/V2 cho 0 ca bị chặn và 0 cặp đạt ngưỡng trùng liên quan pilot. Kiểm tra theo mã nguồn và ảnh không xác lập được danh tính xuyên cơ sở. Khóa SHA-256 `306a1007ce9db6376fcdab9a888bda91c15ac65b48269b7ac6d4bca0e3e8e376` ghi cả manifest, 32 volume, cấu hình, script, khóa checkpoint và 52 mã băm Test cũ.
+
+| Mô hình | Ca đúng | Accuracy cấp ca | Macro F1 cấp ca | Recall `glioma` / `meningioma` / `notumor` / `pituitary` |
+|---|---:|---:|---:|---:|
+| ResNet18 `EXP-02` | 11/32 | 34,38% | 29,23% | 75,00% / 0,00% / 62,50% / 0,00% |
+| Fusion ResNet18 `FF-RESNET` | 14/32 | 43,75% | 34,24% | 75,00% / 0,00% / 100,00% / 0,00% |
+| Fusion CNN nhỏ `FF-COMPACT` | 8/32 | 25,00% | 10,00% | 100,00% / 0,00% / 0,00% / 0,00% |
+
+Fusion ResNet18 đúng thêm ba ca `notumor` so với ResNet18. Cả ba mô hình bỏ sót toàn bộ `meningioma` và `pituitary`. Fusion CNN nhỏ dự đoán tất cả ca là `glioma`. V3 tiếp tục cho thấy khả năng chuyển nguồn yếu. Mỗi nhãn chỉ đến từ một bộ, số ca nhỏ, và nhóm chứng dùng T1w chuẩn trong khi các nhóm u dùng T1w sau tiêm. Vì vậy, khác biệt chuỗi, nguồn và định nghĩa nhãn chưa thể tách riêng. Lựa chọn mô hình vẫn dựa trên Validation Figshare–Gazi.
+
+`experiments/RESEARCH-GENERALIZATION-V1/external-v3/` lưu chỉ mục, khóa, kết quả rà trùng, CSV dự đoán cấp lát và ca, cùng ma trận nhầm và precision/recall/F1 từng lớp. Các lượt tải, lỗi trước chốt, chuẩn bị và đánh giá nằm trong `reports/metrics/research_external_*.log`. [Tái lập](REPRODUCIBILITY.md#tái-lập-kiểm-toán-nghiên-cứu)
