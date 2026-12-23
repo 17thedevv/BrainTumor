@@ -49,3 +49,4 @@
 | Benchmark chốt mô hình | COMPLETED | Suy luận lại 900 lát của 67 ca Validation theo ngưỡng đã khóa, đo CPU trên cùng 64 lát, chọn ResNet18 theo Macro F1 và kiểm 48 SHA-256 của các Test cũ |
 | Đồng bộ tài liệu bảo vệ với kết quả đối chiếu | COMPLETED | Báo cáo Word 4 trang và PowerPoint 11 slide. Bảng số liệu khớp kết quả đã lưu và phần giới hạn nêu rõ thiếu mã bệnh nhân |
 | Đồng bộ bản bảo vệ với benchmark chốt mô hình | COMPLETED | Báo cáo Word 6 trang và PowerPoint 14 slide. Chốt ResNet18 theo Validation, bổ sung bảng ba checkpoint và Test ngoài nguồn. Kiểm trên Word, PowerPoint và đối chiếu 52 SHA-256 |
+| Đối chứng ghép riêng HOG và GLCM | COMPLETED | Tám biến thể trên cùng 900 lát của 67 ca Validation. Khớp hai SVM embedding gốc, tính lại số liệu ghép cặp từ CSV và kiểm 52 SHA-256 Test |
