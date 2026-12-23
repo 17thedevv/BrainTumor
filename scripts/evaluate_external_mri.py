@@ -2,12 +2,15 @@
 
 import argparse
 from collections import Counter
+import hashlib
+from pathlib import PurePosixPath
+import zlib
 
 import joblib
 import numpy as np
 import torch
 
-from scripts.download_external_mri import PLAN
+from scripts.download_external_mri import PLAN, RAW
 from scripts.patient_benchmark import OUTPUT as DEVELOPMENT, cnn_outputs, compact_embeddings, persist_predictions, verified_lock, verify_images
 from scripts.prepare_external_mri import LOCK, MANIFEST
 from src.common import CLASSES, read_json, read_manifest, sha256, write_csv, write_json
@@ -39,6 +42,29 @@ def paired_macro_f1(truth, first, second):
     }
 
 
+def verify_paired_downloads(cases):
+    indexes = {
+        group: {item["path"]: item for item in read_json(RAW / f"{group}_index.json")}
+        for group in ("meningioma", "pituitary-tumor")
+    }
+    for case in cases.values():
+        if case["label"] not in ("meningioma", "pituitary"):
+            continue
+        group, subject, _ = PurePosixPath(case["reference"]).parts
+        entry = indexes[group][case["reference"]]
+        path = RAW / case["label"] / f"{subject}.nii.gz"
+        if path.stat().st_size != entry["size"]:
+            raise ValueError(f"Kích thước NIfTI khác mục ZIP: {path.name}")
+        checksum = hashlib.sha256()
+        crc = 0
+        with path.open("rb") as stream:
+            while data := stream.read(1024 * 1024):
+                checksum.update(data)
+                crc = zlib.crc32(data, crc)
+        if f"{crc:08x}" != entry["crc32"] or checksum.hexdigest() != case["source_sha256"]:
+            raise ValueError(f"NIfTI không khớp chỉ mục ZIP và khóa Test: {path.name}")
+
+
 def verify_external():
     plan = read_json(PLAN)
     frozen = read_json(LOCK)
@@ -61,6 +87,10 @@ def verify_external():
         raise ValueError("Số ca theo nhãn khác kế hoạch.")
     if set(Counter(row["patient_id"] for row in rows).values()) != {plan["slices_per_patient"]}:
         raise ValueError("Số lát theo ca khác kế hoạch.")
+    for path, expected in frozen["source_index_sha256"].items():
+        if sha256(RAW / path) != expected:
+            raise ValueError(f"Chỉ mục nguồn khác khóa: {path}")
+    verify_paired_downloads(frozen["cases"])
     verify_images(rows)
     return plan, study, rows
 

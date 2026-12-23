@@ -35,6 +35,8 @@ Các chỉ số ở bảng trên được tính theo ảnh. MRI v1 thiếu mã b
 
 Figshare và Gazi cung cấp 3.822 lát của 333 bệnh nhân. Train, Validation và Test có 199, 67 và 67 bệnh nhân, đủ bốn nhãn và 0 mã ca giao nhau. ResNet18 đứng đầu Validation ở cấp ca. Trên 67 ca Test, ResNet18 đạt 92,40% Macro F1, Fusion dùng ResNet18 đạt 94,17% và Fusion dùng CNN nhỏ đạt 86,59%. [Quy trình, kết quả và cách chạy](docs/PATIENT_BENCHMARK.md)
 
+Trên 80 ca Test ngoài nguồn, Accuracy theo ca giảm xuống 20,00% với ResNet18 và 17,50% với mỗi biến thể Fusion. Cả ba dùng checkpoint đã khóa và cùng 880 lát axial. [Nguồn dữ liệu, ma trận và kết quả ngoài nguồn](docs/EXTERNAL_MRI_TEST.md)
+
 ## Tài liệu và mã nguồn
 
 | Nội dung | Vị trí |

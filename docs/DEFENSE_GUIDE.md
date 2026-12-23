@@ -2,6 +2,8 @@
 
 ## Chọn nội dung trình diễn
 
+**Ba checkpoint hoạt động thế nào ngoài nguồn huấn luyện?** Trên 80 ca ngoài nguồn, ResNet18 đạt 20,00% Accuracy và 15,17% Macro F1 theo ca. Hai biến thể Fusion cùng đạt 17,50% Accuracy. Cả ba đều sai 20 ca đối chứng UCLA và thường gán nhãn `glioma`. Kết quả giới hạn kết luận tổng quát hóa của đồ án. Khi trình bày, nêu rõ đây là đánh giá trên cùng một tập axial ghép từ ba nghiên cứu, giữ nguyên checkpoint đã khóa. [Kết quả Test ngoài nguồn](EXTERNAL_MRI_TEST.md)
+
 **Vì sao trình diễn Feature Fusion khi ResNet18 đạt Accuracy cao hơn?** Đề tài khảo sát cách kết hợp HOG, GLCM và đặc trưng học bằng CNN. Trên Validation, Fusion đạt Macro F1 90,33%, cao hơn HOG + GLCM 1,33 điểm phần trăm và cao hơn CNN embedding 14,01 điểm. Trên cùng Test theo ảnh, ResNet18 đứng đầu với 94,77% Accuracy và Fusion đạt 83,04%. Lợi thế đo được của Fusion là thời gian từ byte ảnh đến nhãn trên CPU của nhóm, p50 10,54 ms so với 117,71 ms của ResNet18. Demo cho xem đặc trưng trung gian và sáu quyết định SVM theo cặp. [Bảng đối chiếu và điều kiện đo](BENCHMARK_REVIEW.md)
 
 **Đã đánh giá trên bệnh nhân mới như thế nào?** MRI v1 thiếu mã ca nên kết quả cũ tính theo ảnh. Trong đợt mới, nhóm huấn luyện lại trên Figshare và Gazi, tách đủ 333 bệnh nhân theo mã ca và giữ 67 ca cho Test. Fusion dùng ResNet18 nhận ra 15/17 ca `meningioma`, so với 14/17 của ResNet18. ResNet18 được chọn theo Validation và Fusion dùng CNN nhỏ có p50 8,05 ms trên máy đo. Hai nguồn có cơ cấu nhãn và chuỗi chụp khác nhau. Đánh giá ngoài cơ sở vẫn cần dữ liệu độc lập đủ bốn lớp. [Benchmark tách theo bệnh nhân](PATIENT_BENCHMARK.md)

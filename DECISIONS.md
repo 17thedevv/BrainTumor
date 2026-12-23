@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Giữ kết quả Test ngoài nguồn theo kế hoạch đã khóa. Ba pipeline đều suy giảm mạnh và hai khoảng bootstrap ghép cặp so với ResNet18 chứa 0. Khi trình bày kết quả, nêu đồng thời khác biệt nguồn, chuỗi MRI và quy tắc lấy lát, vì lần chạy này chưa đo riêng đóng góp của từng yếu tố. [Phân tích Test ngoài nguồn](docs/EXTERNAL_MRI_TEST.md)
+
 - Dùng Test ngoài nguồn ghép từ TCGA-LGG, UCLA CNP và Paired Head CT-MRI. Hai lớp meningioma và pituitary dùng cùng nguồn CE-T1w. Chốt cách lấy lát phủ vùng tiền cảnh theo axial trước suy luận và khóa manifest ngoài nguồn với khóa checkpoint cũ. [Giao thức đã chốt](docs/EXTERNAL_MRI_TEST.md)
 
 - Trong benchmark tách theo bệnh nhân, chọn ResNet18 theo Macro F1 Validation cấp ca. Báo cáo riêng Fusion dùng ResNet18 có điểm Test cao nhất trong tám pipeline và Fusion dùng CNN nhỏ có độ trễ thấp hơn. Một ca Test tạo ra chênh lệch giữa Fusion dùng ResNet18 và ResNet18 ở cấp bệnh nhân. Giữ thứ hạng Validation làm căn cứ chọn. [Kết quả và độ trễ](docs/PATIENT_BENCHMARK.md)

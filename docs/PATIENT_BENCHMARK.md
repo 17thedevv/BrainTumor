@@ -17,6 +17,8 @@ Gộp tất cả lát của một bệnh nhân, phân tầng ca theo nguồn và
 
 Meningioma và pituitary đến từ Figshare. Notumor đến từ Gazi. Figshare dùng T1 có tiêm tương phản, còn các lát Gazi trong đợt này dùng T1w gốc. Kết quả đo khả năng phân loại bệnh nhân khác trong hai nguồn đã lấy mẫu, với nguy cơ mô hình học đặc điểm nguồn và quy trình chọn lát. Đánh giá ngoài cơ sở với đủ bốn nhãn vẫn cần một cohort độc lập có thiết kế phù hợp.
 
+Đợt đánh giá tiếp theo giữ ba checkpoint và chạy trên 80 ca từ TCGA-LGG, Paired Head CT-MRI và UCLA CNP. [Kết quả Test ngoài nguồn](EXTERNAL_MRI_TEST.md)
+
 ## Thiết kế so sánh
 
 Huấn luyện lại Custom CNN, ResNet18 và EfficientNet-B0 với đầu vào 160 × 160 và tối đa bốn epoch trên cùng manifest. Hai mô hình chuyển giao khởi tạo từ ImageNet. Chọn epoch theo Macro F1 Validation cấp ảnh. MRI v1 có ảnh dẫn xuất từ Figshare và các đợt mở rộng từng đưa Gazi vào Train. Lượt mới bắt đầu từ trọng số khởi tạo của từng cấu hình.

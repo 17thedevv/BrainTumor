@@ -42,5 +42,5 @@
 | Xác minh bệnh nhân trên benchmark Nickparvar v1 | BLOCKED | Hai manifest MRI v1 thiếu mã bệnh nhân ở mọi ảnh |
 | Benchmark Figshare và Gazi tách theo bệnh nhân | COMPLETED | 3.822 ảnh của 333 ca, 199 Train, 67 Validation, 67 Test. Đủ bốn nhãn và 0 ca giao giữa các tập |
 | Đánh giá và cập nhật bản bàn giao theo benchmark bệnh nhân | COMPLETED | Tám pipeline khóa theo Validation, 67 ca Test, đo CPU trên 64 lát Validation, tab Test theo bệnh nhân, báo cáo 5 trang và 12 slide |
-| Test MRI ngoài nguồn | IN_PROGRESS | Đã xác minh nguồn có mã ca và đủ bốn nhãn khi ghép. Đã chốt quy tắc lấy mẫu và checkpoint trước suy luận |
+| Test MRI ngoài nguồn | COMPLETED | 80 ca có mã từ ba nguồn, đủ bốn nhãn, 880 lát axial. Đã khóa manifest, đánh giá ba pipeline, lưu dự đoán và kiểm lại chỉ số |
 | Đồng bộ tài liệu bảo vệ với kết quả đối chiếu | COMPLETED | Báo cáo Word 4 trang và PowerPoint 11 slide. Bảng số liệu khớp kết quả đã lưu và phần giới hạn nêu rõ thiếu mã bệnh nhân |

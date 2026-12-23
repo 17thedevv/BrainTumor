@@ -5,7 +5,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from io import BytesIO
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 import time
 from zipfile import ZipFile
 
@@ -30,7 +30,8 @@ class IneligibleCase(ValueError):
 
 def tcga_volume(archive, case):
     prefix = f"kaggle_3m/{case.reference}/{case.reference}_"
-    names = sorted((name for name in archive.namelist() if name.startswith(prefix) and not name.endswith("_mask.tif")),
+    names = sorted((name for name in archive.namelist()
+                    if name.startswith(prefix) and name.endswith(".tif") and not name.endswith("_mask.tif")),
                    key=lambda name: int(PurePosixPath(name).stem.rsplit("_", 1)[-1]))
     slices = []
     has_contrast = False
@@ -94,7 +95,8 @@ def materialize(case, plan, archive):
         file = directory / f"axial-{index:03d}.png"
         image.save(file)
         rows.append(scan((case.patient_id, case.label, case.source, file)))
-    return rows, sha256(path)
+    checksum = plan["sources"]["glioma"]["archive_sha256"] if case.label == "glioma" else sha256(path)
+    return rows, checksum
 
 
 def cross_cohort_collisions(development, external):

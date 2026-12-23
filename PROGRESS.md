@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Đã chạy ResNet18 và hai Fusion đã khóa trên 80 ca Test ngoài nguồn, 20 ca mỗi nhãn, 880 lát. Accuracy theo ca lần lượt 20,00%, 17,50% và 17,50%. Macro F1 lần lượt 15,17%, 11,50% và 11,14%. Lượt đầu trích lát gặp lỗi giải nén một NIfTI sau tải đồng thời. Đã tải lại đúng mục ZIP, kiểm CRC và SHA-256 rồi khóa manifest. Tính lại chỉ số và bỏ phiếu cấp ca từ CSV, xác nhận cả ba pipeline tái tạo 751/751 dự đoán Test nội bộ. Kiểm thử đạt 18/18. Bằng chứng tại `experiments/EXTERNAL-MRI-V1/`, `reports/metrics/external_mri_v1_verify.log` và các log cùng tiền tố. [Kết quả Test ngoài nguồn](docs/EXTERNAL_MRI_TEST.md)
+
 - Đã xác minh các chỉ mục ca từ TCGA-LGG, UCLA CNP và Paired Head CT-MRI. Thử đọc ảnh TCGA-LGG và NIfTI từ Zenodo, xác minh trục ảnh và quy tắc chọn 11 lát. Đã ghi kế hoạch 20 ca mỗi lớp, dùng ba checkpoint của PATIENT-BENCHMARK-V1. Bằng chứng khảo sát ở `reports/metrics/external_mri_zenodo_index.log` và `external_mri_v1_input_check.log`. [Thiết kế Test ngoài nguồn](docs/EXTERNAL_MRI_TEST.md)
 
 - Đã huấn luyện lại ba CNN và năm pipeline SVM trên cùng manifest có mã bệnh nhân. Khóa Validation chọn ResNet18, Macro F1 91,32% cấp ca. Trên 67 ca Test đã giữ riêng, ResNet18 đạt 92,40% Macro F1 và Fusion dùng ResNet18 đạt 94,17%, hơn một ca `meningioma` đúng. Fusion dùng CNN nhỏ đạt 86,59% Macro F1 Test với CPU p50 8,05 ms, so với 17,76 ms của ResNet18. Bằng chứng trong `experiments/PATIENT-BENCHMARK-V1/`, log `reports/metrics/patient_benchmark_v1_*.log` và bảng đối chiếu ghép cặp. [Kết quả theo bệnh nhân](docs/PATIENT_BENCHMARK.md)

@@ -6,10 +6,12 @@ from concurrent.futures import ThreadPoolExecutor
 import csv
 from dataclasses import dataclass
 from hashlib import sha256 as digest
+import os
 from pathlib import Path, PurePosixPath
 import shutil
 import time
 from zipfile import BadZipFile, ZipFile
+import zlib
 
 from src.common import ROOT, read_json, sha256, write_json
 
@@ -32,7 +34,7 @@ def download(url, target):
     if target.is_file():
         return
     target.parent.mkdir(parents=True, exist_ok=True)
-    temp = target.with_suffix(target.suffix + ".partial")
+    temp = target.with_suffix(f"{target.suffix}.{os.getpid()}.partial")
     for attempt in range(3):
         try:
             with requests.get(url, stream=True, timeout=(20, 90)) as response:
@@ -52,7 +54,7 @@ def download(url, target):
 
 
 def paired_index(group, url, expected_size):
-    from remotezip import RemoteIOError, RemoteZip
+    from remotezip import RemoteZip
 
     inventory = RAW / f"{group}_index.json"
     if not inventory.exists():
@@ -113,10 +115,19 @@ def fetch_case(case, plan):
     source = plan["sources"][case.label]
     if case.label == "notumor":
         download(f'{source["url"]}/{case.reference}', case.path)
-    elif not case.path.exists():
+    else:
         expected = paired_index(case.reference.split("/")[0], source["url"], source["archive_bytes"])[case.reference]
+        if case.path.is_file() and case.path.stat().st_size == expected["size"]:
+            crc = 0
+            with case.path.open("rb") as stream:
+                while data := stream.read(1024 * 1024):
+                    crc = zlib.crc32(data, crc)
+            if f"{crc:08x}" == expected["crc32"]:
+                return case.path
+        if case.path.exists():
+            print(f"Tải lại {case.patient_id}: kích thước hoặc CRC của tệp cục bộ khác mục ZIP.", flush=True)
         case.path.parent.mkdir(parents=True, exist_ok=True)
-        partial = case.path.with_suffix(".partial")
+        partial = case.path.with_suffix(f".{os.getpid()}.partial")
         for attempt in range(3):
             try:
                 with RemoteZip(source["url"], timeout=(20, 120)) as archive:
