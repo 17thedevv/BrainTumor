@@ -21,6 +21,24 @@ Khóa trước suy luận lúc 16:45:10 UTC ngày 23/12/2026. SHA-256 của khó
 
 V2 có 11 ca mỗi nhãn. Tất cả ca `pituitary` đến từ Praha và dùng chuỗi sau tiêm, nên khó tách tác động của nhãn, nơi chụp và chuỗi MRI ở lớp này. Đối chứng cùng ca trong V2 đo ảnh hưởng của ngưỡng lấy lát. So sánh trực tiếp V2 với V1 còn gộp thay đổi về bệnh nhân và quy trình chụp.
 
+## Kết quả trên 44 ca
+
+| Mô hình đã khóa | Accuracy 25% | Accuracy 55% | Macro F1 25% | Macro F1 55% | Δ Macro F1, điểm % | Khoảng bootstrap 95%, điểm % |
+|---|---:|---:|---:|---:|---:|---:|
+| ResNet18 `EXP-02` | 22,73% (10/44) | 25,00% (11/44) | 18,34% | 22,11% | +3,77 | [−7,65, +15,38] |
+| Fusion ResNet18 `FF-RESNET` | 27,27% (12/44) | 25,00% (11/44) | 21,25% | 19,46% | −1,79 | [−15,40, +12,10] |
+| Fusion CNN nhỏ `FF-COMPACT` | 25,00% (11/44) | 25,00% (11/44) | 10,19% | 10,38% | +0,19 | [0,00, +0,60] |
+
+| Mô hình | `glioma` đúng 25% → 55% | `meningioma` đúng 25% → 55% | `notumor` đúng 25% → 55% | `pituitary` đúng 25% → 55% |
+|---|---:|---:|---:|---:|
+| ResNet18 | 6 → 4 | 2 → 3 | 2 → 4 | 0 → 0 |
+| Fusion ResNet18 | 4 → 3 | 1 → 1 | 7 → 7 | 0 → 0 |
+| Fusion CNN nhỏ | 11 → 11 | 0 → 0 | 0 → 0 | 0 → 0 |
+
+Trung bình ba checkpoint, Macro F1 tăng từ 16,59% lên 17,32% và Accuracy giữ ở 25,00%. Tất cả khoảng bootstrap ghép cặp đều chứa 0. Với Fusion CNN nhỏ, 44 ca giữ nguyên trạng thái đúng hoặc sai và 42/44 ca được dự đoán `glioma` ở ngưỡng 55%. Cả ba mô hình đều có 0/11 ca `pituitary` đúng ở cả hai ngưỡng. Tập này chưa xác nhận ngưỡng 55% cải thiện nhất quán ngoài nguồn. `tighter_axial` tiếp tục là cấu hình đã chọn theo Validation.
+
+Đã tính lại kết quả theo lát và theo ca từ CSV, kiểm lại ma trận bằng một phép đếm độc lập. Có 18/18 kiểm thử đạt. Toàn bộ 31 SHA-256 của khóa, manifest và kết quả Test cũ khớp trước và sau V2. SHA-256 của `test/summary.json` V2 là `c8e4b2b123d156a5e5267908b4bb1882eda08ce2d1e891aac33f8f7451b45e45`.
+
 ## Chạy và đối chiếu
 
 Chạy tại gốc repo với môi trường và dữ liệu cục bộ của benchmark đã khóa. Các công đoạn tạo đầu vào mới cần thực hiện trên một workspace chưa có khóa V2. Có thể chạy lại `verify` trên lượt đã hoàn tất.

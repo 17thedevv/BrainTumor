@@ -37,6 +37,8 @@ Figshare và Gazi cung cấp 3.822 lát của 333 bệnh nhân. Train, Validatio
 
 Trên 80 ca Test ngoài nguồn, Accuracy theo ca giảm xuống 20,00% với ResNet18 và 17,50% với mỗi biến thể Fusion. Cả ba dùng checkpoint đã khóa và cùng 880 lát axial. [Nguồn dữ liệu, ma trận và kết quả ngoài nguồn](docs/EXTERNAL_MRI_TEST.md)
 
+Test ngoài nguồn V2 dùng 44 ca có mã BIDS từ hai nguồn mới, đủ bốn nhãn. Ở ngưỡng tiền cảnh 55% đã chọn trên Validation, cả ba checkpoint đạt Accuracy 25,00% theo ca. So với 25% trên cùng ca, Macro F1 tăng với ResNet18 và giảm với Fusion dùng ResNet18. Chênh lệch ghép cặp của cả ba đều có khoảng bootstrap chứa 0. [Kết quả và cách kiểm chứng V2](docs/EXTERNAL_MRI_TEST_V2.md)
+
 ## Tài liệu và mã nguồn
 
 | Nội dung | Vị trí |

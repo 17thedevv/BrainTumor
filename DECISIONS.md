@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Giữ ngưỡng 55% theo lựa chọn Validation và ghi riêng kết quả kiểm chứng V2. Trên cùng 44 ca, hiệu quả khác nhau theo checkpoint, các khoảng bootstrap ghép cặp đều chứa 0 và cả ba mô hình đều đạt 0/11 ca `pituitary` đúng ở hai ngưỡng. Kết quả chưa xác nhận lợi ích tổng quát hóa của ngưỡng 55%. [Kết quả V2](docs/EXTERNAL_MRI_TEST_V2.md)
+
 - Chốt cohort ghép `EXTERNAL-MRI-V2` từ hai snapshot OpenNeuro với 11 ca ở mỗi nhãn. Giữ `tighter_axial` 55% đã chọn trên Validation và thêm đối chứng `reference_wide` 25% ghép cặp trên cùng 44 ca. Ba checkpoint dùng chung manifest. Chốt checksum đầu vào và kiểm các kết quả Test cũ trước suy luận. [Giao thức V2](docs/EXTERNAL_MRI_TEST_V2.md)
 
 - Chọn ngưỡng diện tích tiền cảnh 55% làm ứng viên chung từ Validation. Giữ cửa sổ theo volume, toàn khung và biểu quyết trên mọi lát được chọn. Mức tăng trung bình 0,35 điểm Macro F1 và các khoảng bootstrap ghép cặp chứa 0. Cấu hình ứng viên cần một tập đánh giá mới để kiểm chứng ngoài nguồn. [Đối chứng Validation](docs/MRI_PREPROCESSING_VALIDATION.md)
