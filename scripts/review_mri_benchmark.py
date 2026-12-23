@@ -14,7 +14,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from threadpoolctl import threadpool_limits
 
 from scripts.audit_patient_split import audit_patient_split
-from scripts.feature_fusion_test import LOCK, OUTPUT, verify_artifacts
+from scripts.feature_fusion_test import LOCK, OUTPUT
 from scripts.feature_fusion_weight_ablation import load_encoder
 from scripts.freeze import LOCK as BASELINE_LOCK, validate_lock
 from src.common import CLASSES, DATA, MANIFEST, METRICS, ROOT, read_json, read_manifest, sample_rows, sha256, write_json
@@ -121,7 +121,10 @@ def benchmark(validation, predictors, branch_predictions):
 def main():
     baseline = validate_lock()
     fusion_lock = read_json(LOCK)
-    verify_artifacts(fusion_lock)
+    # Lượt đối chiếu dùng artifact đã khóa. Mã và notebook của lượt Test lịch sử có thể có kiểu xuống dòng khác.
+    for name, expected in fusion_lock["sha256"].items():
+        if name.startswith(("data/", "experiments/")) and sha256(ROOT / name) != expected:
+            raise ValueError(f"Artifact khác bản đã khóa: {name}")
     fusion_manifest = ROOT / fusion_lock["training_manifest"]
     validation = read_manifest(MANIFEST, "validation")
     test = read_manifest(MANIFEST, "test")

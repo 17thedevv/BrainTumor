@@ -28,11 +28,13 @@ Trên 1.185 dự đoán Test đã lưu, Fusion và ResNet18 cùng đúng 962 ả
 | CNN embedding + SVM | 5,10 ms | 7,18 ms | 0,65 MiB |
 | Feature Fusion | **10,54 ms** | **14,00 ms** | **28,98 MiB** |
 
-Tệp mô hình tính tổng dung lượng encoder và SVM khi pipeline cần cả hai. Trong phép đo này, p50 của ResNet18 gấp 11,2 lần Fusion. Hai nhánh thành phần có p50 thấp hơn Fusion. Demo còn cho xem HOG, GLCM, embedding và sáu quyết định SVM theo cặp. Grad-CAM của Fusion minh họa ảnh hưởng qua nhánh CNN khi giữ HOG + GLCM cố định. Chất lượng của bản đồ ảnh hưởng cần phép đánh giá riêng. [Cách đọc từng bước của Fusion](HOC_TU_DAU_MRI_FEATURE_FUSION.md)
+Tệp mô hình tính tổng dung lượng encoder và SVM khi pipeline cần cả hai. Trong lượt ở bảng trên, p50 của ResNet18 gấp 11,2 lần Fusion. Lượt lặp từ bản xuất Git trên cùng máy và cùng mẫu cho p50 11,37 ms với Fusion và 95,33 ms với ResNet18. Hai nhánh thành phần có p50 thấp hơn Fusion ở cả hai lượt. Demo còn cho xem HOG, GLCM, embedding và sáu quyết định SVM theo cặp. Grad-CAM của Fusion minh họa ảnh hưởng qua nhánh CNN khi giữ HOG + GLCM cố định. Chất lượng của bản đồ ảnh hưởng cần phép đánh giá riêng. [Cách đọc từng bước của Fusion](HOC_TU_DAU_MRI_FEATURE_FUSION.md)
 
 ## Mức giảm trên Test và độc lập theo bệnh nhân
 
 Macro F1 của Fusion giảm **7,89 điểm phần trăm**. F1 `meningioma` giảm **17,46 điểm**, chiếm khoảng 55% mức giảm Macro F1. Trong 291 ảnh `meningioma` Test, 41 ảnh bị gán `notumor` và 36 ảnh bị gán `pituitary`. Trên Validation, hai số này là 0 và 7 trên 184 ảnh cùng lớp. Nếu chỉ thay tỷ trọng lớp của Validation bằng tỷ trọng Test và giữ nguyên các tỷ lệ nhầm lẫn trong từng lớp, Macro F1 giả định là 89,81%, giảm 0,52 điểm. Các số đo cho thấy thay đổi về kiểu lỗi giữa hai tập. Muốn xác định vai trò của cơ sở chụp, chuỗi chụp, nhãn hoặc việc chọn checkpoint, cần thêm metadata và phép kiểm tra được thiết kế riêng. [Ma trận và cách tính](FEATURE_FUSION_ERROR_ANALYSIS.md)
+
+Trong thử nghiệm bổ sung qua ba seed, tăng tỷ trọng CNN lên ×4 nâng Macro F1 Validation trung bình từ 89,33% lên 90,38% ở 72 × 72. Ở cùng tỷ trọng ×4, độ phân giải 96 × 96 nâng Macro F1 lên 91,26%, đồng thời recall trung bình của `meningioma` giảm từ 84,24% xuống 82,07%. Các chỉ số này được đo trên Validation. [Tiến độ và bằng chứng thử tỷ trọng, độ phân giải](../PROGRESS.md)
 
 | Manifest đã khóa | Train thiếu mã ca | Validation thiếu mã ca | Test thiếu mã ca |
 |---|---:|---:|---:|
@@ -48,4 +50,4 @@ Macro F1 của Fusion giảm **7,89 điểm phần trăm**. F1 `meningioma` gi�
 .venv/Scripts/python.exe -X utf8 -m scripts.audit_patient_split
 ```
 
-Lệnh đối chiếu đọc Test từ CSV đã lưu, tính lại chỉ số và đo độ trễ riêng trên Validation. Kết quả gồm SHA-256 đầu vào, số đo từng lượt và thống kê kiểm tra bệnh nhân trong `reports/metrics/mri_benchmark_review.json`. Log đo ở `reports/metrics/mri_benchmark_review_run.log`. Lệnh kiểm mã bệnh nhân trả mã thoát 1 đối với manifest MRI gốc vì toàn bộ hàng thiếu `patient_id`. Log của hai manifest nằm trong `reports/metrics/mri_review_patient_original.log` và `reports/metrics/mri_review_patient_fusion.log`.
+Lệnh đối chiếu đọc Test từ CSV đã lưu, tính lại chỉ số và đo độ trễ riêng trên Validation. Kết quả gồm SHA-256 đầu vào, số đo từng lượt và thống kê kiểm tra bệnh nhân trong `reports/metrics/mri_benchmark_review.json`. Lượt lặp có kết quả tại `reports/metrics/mri_benchmark_review_snapshot.json`. Lệnh kiểm mã bệnh nhân trả mã thoát 1 đối với manifest MRI gốc vì toàn bộ hàng thiếu `patient_id`. Log của hai manifest nằm trong `reports/metrics/mri_review_patient_original.log` và `reports/metrics/mri_review_patient_fusion.log`.

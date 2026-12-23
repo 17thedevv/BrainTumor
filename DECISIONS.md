@@ -3,6 +3,7 @@
 - Dùng Feature Fusion làm demo chính của đề tài ghép đặc trưng. Báo cáo Accuracy Test cao nhất thuộc ResNet18 và lựa chọn Validation trong nhóm CNN thuộc EfficientNet-B0. So nhánh thành phần và đo độ trễ trên Validation, đọc lại Test từ dự đoán đã lưu. CNN dùng cùng manifest, và hai manifest đã khóa giữ đúng các hàng Validation và Test giữa CNN và Fusion. [Bằng chứng đối chiếu](docs/BENCHMARK_REVIEW.md)
 - Yêu cầu bảng mã bệnh nhân đã xác minh cho đánh giá cấp bệnh nhân. Dùng `patient_id` để chặn manifest thiếu mã hoặc có chung bệnh nhân giữa các tập. Dùng `group_id` cho cụm trùng ảnh ở benchmark hiện tại. [Quy trình kiểm tra](docs/EXPERIMENT_PROTOCOL.md#kiểm-tra-độc-lập-theo-bệnh-nhân)
 - Đưa demo EfficientNet-B0 và bài SVM Breast Cancer vào `archive/`. Đặt quy trình, hướng dẫn tái lập và tài liệu bảo vệ MRI trong `docs/`. Giữ app Feature Fusion là điểm vào từ README. [Mục lục lưu trữ](archive/INDEX.md)
+- Trong lượt đối chiếu, xác thực manifest và artifact theo SHA-256 đã khóa, đối chiếu chỉ số từ CSV và lưu từng lần đo CPU. Kiểm tra toàn bộ mã lịch sử theo byte thuộc lượt Test gốc. Bản xuất Git có thể dùng kiểu xuống dòng khác với workspace đã chạy Test. [Bằng chứng đối chiếu](docs/BENCHMARK_REVIEW.md)
 
 - Ghim bộ dữ liệu Nickparvar phiên bản 1 với DOI riêng. Giữ thư mục Testing làm nguồn test. Loại các trường hợp trùng hoặc xung đột theo quy tắc cố định trước huấn luyện.
 - Dùng một phép biến đổi ảnh và một manifest cho cả ba mô hình. Khởi tạo mô hình chuyển giao từ trọng số ImageNet và tinh chỉnh khối cuối.
