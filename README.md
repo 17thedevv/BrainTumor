@@ -39,6 +39,8 @@ Trên 80 ca Test ngoài nguồn, Accuracy theo ca giảm xuống 20,00% với Re
 
 Test ngoài nguồn V2 dùng 44 ca có mã BIDS từ hai nguồn mới, đủ bốn nhãn. Ở ngưỡng tiền cảnh 55% đã chọn trên Validation, cả ba checkpoint đạt Accuracy 25,00% theo ca. So với 25% trên cùng ca, Macro F1 tăng với ResNet18 và giảm với Fusion dùng ResNet18. Chênh lệch ghép cặp của cả ba đều có khoảng bootstrap chứa 0. [Kết quả và cách kiểm chứng V2](docs/EXTERNAL_MRI_TEST_V2.md)
 
+**Mô hình đã chốt là ResNet18 `EXP-02`.** Khi chạy ba checkpoint trên cùng 900 lát của 67 ca Validation theo cấu hình `tighter_axial`, ResNet18 đứng đầu với 86,95% Macro F1 cấp ca. Bản Fusion CNN nhỏ nhanh nhất trong phép đo CPU chung. [Bảng benchmark chốt mô hình](docs/FINAL_MODEL_BENCHMARK.md)
+
 ## Tài liệu và mã nguồn
 
 | Nội dung | Vị trí |

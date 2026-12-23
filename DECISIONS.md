@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Chốt ResNet18 `EXP-02` làm mô hình chính theo Macro F1 cấp ca trên 67 ca Validation ở cấu hình `tighter_axial`. Kết quả ghép cặp cho thấy chênh lệch quan sát được còn bất định. Độ trễ CPU và kết quả Test đã khóa dùng để diễn giải hiệu năng. [Benchmark chốt mô hình](docs/FINAL_MODEL_BENCHMARK.md)
+
 - Giữ ngưỡng 55% theo lựa chọn Validation và ghi riêng kết quả kiểm chứng V2. Trên cùng 44 ca, hiệu quả khác nhau theo checkpoint, các khoảng bootstrap ghép cặp đều chứa 0 và cả ba mô hình đều đạt 0/11 ca `pituitary` đúng ở hai ngưỡng. Kết quả chưa xác nhận lợi ích tổng quát hóa của ngưỡng 55%. [Kết quả V2](docs/EXTERNAL_MRI_TEST_V2.md)
 
 - Chốt cohort ghép `EXTERNAL-MRI-V2` từ hai snapshot OpenNeuro với 11 ca ở mỗi nhãn. Giữ `tighter_axial` 55% đã chọn trên Validation và thêm đối chứng `reference_wide` 25% ghép cặp trên cùng 44 ca. Ba checkpoint dùng chung manifest. Chốt checksum đầu vào và kiểm các kết quả Test cũ trước suy luận. [Giao thức V2](docs/EXTERNAL_MRI_TEST_V2.md)

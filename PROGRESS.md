@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Đã benchmark ba checkpoint đã khóa trên cùng 900 lát của 67 ca Validation theo cấu hình `tighter_axial`. ResNet18 đạt Macro F1 86,95%, Fusion CNN nhỏ 85,27% và Fusion ResNet18 83,98%. Đo CPU p50 lần lượt 46,33, 12,84 và 54,37 ms/lát. Đã tính lại số liệu từ CSV và đối chiếu 48 SHA-256 của các Test cũ. Bằng chứng tại `experiments/FINAL-MODEL-BENCHMARK-V1/` và `reports/metrics/final_model_benchmark_v1_*.log`. [Benchmark chốt mô hình](docs/FINAL_MODEL_BENCHMARK.md)
+
 - Đã kiểm chứng ngưỡng tiền cảnh 55% trên 44 ca mới. Accuracy cấp ca ở 55% đều 25,00%. Macro F1 của ResNet18, Fusion ResNet18 và Fusion CNN nhỏ lần lượt là 22,11%, 19,46% và 10,38%. Chênh lệch Macro F1 so với 25% trên cùng ca là +3,77, −1,79 và +0,19 điểm phần trăm. Đã tính lại kết quả từ CSV, xác minh 31 SHA-256 của Test cũ và chạy 18/18 kiểm thử. Bằng chứng tại `experiments/EXTERNAL-MRI-V2/test/` và `reports/metrics/external_mri_v2_*.log`. [Kết quả V2](docs/EXTERNAL_MRI_TEST_V2.md)
 
 - Đã xác minh 44 volume theo mã BIDS và checksum snapshot của BTC_preop và Pituitary Adenoma Multimodal MRI. Đã khóa `EXTERNAL-MRI-V2` với 11 ca mỗi nhãn, 968 dòng cho hai ngưỡng và 930 lát riêng. So với 10.396 ảnh cũ, không phát hiện trùng giữa các mã ca. Lượt chuẩn bị đầu dừng do bản chép SHA-256 của cấu hình Validation thiếu một ký tự. Đã đối chiếu với tệp gốc, sửa giá trị và chạy lại trước suy luận. Log `reports/metrics/external_mri_v2_prepare_first_error.log` và các log `external_mri_v2_*`. [Giao thức và nguồn V2](docs/EXTERNAL_MRI_TEST_V2.md)

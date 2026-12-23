@@ -46,4 +46,5 @@
 | Rà soát cách lấy lát và tiền xử lý MRI | COMPLETED | Đối chứng theo ca trên Validation, tám cấu hình, kiểm độ phủ vùng u bằng mask Gazi và đối chiếu 31 SHA-256 của khóa và kết quả Test |
 | Khóa cohort MRI ngoài nguồn V2 | COMPLETED | 44 mã BIDS từ hai snapshot OpenNeuro, 11 ca mỗi nhãn, 484 lát mỗi ngưỡng. Khóa manifest chung sau khi rà với 10.396 ảnh từ các tập đã dùng |
 | Kiểm chứng ngưỡng 55% ngoài nguồn | COMPLETED | Ba checkpoint đã khóa chạy trên cùng 44 ca ở 25% và 55%. Lưu dự đoán ghép cặp, đối chiếu 31 SHA-256 của Test cũ và đạt 18 kiểm thử |
+| Benchmark chốt mô hình | COMPLETED | Suy luận lại 900 lát của 67 ca Validation theo ngưỡng đã khóa, đo CPU trên cùng 64 lát, chọn ResNet18 theo Macro F1 và kiểm 48 SHA-256 của các Test cũ |
 | Đồng bộ tài liệu bảo vệ với kết quả đối chiếu | COMPLETED | Báo cáo Word 4 trang và PowerPoint 11 slide. Bảng số liệu khớp kết quả đã lưu và phần giới hạn nêu rõ thiếu mã bệnh nhân |
