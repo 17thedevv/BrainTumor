@@ -5,7 +5,7 @@ import streamlit as st
 import torch
 
 # Streamlit adds the script directory to sys.path when started as a file.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.common import DATA, FIGURES, LABELS, METRICS, ROOT, read_json, read_manifest, sample_rows
 from src.inference import Predictor, decode_image

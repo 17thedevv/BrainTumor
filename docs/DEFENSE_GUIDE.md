@@ -1,5 +1,11 @@
 # Hướng dẫn bảo vệ đồ án
 
+## Chọn nội dung trình diễn
+
+**Vì sao trình diễn Feature Fusion khi ResNet18 đạt Accuracy cao hơn?** Đề tài khảo sát cách kết hợp HOG, GLCM và đặc trưng học bằng CNN. Trên Validation, Fusion đạt Macro F1 90,33%, cao hơn HOG + GLCM 1,33 điểm phần trăm và cao hơn CNN embedding 14,01 điểm. Trên cùng Test theo ảnh, ResNet18 đứng đầu với 94,77% Accuracy và Fusion đạt 83,04%. Lợi thế đo được của Fusion là thời gian từ byte ảnh đến nhãn trên CPU của nhóm, p50 10,54 ms so với 117,71 ms của ResNet18. Demo cho xem đặc trưng trung gian và sáu quyết định SVM theo cặp. [Bảng đối chiếu và điều kiện đo](BENCHMARK_REVIEW.md)
+
+**Kết quả có áp dụng cho bệnh nhân mới không?** Cả hai manifest đều thiếu mã ca ở mọi ảnh. Nhóm đã rà trùng theo nội dung và báo cáo ở cấp ảnh. Để xác minh khả năng tổng quát hóa trên bệnh nhân mới, cần một bộ dữ liệu đủ bốn nhãn có mã ca và một Test tách theo bệnh nhân từ đầu. Macro F1 của Fusion giảm 7,89 điểm phần trăm từ Validation sang Test. `meningioma` giảm 17,46 điểm F1, chủ yếu đi cùng mức tăng lỗi sang `notumor` và `pituitary`. [Chi tiết theo lớp](FEATURE_FUSION_ERROR_ANALYSIS.md)
+
 ## Từ tệp ảnh đến dự đoán
 
 **Bài toán là gì?** Mỗi đầu vào là một ảnh MRI 2D. Mô hình trả bốn logit theo thứ tự glioma, meningioma, no tumor và pituitary. Demo lấy argmax làm nhãn và dùng softmax để hiển thị phân bố điểm của bốn lớp. Điểm softmax chưa được hiệu chuẩn.

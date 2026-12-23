@@ -37,3 +37,6 @@
 | Feature Fusion. Phản hồi khi dự đoán | COMPLETED | Trạng thái xử lý, hiệu ứng hiện kết quả và hỗ trợ giảm chuyển động đã kiểm trong trình duyệt |
 | Feature Fusion. Minh họa từng bước xử lý | COMPLETED | Web hiển thị ảnh xám, HOG, 8 ma trận GLCM, embedding CNN và sáu quyết định SVM theo cặp |
 | Feature Fusion. Grad-CAM trên web | COMPLETED | Bản đồ ảnh hưởng qua CNN và viền theo ngưỡng hiển thị, khớp điểm SVM trên 2.028 cặp Validation |
+| Đối chiếu Fusion và CNN đã khóa | COMPLETED | 676 ảnh Validation, 1.185 dự đoán Test đã lưu, phép đo CPU chung trên 64 ảnh và kiểm tra độ bao phủ mã bệnh nhân |
+| Sắp xếp kho mã nguồn | COMPLETED | README dẫn tới `app/fusion.py`, demo EfficientNet-B0 và bài SVM nằm trong `archive/`, 17 kiểm thử đạt |
+| Đánh giá độc lập theo bệnh nhân | BLOCKED | Hai manifest MRI thiếu mã bệnh nhân ở mọi ảnh. Cần nguồn đủ bốn nhãn với mã ca đã xác minh và Test tách theo bệnh nhân |

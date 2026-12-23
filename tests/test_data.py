@@ -4,6 +4,7 @@ import pytest
 import torch
 from PIL import Image
 
+from scripts.audit_patient_split import audit_patient_split
 from src.audit import duplicate_groups, make_splits, structural_similarity
 from src.common import CLASSES, DATA, MANIFEST, read_manifest, sha256
 from src.data import EpochSampler, MRIImages, frame, make_loader
@@ -39,6 +40,25 @@ def test_split_deterministic_and_excludes_label_conflicts():
     assert a == b
     assert sum(item["split"] == "validation" for item in a) == 12
     assert {item["path"] for item in excluded} == {"bad", "other"}
+
+
+def test_patient_audit_requires_complete_ids_and_keeps_each_patient_in_one_split():
+    rows = [
+        {"split": "train", "patient_id": "case-01"},
+        {"split": "train", "patient_id": "case-01"},
+        {"split": "validation", "patient_id": "case-02"},
+        {"split": "test", "patient_id": "case-03"},
+    ]
+    assert audit_patient_split(rows)["complete_and_disjoint_by_supplied_id"]
+    rows[-1]["patient_id"] = " case-01 "
+    overlap = audit_patient_split(rows)
+    assert overlap["known_patients_in_multiple_splits"] == 1
+    assert not overlap["complete_and_disjoint_by_supplied_id"]
+    rows[-1]["patient_id"] = " "
+    incomplete = audit_patient_split(rows)
+    assert incomplete["images_missing_patient_id"]["test"] == 1
+    assert incomplete["known_patients_in_multiple_splits"] == 0
+    assert not incomplete["complete_and_disjoint_by_supplied_id"]
 
 
 def test_pipeline_shape_and_deterministic_augmentation(tmp_path):

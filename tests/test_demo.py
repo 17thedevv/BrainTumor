@@ -11,7 +11,7 @@ from src.common import CLASSES, DATA, METRICS, ROOT, read_json, read_manifest
 from src.inference import Predictor, decode_image, gradcam
 from src.models import MODELS, build_model
 
-APP = ROOT / "app" / "main.py"
+APP = ROOT / "archive" / "efficientnet_demo" / "app.py"
 
 
 @pytest.fixture(scope="module", autouse=True)

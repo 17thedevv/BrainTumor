@@ -1,6 +1,8 @@
 # Phân tích lỗi Feature Fusion 72 × 72
 
-Checkpoint `FF-IMG72-4121-S44` đạt Macro F1 **90,33% trên 676 ảnh Validation** và **82,44% trên 1.185 ảnh Test**. Phân tích này đối chiếu dự đoán đã lưu với nhãn và thứ tự trong manifest, rồi tính lại hai ma trận. Hai tập có ảnh khác nhau, nên so sánh tỷ lệ theo nhãn thật giữa các tập. Các so sánh theo cặp từng ảnh giữa mô hình và seed đều thực hiện trong Validation.
+Checkpoint `FF-IMG72-4121-S44` đạt Macro F1 **90,33% trên 676 ảnh Validation** và **82,44% trên 1.185 ảnh Test**. Phân tích này đối chiếu dự đoán đã lưu với nhãn và thứ tự trong manifest, rồi tính lại hai ma trận. Hai tập có ảnh khác nhau, nên so sánh tỷ lệ theo nhãn thật giữa các tập. Các phân tích theo seed và hai nhánh thành phần dùng cặp dự đoán trên Validation.
+
+Đối chiếu bổ sung dùng CSV đã lưu của ResNet18 và Fusion trên cùng 1.185 ảnh Test. ResNet18 đúng riêng 161 ảnh và Fusion đúng riêng 22 ảnh. [Bảng đối chiếu với ResNet18 và các nhánh thành phần](BENCHMARK_REVIEW.md)
 
 Trong thư mục cục bộ `experiments/FEATURE-FUSION-72-TEST/`, `prediction_audit.csv` có đủ 1.861 hàng, gồm tên ảnh, nhãn thư mục, dự đoán, cờ đúng sai và loại lỗi liên quan đến `meningioma`. Các cột dự đoán đối chứng chỉ có ở hàng Validation. `prediction_audit_summary.json` lưu SHA-256 đầu vào, các chỉ số được tính lại, bảng đối chiếu Validation và đường dẫn mẫu cho từng loại lỗi.
 
