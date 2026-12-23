@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Đã đo sáu biến thể cân khối và PCA. HOG + GLCM nâng CNN nhỏ lên 84,07% Macro F1. Ba biến thể ghép ResNet18 giữ nguyên dự đoán cấp ca. Đã lưu bảng độ trễ CPU và kích thước các pipeline. [Kết quả Phase 4](docs/RESEARCH_AUDIT.md)
+
 - Đã đối chứng 15 lượt luyện đầu phân loại với encoder giữ nguyên và cùng Validation. Cửa sổ p1–p99 tăng 1,19 điểm so với đối chứng, thấp hơn ResNet18 đã khóa. Gộp xác suất và top-half margin cùng đúng thêm một ca khi giữ checkpoint. [Kết quả Phase 3](docs/RESEARCH_AUDIT.md)
 
 - Đã đo tín hiệu nguồn trên 67 ca Validation. Trong riêng `glioma`, probe nguồn đạt 100% balanced accuracy bằng embedding ResNet18 và 95% bằng đặc trưng độ sáng, histogram và viền. Đã lưu PCA, ma trận theo nguồn từ dự đoán sẵn có và đối chiếu 52 SHA-256 Test. [Bằng chứng Phase 2](docs/RESEARCH_AUDIT.md#phase-2--kiểm-chứng-tín-hiệu-nguồn)

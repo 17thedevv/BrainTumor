@@ -57,3 +57,26 @@ Với checkpoint đã khóa, gộp xác suất trung bình hoặc bỏ phiếu b
 ```powershell
 .venv/Scripts/python.exe -X utf8 -u -m scripts.research_controlled
 ```
+
+## Phase 4 · Cân khối và giảm chiều Feature Fusion
+
+Giữ encoder, thiết lập LinearSVC, 2.244 lát Train và 900 lát của 67 ca Validation. Mỗi khối thủ công được chuẩn hóa bằng thống kê của Train, đưa về chuẩn L2 và nhân với căn bậc hai của nửa số chiều embedding có phương sai trên Train. PCA giữ 64 chiều HOG trong một đối chứng. Bảng đo cả tệp SVM và biến đổi đã fit, với encoder dùng chung ở mỗi nhóm. CPU dùng bốn luồng và 40 lát Validation đã nạp vào bộ nhớ, sau bốn lượt làm nóng mỗi cấu hình. Toàn bộ 40 dự đoán CPU của từng cấu hình khớp lượt tính embedding dùng GPU.
+
+| Encoder | Đầu ra đưa vào SVM | Số chiều | Accuracy cấp ca | Macro F1 cấp ca | Kích thước pipeline | CPU p50/p95 (ms/lát) |
+|---|---|---:|---:|---:|---:|---:|
+| CNN nhỏ | Embedding | 32 | 71,64% | 72,46% | 3,1 kB | 4,92 / 7,78 |
+| CNN nhỏ | + HOG L2 | 4.388 | 82,09% | 82,64% | 247,2 kB | 9,10 / 10,06 |
+| CNN nhỏ | + HOG PCA64 L2 | 96 | 79,10% | 79,69% | 1.243,9 kB | 9,13 / 10,08 |
+| CNN nhỏ | + HOG và GLCM L2 | 4.420 | 83,58% | 84,07% | 249,2 kB | 10,44 / 11,28 |
+| ResNet18 | Embedding | 512 | 85,07% | 85,38% | 30,0 kB | 44,43 / 48,97 |
+| ResNet18 | + HOG L2 | 4.868 | 85,07% | 85,38% | 274,1 kB | 39,99 / 69,03 |
+| ResNet18 | + HOG PCA64 L2 | 576 | 85,07% | 85,38% | 1.270,8 kB | 58,19 / 79,35 |
+| ResNet18 | + HOG và GLCM L2 | 4.900 | 85,07% | 85,38% | 276,1 kB | 43,38 / 62,99 |
+
+HOG + GLCM cân khối tăng 11,60 điểm cho CNN nhỏ với khoảng bootstrap ghép cặp 95% [0,60, 23,87]. Đây là kết quả thăm dò trên Validation đã dùng nhiều lần. Với embedding ResNet18, ba biến thể giữ nguyên dự đoán cấp ca và thấp hơn 86,95% của ResNet18 `EXP-02` dùng đầu CNN. Giá trị Spearman giữa khoảng cách các ca sau khi gộp embedding là 0,670 giữa CNN nhỏ và HOG, 0,549 giữa ResNet18 và HOG, 0,525 giữa HOG và GLCM. Những khối này có độ tương đồng khác nhau. Đối chứng ghép đặc trưng cung cấp bằng chứng trực tiếp hơn về lợi ích dự đoán. PCA giảm số chiều đưa vào SVM, nhưng ma trận chiếu làm tệp pipeline lớn hơn và vẫn cần trích HOG đầy đủ. Dao động p50 và p95 giữa các lượt ResNet18 chưa đủ để kết luận cấu hình ghép nhanh hơn. Giữ lựa chọn theo benchmark Validation.
+
+`experiments/RESEARCH-GENERALIZATION-V1/fusion/results.json` có chỉ số từng lớp, khoảng ghép cặp và số liệu CPU. Log lượt xác nhận nằm ở `reports/metrics/research_generalization_fusion.log`. Lỗi thiếu import `ROOT` của lượt đầu được lưu riêng tại `reports/metrics/research_generalization_fusion_first_error.log`.
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -u -m scripts.research_fusion
+```

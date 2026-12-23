@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Giữ HOG + GLCM như đối chứng cho CNN nhỏ và giữ ResNet18 `EXP-02` làm mô hình chính. PCA giảm chiều đầu vào SVM nhưng cần lưu ma trận chiếu, và Macro F1 của CNN nhỏ giảm khi dùng PCA64. [Đối chứng cân khối](docs/RESEARCH_AUDIT.md)
+
 - Giữ checkpoint và cách gộp đã khóa. Luyện lại đầu phân loại, chuẩn hóa, cắt nền, augmentation gamma và lấy mẫu theo bệnh nhân chưa đạt điều kiện chuyển ứng viên sang đánh giá độc lập. [Đối chứng đầu phân loại](docs/RESEARCH_AUDIT.md)
 
 - Probe nguồn báo cáo riêng lớp `glioma` vì đây là lớp duy nhất có ca từ cả Figshare và Gazi. Diễn giải khả năng đọc được nguồn từ embedding và mức độ đồng biến giữa nguồn với nhãn trong giới hạn thiết kế. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)
