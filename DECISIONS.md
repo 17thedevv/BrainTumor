@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Trình bày ResNet18 `EXP-02` là mô hình chính theo benchmark Validation cấp ca ở cấu hình `tighter_axial`. Giữ các bảng kết quả đã khóa của MRI v1 và benchmark bệnh nhân để truy nguyên phép đo. Trong phần đóng góp của Feature Fusion, nêu đối chứng HOG + GLCM theo từng embedding trên Validation dùng lát gốc cùng giới hạn tổng quát hóa quan sát được trên hai Test ngoài nguồn. [Benchmark chốt mô hình](docs/FINAL_MODEL_BENCHMARK.md)
+
 - Chốt ResNet18 `EXP-02` làm mô hình chính theo Macro F1 cấp ca trên 67 ca Validation ở cấu hình `tighter_axial`. Kết quả ghép cặp cho thấy chênh lệch quan sát được còn bất định. Độ trễ CPU và kết quả Test đã khóa dùng để diễn giải hiệu năng. [Benchmark chốt mô hình](docs/FINAL_MODEL_BENCHMARK.md)
 
 - Giữ ngưỡng 55% theo lựa chọn Validation và ghi riêng kết quả kiểm chứng V2. Trên cùng 44 ca, hiệu quả khác nhau theo checkpoint, các khoảng bootstrap ghép cặp đều chứa 0 và cả ba mô hình đều đạt 0/11 ca `pituitary` đúng ở hai ngưỡng. Kết quả chưa xác nhận lợi ích tổng quát hóa của ngưỡng 55%. [Kết quả V2](docs/EXTERNAL_MRI_TEST_V2.md)
