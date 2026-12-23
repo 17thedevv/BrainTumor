@@ -1,80 +1,89 @@
-import base64
 import io
-import json
-from pathlib import Path
-import socket
-import subprocess
-import sys
-import time
-import unittest
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
-from PIL import Image
+
 import numpy as np
+import pytest
+import streamlit as st
+import torch
+from PIL import Image
+from streamlit.testing.v1 import AppTest
 
-ROOT = Path(__file__).resolve().parents[1]
+from src.common import CLASSES, DATA, METRICS, ROOT, read_json, read_manifest
+from src.inference import Predictor, decode_image, gradcam
+from src.models import MODELS, build_model
 
-
-@unittest.skipUnless((ROOT/'artifacts/demo.npz').exists(), 'Build demo checkpoint first')
-class DemoTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        with socket.socket() as sock:
-            sock.bind(('127.0.0.1',0))
-            port=sock.getsockname()[1]
-        cls.base=f'http://127.0.0.1:{port}'
-        cls.process=subprocess.Popen([sys.executable,str(ROOT/'app.py'),'--port',str(port)],
-                                     stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-        for _ in range(100):
-            try:
-                with urlopen(cls.base+'/api/status',timeout=2):
-                    return
-            except (URLError,TimeoutError):
-                if cls.process.poll() is not None:
-                    raise RuntimeError('Demo exited during startup')
-                time.sleep(.1)
-        cls.process.terminate()
-        raise RuntimeError('Demo startup timed out')
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.process.terminate()
-        cls.process.wait(timeout=10)
-
-    def post(self,image):
-        request=Request(self.base+'/api/predict',data=json.dumps({'image':image}).encode(),
-                        headers={'Content-Type':'application/json'})
-        return urlopen(request,timeout=30)
-
-    def test_page_and_metadata(self):
-        with urlopen(self.base) as response:
-            self.assertIn('Phân loại ảnh',response.read().decode())
-        with urlopen(self.base+'/api/status') as response:
-            self.assertEqual(json.load(response)['train_images'],4860)
-
-    def test_prediction_entry_point(self):
-        data=io.BytesIO()
-        image=np.random.default_rng(3).integers(0,256,(80,80),dtype='uint8')
-        Image.fromarray(image).save(data,format='PNG')
-        with self.post(base64.b64encode(data.getvalue()).decode()) as response:
-            result=json.load(response)
-        self.assertEqual(set(result),{'texture','cnn','fusion'})
-        self.assertTrue(set(result.values()) <= {'glioma','meningioma','notumor','pituitary'})
-
-    def test_invalid_and_constant_images(self):
-        for raw in [b'invalid image',self.constant_png()]:
-            with self.assertRaises(HTTPError) as error:
-                self.post(base64.b64encode(raw).decode())
-            self.assertEqual(error.exception.code,400)
-        with urlopen(self.base+'/api/status') as response:
-            self.assertEqual(response.status,200)
-
-    @staticmethod
-    def constant_png():
-        buffer=io.BytesIO()
-        Image.new('L',(48,48),0).save(buffer,format='PNG')
-        return buffer.getvalue()
+APP = ROOT / "archive" / "efficientnet_demo" / "app.py"
 
 
-if __name__ == '__main__':
-    unittest.main()
+@pytest.fixture(scope="module", autouse=True)
+def cpu_threads():
+    previous = torch.get_num_threads()
+    torch.set_num_threads(2)
+    yield
+    torch.set_num_threads(previous)
+
+
+def encoded(format):
+    output = io.BytesIO()
+    Image.new("L", (55, 43), 128).save(output, format=format)
+    return output.getvalue()
+
+
+def test_valid_and_invalid_upload():
+    assert decode_image(encoded("JPEG")).size == (55, 43)
+    assert decode_image(encoded("PNG")).mode == "RGB"
+    with pytest.raises(ValueError, match="Không đọc"):
+        decode_image(b"invalid")
+    with pytest.raises(ValueError, match="JPEG hoặc PNG"):
+        decode_image(encoded("GIF"))
+    with pytest.raises(ValueError, match="10 MB"):
+        decode_image(b"")
+
+
+@pytest.mark.parametrize("name", MODELS)
+def test_cam_model_layers(name):
+    model = build_model(name).eval()
+    count = len(list(model.modules()))
+    probabilities, heat = gradcam(model, name, torch.rand(1, 3, 224, 224))
+    assert probabilities.shape == (4,) and probabilities.sum() == pytest.approx(1)
+    assert heat.shape == (224, 224) and 0 <= heat.min() <= heat.max() <= 1
+    assert np.isfinite(heat).all()
+    assert len(list(model.modules())) == count
+    assert all(not module._forward_hooks for module in model.modules())
+
+
+def test_streamlit_missing_checkpoint(monkeypatch, tmp_path):
+    import src.common
+
+    monkeypatch.setattr(src.common, "METRICS", tmp_path)
+    app = AppTest.from_file(str(APP), default_timeout=30).run()
+    assert not app.exception
+    assert any("Chưa có checkpoint" in warning.value for warning in app.warning)
+
+
+@pytest.mark.parametrize(("payload", "message"), [
+    (b"broken", "Không đọc"),
+    (encoded("GIF"), "JPEG hoặc PNG"),
+])
+def test_streamlit_rejects_invalid_upload(monkeypatch, payload, message):
+    monkeypatch.setattr(st, "file_uploader", lambda *args, **kwargs: io.BytesIO(payload))
+    app = AppTest.from_file(str(APP), default_timeout=30).run()
+    assert not app.exception
+    assert any(message in error.value for error in app.error)
+
+
+@pytest.mark.skipif(not (METRICS / "comparison.json").exists(), reason="Evaluation not yet produced")
+def test_trained_model_and_streamlit_sample():
+    selected = read_json(METRICS / "selection.json")
+    winner = next(row for row in selected["candidates"] if row["id"] == selected["winner"])
+    demo = Predictor(ROOT / winner["checkpoint"])
+    row = read_manifest(split="test")[0]
+    result = demo.predict(decode_image((DATA / row["path"]).read_bytes()))
+    assert len(result["probabilities"]) == len(CLASSES)
+    assert result["overlay"].size == (224, 224)
+    app = AppTest.from_file(str(APP), default_timeout=45).run()
+    assert not app.exception
+    app.radio[0].set_value("Dùng ảnh mẫu").run()
+    app.selectbox[0].set_value("U thần kinh đệm").run()
+    assert not app.exception and not app.error
+    assert app.metric[0].label == "Nhãn dự đoán"
+    assert len(app.dataframe) == 1

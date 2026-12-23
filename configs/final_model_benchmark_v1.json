@@ -1,0 +1,10 @@
+{
+  "id": "FINAL-MODEL-BENCHMARK-V1",
+  "models": ["EXP-02", "FF-RESNET", "FF-COMPACT"],
+  "selection_split": "validation",
+  "preprocessing": "tighter_axial",
+  "validation_rank": ["macro_f1", "meningioma_recall"],
+  "validation_rule": "Xếp theo Macro F1 cấp ca trên cùng 67 ca Validation, sau đó recall meningioma, rồi thứ tự mô hình trong cấu hình khi hòa. Giữ checkpoint và cấu hình tiền xử lý đã khóa.",
+  "cpu_rule": "Đo từ byte PNG đến nhãn trên cùng 64 lát Validation đã tiền xử lý, batch 1, 4 luồng, 3 lần mỗi lát. Độ trễ dùng để mô tả đánh đổi.",
+  "test_rule": "Ghi lựa chọn Validation trước khi đọc báo cáo Test đã khóa. Đọc Test nội bộ, ngoài nguồn V1 và ngoài nguồn V2 ở cấu hình 55% để mô tả khả năng tổng quát hóa."
+}

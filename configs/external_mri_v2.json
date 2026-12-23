@@ -1,0 +1,27 @@
+{
+  "id": "EXTERNAL-MRI-V2",
+  "labels": ["glioma", "meningioma", "notumor", "pituitary"],
+  "models": ["EXP-02", "FF-RESNET", "FF-COMPACT"],
+  "patients_per_label": 11,
+  "sampling_seed": 42,
+  "sampling_rule": "Một volume T1w và một mã BIDS mỗi ca. Xếp trong từng nhãn theo SHA-256 của seed:mã nguồn:mã BIDS rồi lấy 11 ca đầu. Kiểm tra toàn vẹn và rà trùng trước suy luận. Dừng nếu một ca đã chọn không đạt.",
+  "sources": {
+    "ds001226": {
+      "version": "5.0.1",
+      "tree": "359d372c5e972a161966312128adb365870df949",
+      "sequence": "{subject}/ses-preop/anat/{subject}_ses-preop_T1w.nii.gz",
+      "labels": ["glioma", "meningioma", "notumor"]
+    },
+    "ds006248": {
+      "version": "1.0.0",
+      "tree": "1b8ebd1f1171049c7f4258ea41933e7b8ee6c06e",
+      "sequence": "{subject}/anat/{subject}_acq-CE3DNavigation_T1w.nii.gz",
+      "labels": ["pituitary"]
+    }
+  },
+  "validation_plan_sha256": "5b38f03f188a4b6eeb66b7b7d89bde909aee580a5543eeb8fca2d0e4532a5421",
+  "primary": "tighter_axial",
+  "comparator": "reference_wide",
+  "slice_selection": "Giữ đúng cấu hình đã chọn trên Validation. RAS gần nhất, cửa sổ p1–p99 pixel dương hữu hạn trên volume lấy mẫu bước 4 theo x/y, giữ khung vật lý, tối đa 11 lát phân bố đều, bỏ phiếu tất cả lát và hòa theo CLASSES.",
+  "analysis": "Accuracy và Macro F1 cấp ca. So sánh ghép cặp 55% − 25% trong từng checkpoint, bootstrap phân tầng theo nhãn cho chênh lệch Macro F1. Hai ngưỡng dùng chung cohort. Không chọn lại mô hình hay tiền xử lý từ Test."
+}

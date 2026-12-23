@@ -1,0 +1,15 @@
+{
+  "id": "TEXTURE-ABLATION-VAL-V1",
+  "encoders": {"compact": "CNN-COMPACT-SVM", "resnet18": "CNN-RESNET-SVM"},
+  "variants": {"embedding": [], "hog": ["hog"], "glcm": ["glcm"], "hog_glcm": ["hog", "glcm"]},
+  "comparisons": [
+    ["hog", "embedding"], ["glcm", "embedding"], ["hog_glcm", "embedding"],
+    ["hog", "glcm"], ["hog_glcm", "hog"], ["hog_glcm", "glcm"]
+  ],
+  "preprocessing": "tighter_axial",
+  "evaluation_split": "validation",
+  "glcm_dimensions": 32,
+  "auxiliary_squared_norm_fraction": 0.5,
+  "training": "Giữ encoder và tham số LinearSVC của nhánh embedding đã khóa trong từng nhóm. Chỉ fit StandardScaler và LinearSVC bằng các lát Train cũ. Embedding chuẩn hóa giữ nguyên thang đo ở mọi biến thể. Mỗi khối HOG hoặc GLCM chuẩn hóa nhân căn bậc hai của 0,5 × số chiều embedding / số chiều khối, giữ cùng trọng số khi ghép riêng và ghép cả hai.",
+  "analysis": "Đánh giá trên đúng 900 lát của 67 ca Validation benchmark chốt mô hình. Chỉ số chính là Macro F1 cấp ca, phụ là Accuracy và recall từng lớp. So sánh ghép cặp dùng 5.000 bootstrap phân tầng theo nhãn. Khoảng 95% chưa hiệu chỉnh đa so sánh, dùng để diễn giải bất định. Test chỉ đọc để kiểm SHA-256."
+}

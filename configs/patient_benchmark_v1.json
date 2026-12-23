@@ -1,0 +1,19 @@
+{
+  "id": "PATIENT-BENCHMARK-V1",
+  "baseline_ids": ["EXP-01", "EXP-02", "EXP-03"],
+  "baseline_image_size": 160,
+  "baseline_epochs": 4,
+  "fusion_image_size": 96,
+  "fusion_seed": 42,
+  "compact_encoder_epochs": 12,
+  "svm_c": [0.01, 0.1, 1.0],
+  "cnn_block_weights": [1.0, 2.0],
+  "meningioma_weight": [1.0, 1.5],
+  "rules": {
+    "cnn_epoch": "Macro F1 theo ảnh Validation, hòa thì giữ epoch sớm hơn.",
+    "svm_selection": "Macro F1 theo bệnh nhân Validation, hòa thì recall meningioma, sau đó thứ tự lưới.",
+    "model_selection": "Macro F1 theo bệnh nhân Validation, hòa thì recall meningioma, sau đó ID.",
+    "patient_vote": "Bỏ phiếu theo nhãn từng lát, hòa thì dùng thứ tự CLASSES.",
+    "test": "Đọc ảnh Test sau khi ghi khóa tất cả checkpoint; dùng cùng manifest và không chọn lại theo Test."
+  }
+}
