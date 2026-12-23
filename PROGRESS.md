@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Demo so sánh ba checkpoint trên một lát, hiển thị chỉ số theo ca và theo lát của bốn cohort. Gói ZIP CPU xác minh 36 mã băm. Bản giải nén khớp 12 dự đoán Validation. Bộ hồi quy đạt 18/18. [Gói demo](docs/REPRODUCIBILITY.md#gói-demo-bảo-vệ)
+
 - Đã khóa và đánh giá pilot ngoài nguồn V3 trên 32 ca từ bốn nguồn. Macro F1 lần lượt là 29,23% cho ResNet18, 34,24% cho Fusion ResNet18 và 10,00% cho Fusion CNN nhỏ. Rà trùng 11.326 ảnh tham chiếu, kiểm 52 SHA-256 Test cũ. [Kết quả Phase 5](docs/RESEARCH_AUDIT.md)
 
 - Đã đo sáu biến thể cân khối và PCA. HOG + GLCM nâng CNN nhỏ lên 84,07% Macro F1. Ba biến thể ghép ResNet18 giữ nguyên dự đoán cấp ca. Đã lưu bảng độ trễ CPU và kích thước các pipeline. [Kết quả Phase 4](docs/RESEARCH_AUDIT.md)

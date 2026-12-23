@@ -5,6 +5,7 @@
 - Hoàn thành đối chứng 5 biến thể đầu phân loại qua 3 seed và thử gộp lát, resize với checkpoint cũ. [Kết quả](docs/RESEARCH_AUDIT.md)
 - Hoàn thành Phase 4 với ba biến thể cân khối và PCA cho từng encoder, kèm độ trễ CPU và kích thước pipeline. [Kết quả](docs/RESEARCH_AUDIT.md)
 - Hoàn thành Phase 5 với pilot 32 ca, khóa 352 lát trước suy luận và công bố chỉ số ba checkpoint. [Kết quả](docs/RESEARCH_AUDIT.md)
+- Hoàn thành Phase 6 với demo so sánh ba checkpoint, công cụ xem đặc trưng và gói CPU đã chạy thử sau giải nén. [Tái lập](docs/REPRODUCIBILITY.md#gói-demo-bảo-vệ)
 
 | Phase | Trạng thái | Bằng chứng cần có |
 |---|---|---|

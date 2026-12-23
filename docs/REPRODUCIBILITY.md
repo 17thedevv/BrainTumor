@@ -17,6 +17,34 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 
 Để dùng ảnh mẫu Validation, đặt dữ liệu MRI v1 tại `data/raw/mri-v1/` và manifest tại `data/manifests/split.csv`. Tab **Test theo ảnh** đọc `experiments/FEATURE-FUSION-72-TEST/test_metrics.json` và `confusion_matrix.png`. Tab **Test theo bệnh nhân** đọc khóa và báo cáo Test cục bộ của lượt Figshare + Gazi. [Chạy lại benchmark tách theo bệnh nhân](PATIENT_BENCHMARK.md)
 
+## Gói demo bảo vệ
+
+Tạo `reports/metrics/research_demo/BrainTumor-demo.zip` từ checkout đang có đầy đủ checkpoint và khóa cục bộ. Khi giải nén, `HUONG_DAN.md` hướng dẫn cài bản CPU và chạy Streamlit. `SHA256SUMS.txt` ghi mã băm từng tệp. Gói có checkpoint, cấu hình và chỉ số tổng hợp. Ảnh mẫu Validation yêu cầu dataset cục bộ riêng. Có thể dùng ảnh JPEG/PNG có sẵn để chạy ba checkpoint trên cùng lát.
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -m scripts.package_research_demo
+Get-FileHash reports/metrics/research_demo/BrainTumor-demo.zip -Algorithm SHA256
+```
+
+## Tái lập kiểm toán nghiên cứu
+
+Chuẩn bị khóa, manifest và checkpoint Figshare–Gazi, kết quả đối chứng HOG/GLCM, chỉ số benchmark đã khóa và 10 volume Gazi Validation. Các script so mã băm trước và sau để bảo toàn 52 hiện vật Test. Dùng bản sao workspace với các thư mục đầu ra của lượt nghiên cứu còn trống. Mỗi lệnh tạo hiện vật mới ngoài Git.
+
+```powershell
+uv pip install --python .venv/Scripts/python.exe h5py nibabel remotezip
+.venv/Scripts/python.exe -X utf8 -u -m scripts.research_generalization
+.venv/Scripts/python.exe -X utf8 -u -m scripts.research_controlled
+.venv/Scripts/python.exe -X utf8 -u -m scripts.research_fusion
+```
+
+Pilot V3 cần truy cập OpenNeuro và Figshare cùng dữ liệu ảnh của các cohort trước để rà trùng. `acquire` lưu chỉ mục ca và volume kiểm tra checksum. `prepare` trích lát 55%, ghi kết quả rà trùng, manifest và khóa. `evaluate` xác minh khóa, sau đó tạo kết quả một lượt cho ba checkpoint. Đối chiếu nguồn, bộ lọc ca và giới hạn trong hồ sơ kiểm toán. [Kiểm toán nghiên cứu](RESEARCH_AUDIT.md)
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -u -m scripts.research_external acquire
+.venv/Scripts/python.exe -X utf8 -u -m scripts.research_external prepare
+.venv/Scripts/python.exe -X utf8 -u -m scripts.research_external evaluate
+```
+
 ## Tái lập ba mô hình CNN
 
 Chạy theo thứ tự trên một checkout mới. Bước tải ghi nhận nguồn và kiểm tra SHA-256 của ZIP. Có thể dùng `--archive đường-dẫn.zip` nếu đã có đúng ZIP phiên bản 1 từ Kaggle.
