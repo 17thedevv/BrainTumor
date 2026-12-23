@@ -1,0 +1,25 @@
+{
+  "id": "MRI-PREPROCESSING-VAL-V1",
+  "models": ["EXP-02", "FF-RESNET", "FF-COMPACT"],
+  "split": "validation",
+  "slice_reference_patients": "Trích lại volume Gazi của Validation. Dùng những lát 2D do Figshare cung cấp trên Validation, không suy ra thứ tự z từ tên tệp.",
+  "slice_count": "Chọn tối đa 11 lát khác nhau phân bố đều. Giữ ca ít lát hơn với tất cả lát đủ điều kiện.",
+  "variants": [
+    {"id": "reference_wide", "gazi_slices": "wide", "window": "volume", "crop": false, "vote": "all"},
+    {"id": "tighter_axial", "gazi_slices": "tight", "window": "volume", "crop": false, "vote": "all"},
+    {"id": "slice_robust", "gazi_slices": "wide", "window": "slice", "crop": false, "vote": "all"},
+    {"id": "foreground_crop", "gazi_slices": "wide", "window": "volume", "crop": true, "vote": "all"},
+    {"id": "margin_vote", "gazi_slices": "wide", "window": "volume", "crop": false, "vote": "top_half"},
+    {"id": "tight_slice_robust", "gazi_slices": "tight", "window": "slice", "crop": false, "vote": "all"},
+    {"id": "tight_margin_vote", "gazi_slices": "tight", "window": "volume", "crop": false, "vote": "top_half"},
+    {"id": "tight_slice_crop", "gazi_slices": "tight", "window": "slice", "crop": true, "vote": "all"}
+  ],
+  "tight_foreground_min_fraction_of_peak": 0.55,
+  "foreground_crop_threshold": 0.08,
+  "foreground_crop_margin": 0.12,
+  "selection": "Chọn một cấu hình chung theo Macro F1 cấp ca trung bình của ba pipeline trên cùng 67 ca Validation. Hòa thì ưu tiên recall meningioma trung bình cao hơn. Nếu vẫn hòa chọn cấu hình xuất hiện sớm hơn trong danh sách.",
+  "controls": [
+    "original: PNG Validation đã khóa, phải tái tạo đủ dự đoán.",
+    "gazi_curated_window: dùng z của các PNG đã khóa, trích lại với cùng cửa sổ và khung như reference_wide. So với reference_wide để cô lập thay đổi chọn lát."
+  ]
+}

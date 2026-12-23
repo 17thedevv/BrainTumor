@@ -1,5 +1,7 @@
 # Quyết định kỹ thuật
 
+- Chọn ngưỡng diện tích tiền cảnh 55% làm ứng viên chung từ Validation. Giữ cửa sổ theo volume, toàn khung và biểu quyết trên mọi lát được chọn. Mức tăng trung bình 0,35 điểm Macro F1 và các khoảng bootstrap ghép cặp chứa 0. Cấu hình ứng viên cần một tập đánh giá mới để kiểm chứng ngoài nguồn. [Đối chứng Validation](docs/MRI_PREPROCESSING_VALIDATION.md)
+
 - Giữ kết quả Test ngoài nguồn theo kế hoạch đã khóa. Ba pipeline đều suy giảm mạnh và hai khoảng bootstrap ghép cặp so với ResNet18 chứa 0. Khi trình bày kết quả, nêu đồng thời khác biệt nguồn, chuỗi MRI và quy tắc lấy lát, vì lần chạy này chưa đo riêng đóng góp của từng yếu tố. [Phân tích Test ngoài nguồn](docs/EXTERNAL_MRI_TEST.md)
 
 - Dùng Test ngoài nguồn ghép từ TCGA-LGG, UCLA CNP và Paired Head CT-MRI. Hai lớp meningioma và pituitary dùng cùng nguồn CE-T1w. Chốt cách lấy lát phủ vùng tiền cảnh theo axial trước suy luận và khóa manifest ngoài nguồn với khóa checkpoint cũ. [Giao thức đã chốt](docs/EXTERNAL_MRI_TEST.md)

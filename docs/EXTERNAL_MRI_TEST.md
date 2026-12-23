@@ -46,6 +46,8 @@ So với Test nội bộ theo ca, Macro F1 giảm **77,23 điểm phần trăm**
 
 Chênh lệch Macro F1 theo ca so với ResNet18 là −3,66 điểm với Fusion dùng ResNet18 và −4,03 điểm với Fusion dùng CNN nhỏ. Khoảng bootstrap ghép cặp 95% (5.000 lượt, phân tầng theo nhãn ca) lần lượt là [−9,07, +1,02] và [−9,29, +0,98] điểm. Hai khoảng đều chứa 0. Các kết quả cho thấy hiệu năng suy giảm mạnh khi chuyển sang tập ngoài nguồn này. Mức đóng góp của khác biệt cơ sở chụp, chuỗi MRI, tiền xử lý và quy tắc lấy lát chưa được xác định riêng.
 
+Lượt rà soát sau đó kiểm riêng ảnh hưởng của cách lấy lát và chuẩn hóa trên Validation Figshare + Gazi. [Đối chứng Validation](MRI_PREPROCESSING_VALIDATION.md)
+
 ## Bằng chứng
 
 - Manifest, khóa đầu vào và chỉ mục nguồn được lưu cục bộ. SHA-256 của manifest là `fdb08698dcac58ce2c163307a98a6ed553a2cbfaa6a6496cb63c0e7fc7d94f81`.
