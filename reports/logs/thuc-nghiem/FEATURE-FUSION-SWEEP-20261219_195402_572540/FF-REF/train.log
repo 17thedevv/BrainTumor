@@ -1,0 +1,21 @@
+2026-12-19T19:54:02.606076+07:00 | Bắt đầu FF-REF
+Cấu hình {'seed': 42, 'image_size': 48, 'batch_size': 64, 'learning_rate': 0.002, 'svm_c': [0.1, 1.0, 10.0], 'cnn_trials': [{'id': 'FF-REF', 'epochs': 12, 'class_balanced': True}]}
+SHA-256 manifest c8ec92eba7957819ef163f9ad8b73e72ac0a14fd1a666e4284ba26b2061f170c
+Chuẩn bị ảnh 48 × 48 và trích HOG + GLCM.
+cuda | Train 3833 | Validation 676 | ảnh 48 × 48
+texture-HOG-GLCM | C 0.1 | Macro F1 Validation 0.8394
+FF-REF epoch 01/12 | loss 1.2997 | Macro F1 đầu CNN 0.4054
+FF-REF epoch 02/12 | loss 1.0547 | Macro F1 đầu CNN 0.5458
+FF-REF epoch 03/12 | loss 0.9932 | Macro F1 đầu CNN 0.5126
+FF-REF epoch 04/12 | loss 0.9582 | Macro F1 đầu CNN 0.5440
+FF-REF epoch 05/12 | loss 0.9439 | Macro F1 đầu CNN 0.5559
+FF-REF epoch 06/12 | loss 0.8920 | Macro F1 đầu CNN 0.6029
+FF-REF epoch 07/12 | loss 0.8569 | Macro F1 đầu CNN 0.6133
+FF-REF epoch 08/12 | loss 0.8346 | Macro F1 đầu CNN 0.6290
+FF-REF epoch 09/12 | loss 0.8119 | Macro F1 đầu CNN 0.6263
+FF-REF epoch 10/12 | loss 0.7865 | Macro F1 đầu CNN 0.6152
+FF-REF epoch 11/12 | loss 0.7674 | Macro F1 đầu CNN 0.6681
+FF-REF epoch 12/12 | loss 0.7527 | Macro F1 đầu CNN 0.6603
+cnn-FF-REF | C 10 | Macro F1 Validation 0.7445
+fusion-FF-REF | C 0.1 | Macro F1 Validation 0.8701
+2026-12-19T19:55:01.724858+07:00 | Xong FF-REF trong 59.1 giây

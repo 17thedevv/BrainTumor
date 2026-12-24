@@ -1,0 +1,3 @@
+embedding source glioma BA 1.0 diag F1 0.8392797678511965
+pixel_summary source glioma BA 0.95 diag F1 0.7420680344787488
+Hoàn tất 67 ca Validation; 52 SHA-256 Test khớp.

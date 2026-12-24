@@ -1,0 +1,8 @@
+SEED-43 epoch 01/8 | train loss 0.4626 | val loss 0.2351 | val macro F1 0.9063 | 29.2s
+SEED-43 epoch 02/8 | train loss 0.2099 | val loss 0.1464 | val macro F1 0.9482 | 15.5s
+SEED-43 epoch 03/8 | train loss 0.1464 | val loss 0.1318 | val macro F1 0.9424 | 14.0s
+SEED-43 epoch 04/8 | train loss 0.1049 | val loss 0.1141 | val macro F1 0.9505 | 13.5s
+SEED-43 epoch 05/8 | train loss 0.0761 | val loss 0.1053 | val macro F1 0.9572 | 13.4s
+SEED-43 epoch 06/8 | train loss 0.0687 | val loss 0.0843 | val macro F1 0.9629 | 13.5s
+SEED-43 epoch 07/8 | train loss 0.0570 | val loss 0.0893 | val macro F1 0.9635 | 13.3s
+SEED-43 epoch 08/8 | train loss 0.0434 | val loss 0.0764 | val macro F1 0.9749 | 13.8s

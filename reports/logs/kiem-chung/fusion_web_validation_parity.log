@@ -1,0 +1,8 @@
+{
+  "checkpoint": "FF-IMG72-4121-S44",
+  "lock_sha256": "86253e30df95889eb76d9206b71812c46e26a8351e762a43384109221c861bb6",
+  "device": "cpu",
+  "split": "validation",
+  "prediction_matches": 676,
+  "preprocessed_pixel_matches": 676
+}

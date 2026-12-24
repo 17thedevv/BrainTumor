@@ -1,0 +1,10 @@
+Train 2244 lát | Validation 900 lát | chiều đặc trưng {'compact': 32, 'resnet18': 512, 'hog': 4356, 'glcm': 32} | cuda
+compact/embedding | 67 ca | Accuracy 71.6418% | Macro F1 72.4631% | recall meningioma 37.5000%
+compact/hog | 67 ca | Accuracy 82.0896% | Macro F1 82.6421% | recall meningioma 75.0000%
+compact/glcm | 67 ca | Accuracy 73.1343% | Macro F1 74.3952% | recall meningioma 50.0000%
+compact/hog_glcm | 67 ca | Accuracy 83.5821% | Macro F1 84.0672% | recall meningioma 75.0000%
+resnet18/embedding | 67 ca | Accuracy 85.0746% | Macro F1 85.3766% | recall meningioma 81.2500%
+resnet18/hog | 67 ca | Accuracy 85.0746% | Macro F1 85.3766% | recall meningioma 81.2500%
+resnet18/glcm | 67 ca | Accuracy 85.0746% | Macro F1 85.3766% | recall meningioma 81.2500%
+resnet18/hog_glcm | 67 ca | Accuracy 83.5821% | Macro F1 84.0198% | recall meningioma 75.0000%
+Đã đối chiếu 52 SHA-256 của Test và khóa trước và sau lượt chạy.

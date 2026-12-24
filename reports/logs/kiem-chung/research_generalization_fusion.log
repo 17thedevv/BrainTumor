@@ -1,0 +1,6 @@
+compact hog_unit 82.6421%
+compact hog_pca 79.6897%
+compact hog_glcm_unit 84.0672%
+resnet18 hog_unit 85.3766%
+resnet18 hog_pca 85.3766%
+resnet18 hog_glcm_unit 85.3766%

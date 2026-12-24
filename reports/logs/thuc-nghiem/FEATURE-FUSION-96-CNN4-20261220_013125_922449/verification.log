@@ -1,0 +1,13 @@
+Đã xác minh 3 log, 36 epoch, 2.028 cặp dự đoán Validation, chỉ số, ma trận, checkpoint và SHA-256 khóa/kết quả Test.
+42 72 89.5817% 82.4798% 83.1522% meningioma → glioma 26
+42 96 91.1774% 84.9003% 80.9783% meningioma → glioma 26
+43 72 90.5790% 84.3243% 84.7826% meningioma → glioma 23
+43 96 91.4084% 85.5524% 82.0652% meningioma → glioma 26
+44 72 90.9678% 85.4795% 84.7826% meningioma → glioma 24
+44 96 91.2029% 85.7143% 83.1522% meningioma → glioma 25
+Tổng hợp 72 90.3762% 84.0945% 84.2391% 83.9590% 0.5838% meningioma → glioma 73
+Tổng hợp 96 91.2629% 85.3890% 82.0652% 89.0033% 0.1034% meningioma → glioma 77
+42 còn nhầm / sửa đúng / chuyển lỗi / nhầm mới 5 21 0 21
+43 còn nhầm / sửa đúng / chuyển lỗi / nhầm mới 5 17 1 21
+44 còn nhầm / sửa đúng / chuyển lỗi / nhầm mới 5 19 0 20
+Ảnh meningioma nhầm glioma ở cả ba seed: 19 → 24

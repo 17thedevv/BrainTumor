@@ -1,0 +1,9 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+Các lớp và số ca xác định từ chỉ mục: {'glioma': 110, 'notumor': 110, 'meningioma': 20, 'pituitary': 60}
+TCGA: [mã ca đã ẩn] (256, 256, 26) (1, 1) 11
+TCGA: [mã ca đã ẩn] (256, 256, 21) (1, 1) 11
+TCGA: [mã ca đã ẩn] (256, 256, 24) (1, 1) 11
+[mã ca đã ẩn].nii.gz (440, 440, 381) ('L', 'A', 'S') (np.float32(0.5), np.float32(0.5), np.float32(0.5))
+Thể tích chuẩn: (440, 440, 381) (np.float32(0.5), np.float32(0.5)) [9, 37, 66, 95, 123, 151, 180, 209, 237, 265, 294]
+[mã ca đã ẩn].nii.gz (439, 439, 381) ('L', 'A', 'S') (np.float32(0.5), np.float32(0.5), np.float32(0.5))
+Thể tích chuẩn: (439, 439, 381) (np.float32(0.5), np.float32(0.5)) [9, 38, 67, 96, 125, 153, 182, 211, 240, 269, 298]

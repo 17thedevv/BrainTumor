@@ -1,0 +1,8 @@
+TUNE-03-LR epoch 01/8 | train loss 0.3772 | val loss 0.1960 | val macro F1 0.9267 | 34.2s
+TUNE-03-LR epoch 02/8 | train loss 0.1543 | val loss 0.1104 | val macro F1 0.9673 | 18.0s
+TUNE-03-LR epoch 03/8 | train loss 0.1064 | val loss 0.1121 | val macro F1 0.9584 | 17.9s
+TUNE-03-LR epoch 04/8 | train loss 0.0782 | val loss 0.0944 | val macro F1 0.9649 | 17.3s
+TUNE-03-LR epoch 05/8 | train loss 0.0535 | val loss 0.1002 | val macro F1 0.9675 | 15.2s
+TUNE-03-LR epoch 06/8 | train loss 0.0430 | val loss 0.0804 | val macro F1 0.9764 | 14.3s
+TUNE-03-LR epoch 07/8 | train loss 0.0390 | val loss 0.0905 | val macro F1 0.9748 | 18.0s
+TUNE-03-LR epoch 08/8 | train loss 0.0338 | val loss 0.0690 | val macro F1 0.9778 | 19.8s

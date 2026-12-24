@@ -1,0 +1,16 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<workspace>\scripts\external_mri_v2.py", line 395, in <module>
+    main()
+    ~~~~^^
+  File "<workspace>\scripts\external_mri_v2.py", line 391, in main
+    phases[args.phase](plan)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<workspace>\scripts\external_mri_v2.py", line 220, in prepare
+    settings, before = protocol(plan)
+                       ~~~~~~~~^^^^^^
+  File "<workspace>\scripts\external_mri_v2.py", line 158, in protocol
+    raise ValueError("Cấu hình ứng viên hoặc mô hình khác lượt Validation.")
+ValueError: Cấu hình ứng viên hoặc mô hình khác lượt Validation.

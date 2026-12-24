@@ -1,0 +1,8 @@
+EXP-02 epoch 01/8 | train loss 0.3325 | val loss 0.1430 | val macro F1 0.9413 | 28.5s
+EXP-02 epoch 02/8 | train loss 0.1462 | val loss 0.1503 | val macro F1 0.9421 | 15.9s
+EXP-02 epoch 03/8 | train loss 0.0929 | val loss 0.1148 | val macro F1 0.9640 | 14.9s
+EXP-02 epoch 04/8 | train loss 0.0786 | val loss 0.1087 | val macro F1 0.9588 | 13.5s
+EXP-02 epoch 05/8 | train loss 0.0554 | val loss 0.1004 | val macro F1 0.9714 | 12.3s
+EXP-02 epoch 06/8 | train loss 0.0378 | val loss 0.0860 | val macro F1 0.9705 | 13.8s
+EXP-02 epoch 07/8 | train loss 0.0411 | val loss 0.0895 | val macro F1 0.9641 | 12.5s
+EXP-02 epoch 08/8 | train loss 0.0293 | val loss 0.1092 | val macro F1 0.9599 | 12.7s

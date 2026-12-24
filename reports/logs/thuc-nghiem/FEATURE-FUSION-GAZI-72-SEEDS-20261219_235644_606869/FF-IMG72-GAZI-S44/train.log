@@ -1,0 +1,21 @@
+2026-12-20T00:00:26.865693+07:00 | Bắt đầu FF-IMG72-GAZI-S44
+Cấu hình {'seed': 44, 'image_size': 72, 'batch_size': 64, 'learning_rate': 0.002, 'svm_c': [0.1, 1.0, 10.0], 'cnn_trials': [{'id': 'FF-IMG72-GAZI-S44', 'epochs': 12, 'class_balanced': True}]}
+SHA-256 manifest d3cb5b4987853377e50f1c6a62e22071eb03ba60c41e8099be0808fcd55d47cf
+Dùng lại đặc trưng đầu vào 72 × 72 trong bộ nhớ.
+cuda | Train 4879 | Validation 676 | ảnh 72 × 72
+texture-HOG-GLCM | C 0.1 | Macro F1 Validation 0.8683
+FF-IMG72-GAZI-S44 epoch 01/12 | loss 1.2573 | Macro F1 đầu CNN 0.4029
+FF-IMG72-GAZI-S44 epoch 02/12 | loss 1.0973 | Macro F1 đầu CNN 0.4996
+FF-IMG72-GAZI-S44 epoch 03/12 | loss 1.0697 | Macro F1 đầu CNN 0.5378
+FF-IMG72-GAZI-S44 epoch 04/12 | loss 1.0397 | Macro F1 đầu CNN 0.4513
+FF-IMG72-GAZI-S44 epoch 05/12 | loss 0.9882 | Macro F1 đầu CNN 0.5767
+FF-IMG72-GAZI-S44 epoch 06/12 | loss 0.9120 | Macro F1 đầu CNN 0.6188
+FF-IMG72-GAZI-S44 epoch 07/12 | loss 0.8659 | Macro F1 đầu CNN 0.6191
+FF-IMG72-GAZI-S44 epoch 08/12 | loss 0.8304 | Macro F1 đầu CNN 0.6521
+FF-IMG72-GAZI-S44 epoch 09/12 | loss 0.8032 | Macro F1 đầu CNN 0.6701
+FF-IMG72-GAZI-S44 epoch 10/12 | loss 0.7733 | Macro F1 đầu CNN 0.6850
+FF-IMG72-GAZI-S44 epoch 11/12 | loss 0.7638 | Macro F1 đầu CNN 0.6545
+FF-IMG72-GAZI-S44 epoch 12/12 | loss 0.7616 | Macro F1 đầu CNN 0.6860
+cnn-FF-IMG72-GAZI-S44 | C 0.1 | Macro F1 Validation 0.7033
+fusion-FF-IMG72-GAZI-S44 | C 0.1 | Macro F1 Validation 0.8852
+2026-12-20T00:01:54.156736+07:00 | Xong FF-IMG72-GAZI-S44 trong 87.3 giây

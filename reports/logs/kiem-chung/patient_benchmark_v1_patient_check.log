@@ -1,0 +1,16 @@
+{
+  "sha256": "8f510b56db4a9c1ae1a9c85d6d978a95bb157821207ee05081df850d97fe4a97",
+  "images": {
+    "train": 2244,
+    "validation": 827,
+    "test": 751
+  },
+  "images_missing_patient_id": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "known_patient_count": 333,
+  "known_patients_in_multiple_splits": 0,
+  "complete_and_disjoint_by_supplied_id": true
+}

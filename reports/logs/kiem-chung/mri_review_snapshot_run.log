@@ -1,0 +1,3 @@
+Manifest khớp từng hàng trên 676 Validation và 1185 Test.
+Đã đối chiếu dự đoán Test lưu sẵn. Bắt đầu đo CPU trên Validation.
+Đã lưu kết quả, mã băm và từng lần đo tại reports\metrics\mri_benchmark_review.json.

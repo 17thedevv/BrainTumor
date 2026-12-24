@@ -1,0 +1,14 @@
+original                88.2824% EXP-02 Gazi=90% FF-RESNET Gazi=85% FF-COMPACT Gazi=80%
+gazi_curated_window     88.2824% EXP-02 Gazi=90% FF-RESNET Gazi=85% FF-COMPACT Gazi=80%
+reference_wide          85.0491% EXP-02 Gazi=70% FF-RESNET Gazi=70% FF-COMPACT Gazi=80%
+tighter_axial           85.3995% EXP-02 Gazi=75% FF-RESNET Gazi=75% FF-COMPACT Gazi=75%
+slice_robust            83.5908% EXP-02 Gazi=75% FF-RESNET Gazi=70% FF-COMPACT Gazi=75%
+foreground_crop         79.4182% EXP-02 Gazi=85% FF-RESNET Gazi=70% FF-COMPACT Gazi=75%
+margin_vote             83.5748% EXP-02 Gazi=75% FF-RESNET Gazi=75% FF-COMPACT Gazi=75%
+tight_slice_robust      83.5590% EXP-02 Gazi=75% FF-RESNET Gazi=75% FF-COMPACT Gazi=70%
+tight_margin_vote       84.0421% EXP-02 Gazi=80% FF-RESNET Gazi=75% FF-COMPACT Gazi=75%
+tight_slice_crop        81.5564% EXP-02 Gazi=80% FF-RESNET Gazi=75% FF-COMPACT Gazi=70%
+EXP-02 {'bootstrap_95_ci_points': [0.0, 4.368782161234991], 'only_first_correct': 1, 'only_second_correct': 0}
+FF-RESNET {'bootstrap_95_ci_points': [0.0, 4.359425033800609], 'only_first_correct': 1, 'only_second_correct': 0}
+FF-COMPACT {'bootstrap_95_ci_points': [-5.452068440173447, 0.0], 'only_first_correct': 0, 'only_second_correct': 1}
+Đã xác minh 30 CSV dự đoán, cùng 67 ca Validation, kết quả xếp hạng và 31 mã băm khóa cục bộ.

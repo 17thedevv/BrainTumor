@@ -1,0 +1,11 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.st-key-fusion_steps').getByText('2. HOG', { exact: true })
+
+    at <workspace>\reports\metrics\fusion_web_steps_browser.cjs:25:54 {
+  log: [
+    "  - waiting for locator('.st-key-fusion_steps').getByText('2. HOG', { exact: true })"
+  ],
+  name: 'TimeoutError'
+}

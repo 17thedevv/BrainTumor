@@ -1,0 +1,17 @@
+2026-12-19T19:55:01.730581+07:00 | Bắt đầu FF-E08
+Cấu hình {'seed': 42, 'image_size': 48, 'batch_size': 64, 'learning_rate': 0.002, 'svm_c': [0.1, 1.0, 10.0], 'cnn_trials': [{'id': 'FF-E08', 'epochs': 8, 'class_balanced': True}]}
+SHA-256 manifest c8ec92eba7957819ef163f9ad8b73e72ac0a14fd1a666e4284ba26b2061f170c
+Dùng lại đặc trưng đầu vào 48 × 48 trong bộ nhớ.
+cuda | Train 3833 | Validation 676 | ảnh 48 × 48
+texture-HOG-GLCM | C 0.1 | Macro F1 Validation 0.8394
+FF-E08 epoch 01/08 | loss 1.2997 | Macro F1 đầu CNN 0.4054
+FF-E08 epoch 02/08 | loss 1.0547 | Macro F1 đầu CNN 0.5458
+FF-E08 epoch 03/08 | loss 0.9932 | Macro F1 đầu CNN 0.5126
+FF-E08 epoch 04/08 | loss 0.9582 | Macro F1 đầu CNN 0.5440
+FF-E08 epoch 05/08 | loss 0.9439 | Macro F1 đầu CNN 0.5559
+FF-E08 epoch 06/08 | loss 0.8920 | Macro F1 đầu CNN 0.6029
+FF-E08 epoch 07/08 | loss 0.8569 | Macro F1 đầu CNN 0.6133
+FF-E08 epoch 08/08 | loss 0.8346 | Macro F1 đầu CNN 0.6290
+cnn-FF-E08 | C 10 | Macro F1 Validation 0.7117
+fusion-FF-E08 | C 0.1 | Macro F1 Validation 0.8620
+2026-12-19T19:55:38.243650+07:00 | Xong FF-E08 trong 36.5 giây

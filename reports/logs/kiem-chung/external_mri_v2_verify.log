@@ -1,0 +1,7 @@
+Đã đối chiếu tighter_axial/EXP-02 | 484 dự đoán lát | 44 ca
+Đã đối chiếu tighter_axial/FF-RESNET | 484 dự đoán lát | 44 ca
+Đã đối chiếu tighter_axial/FF-COMPACT | 484 dự đoán lát | 44 ca
+Đã đối chiếu reference_wide/EXP-02 | 484 dự đoán lát | 44 ca
+Đã đối chiếu reference_wide/FF-RESNET | 484 dự đoán lát | 44 ca
+Đã đối chiếu reference_wide/FF-COMPACT | 484 dự đoán lát | 44 ca
+Test cũ khớp 31 SHA-256 | Test V2 c8e4b2b123d156a5e5267908b4bb1882eda08ce2d1e891aac33f8f7451b45e45

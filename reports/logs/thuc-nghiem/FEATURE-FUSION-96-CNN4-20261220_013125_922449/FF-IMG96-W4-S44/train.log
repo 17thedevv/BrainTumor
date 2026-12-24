@@ -1,0 +1,16 @@
+2026-12-20T01:32:27.895222+07:00 | FF-IMG96-W4-S44 | 96 × 96 | CNN ×4
+Manifest 7c5961bcf2bff1f3dee5c58198bfe17395a8a75ea24b2c4b7e5d3e950a4d3514 | Train 4121 | Validation 676
+Cấu hình CNN {'seed': 44, 'image_size': 96, 'batch_size': 64, 'learning_rate': 0.002, 'svm_c': [0.1], 'cnn_trials': [{'id': 'FF-IMG96-W4-S44', 'epochs': 12, 'class_balanced': True}]} | SVM C=0,1, khối HOG + GLCM ×1.
+FF-IMG96-W4-S44 epoch 01/12 | loss 1.2960 | Macro F1 đầu CNN 0.4651
+FF-IMG96-W4-S44 epoch 02/12 | loss 1.0343 | Macro F1 đầu CNN 0.5453
+FF-IMG96-W4-S44 epoch 03/12 | loss 0.9755 | Macro F1 đầu CNN 0.5747
+FF-IMG96-W4-S44 epoch 04/12 | loss 0.9430 | Macro F1 đầu CNN 0.5733
+FF-IMG96-W4-S44 epoch 05/12 | loss 0.9123 | Macro F1 đầu CNN 0.5839
+FF-IMG96-W4-S44 epoch 06/12 | loss 0.8909 | Macro F1 đầu CNN 0.6044
+FF-IMG96-W4-S44 epoch 07/12 | loss 0.8536 | Macro F1 đầu CNN 0.6403
+FF-IMG96-W4-S44 epoch 08/12 | loss 0.8245 | Macro F1 đầu CNN 0.6754
+FF-IMG96-W4-S44 epoch 09/12 | loss 0.8049 | Macro F1 đầu CNN 0.6188
+FF-IMG96-W4-S44 epoch 10/12 | loss 0.7844 | Macro F1 đầu CNN 0.6777
+FF-IMG96-W4-S44 epoch 11/12 | loss 0.7561 | Macro F1 đầu CNN 0.7110
+FF-IMG96-W4-S44 epoch 12/12 | loss 0.7379 | Macro F1 đầu CNN 0.6659
+Hoàn tất 18.4s | Macro F1 91.2029% | F1 meningioma 85.7143% | recall 83.1522% | meningioma → glioma 24 → 25

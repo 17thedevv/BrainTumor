@@ -1,0 +1,131 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+...............F..                                                       [100%]
+================================== FAILURES ===================================
+______________ test_locked_fusion_demo_matches_saved_validation _______________
+
+    def test_locked_fusion_demo_matches_saved_validation():
+        try:
+            selection = locked_selection()
+            rows = read_manifest(selection.svm_path.with_name(selection.svm_path.stem + "-validation.csv"))
+            sample = next(row for row in rows if row["label"] == "meningioma")
+            payload = (DATA / sample["path"]).read_bytes()
+            if not selection.encoder_path.is_file() or not selection.svm_path.is_file():
+                pytest.skip("Checkpoint ch�a c� trong workspace")
+        except FileNotFoundError:
+            pytest.skip("B\u1eb1ng ch\u1ee9ng Fusion ch\u01b0a c\xf3 trong workspace")
+
+        with pytest.raises(ValueError, match="Checksum"):
+            FusionPredictor(replace(selection, svm_sha256="0" * 64))
+
+        threads = torch.get_num_threads()
+        try:
+            torch.set_num_threads(2)
+            predictor = FusionPredictor(selection)
+            result = predictor.predict(decode_image(payload))
+            assert result["image"].dtype == np.uint8
+            assert result["image"].shape == (72, 72)
+            assert CLASSES[result["prediction"]] == sample["prediction"]
+            assert result["texture"].shape == (2336,) and result["embedding"].shape == (32,)
+            assert result["predictions"]["fusion"] == result["prediction"]
+            for branch in selection.comparisons:
+                if not branch.path.is_file():
+                    assert branch.method not in result["predictions"]
+                    continue
+                archived = read_manifest(branch.path.with_name(branch.path.stem + "-validation.csv"))
+                expected_label = next(item["prediction"] for item in archived if item["path"] == sample["path"])
+                assert CLASSES[result["predictions"][branch.method]] == expected_label
+            details = predictor.svm_details(result)
+            assert details["feature_count"] == 2368
+            assert len(details["comparisons"]) == sum(details["votes"]) == 6
+            assert details["votes"].index(max(details["votes"])) == result["prediction"]
+            assert predictor.svm[-1].decision_function_shape == "ovr"
+            prediction = result["prediction"]
+            opponent = next(index for index in range(len(CLASSES)) if index != prediction)
+            left, right = sorted((prediction, opponent))
+            pair = next(row for row in details["comparisons"] if (row["left"], row["right"]) == (left, right))
+            cam = predictor.gradcam(result, opponent)
+            expected = pair["margin"] if prediction == left else -pair["margin"]
+            assert cam["margin"] == pytest.approx(expected, abs=1e-5)
+            assert cam["heat"].shape == (72, 72) and cam["overlay"].shape == (72, 72, 3)
+            assert np.isfinite(cam["heat"]).all() and 0 <= cam["heat"].min() <= cam["heat"].max() <= 1
+            assert all(parameter.grad is None for parameter in predictor.encoder.parameters())
+
+            demo = AppTest.from_file(str(ROOT / "app" / "fusion.py"), default_timeout=30).run()
+            demo.radio[0].set_value("\u1ea2nh m\u1eabu Validation").run()
+            demo.selectbox[0].set_value("U m\xe0ng n\xe3o").run()
+            assert not demo.exception and not demo.error
+            assert any("fusion-comparison" in item.value and "HOG + GLCM" in item.value and "CNN embedding" in item.value
+                       for item in demo.markdown)
+            demo.toggle(key="show_fusion_steps").set_value(True)
+            demo.toggle(key="show_fusion_cam").set_value(True).run()
+            assert not demo.exception and not demo.error
+            assert any(item.value == "T\u1eebng b\u01b0\u1edbc x\u1eed l\xfd \u1ea3nh" for item in demo.subheader)
+            assert any(item.value == "Grad-CAM c\u1ee7a nh\xe1nh CNN" for item in demo.subheader)
+            if (ROOT / "experiments/PATIENT-BENCHMARK-V1/test/summary.json").is_file():
+                assert any("b\u1ec7nh nh\xe2n Test" in item.value and "Figshare" in item.value for item in demo.caption)
+                assert any("Macro F1 Test (ca)" in item.value.columns for item in demo.dataframe)
+>               demo.toggle(key="compare_patient_models").set_value(True).run()
+
+tests\test_fusion_demo.py:80:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\streamlit\testing\v1\element_tree.py:151: in run
+    return self.root.run(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\streamlit\testing\v1\element_tree.py:1909: in run
+    widget_states = self.get_widget_states()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\streamlit\testing\v1\element_tree.py:1892: in get_widget_states
+    w = get_widget_state(node)
+        ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\streamlit\testing\v1\element_tree.py:1836: in get_widget_state
+    return node._widget_state
+           ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\streamlit\testing\v1\element_tree.py:715: in _widget_state
+    ws.int_array_value.data[:] = self.indices
+                                 ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ButtonGroup(key='fusion_step', options=[content: "\u1ea2nh x\xe1m"\n, content: "HOG"\n, content: "GLCM"\n, content: "CNN"\n, content: "SVM"\n])
+
+    @property
+    def indices(self) -> Sequence[int]:
+        """The indices of the currently selected values from the options. (list)"""  # noqa: D400
+>       return [self.options.index(self.format_func(v)) for v in self.value]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: content: "\u1ea2"
+E        is not in list
+
+.venv\Lib\site-packages\streamlit\testing\v1\element_tree.py:730: ValueError
+---------------------------- Captured stderr call -----------------------------
+2026-12-24 03:36:58.291 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+============================== warnings summary ===============================
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64
+  <workspace>\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+  <workspace>\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+  <workspace>\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+.venv\Lib\site-packages\matplotlib\_mathtext.py:45
+  <workspace>\.venv\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_fusion_demo.py::test_locked_fusion_demo_matches_saved_validation
+1 failed, 17 passed, 14 warnings in 65.72s (0:01:05)

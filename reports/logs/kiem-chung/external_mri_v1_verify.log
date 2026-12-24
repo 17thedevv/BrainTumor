@@ -1,0 +1,7 @@
+Khớp mã băm manifest, checkpoint, ảnh Test và 20 NIfTI UCLA.
+EXP-02: khớp đủ 880 dòng lát, 80 phiếu ca, Accuracy, Macro F1 và ma trận.
+FF-RESNET: khớp đủ 880 dòng lát, 80 phiếu ca, Accuracy, Macro F1 và ma trận.
+FF-COMPACT: khớp đủ 880 dòng lát, 80 phiếu ca, Accuracy, Macro F1 và ma trận.
+EXP-02: tái tạo 751/751 dự đoán trên Test nội bộ.
+FF-RESNET: tái tạo 751/751 dự đoán trên Test nội bộ.
+FF-COMPACT: tái tạo 751/751 dự đoán trên Test nội bộ.

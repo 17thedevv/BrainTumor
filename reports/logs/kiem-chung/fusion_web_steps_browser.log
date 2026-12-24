@@ -1,0 +1,12 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByText('Ảnh mẫu Validation', { exact: true })
+
+    at enableSteps (<workspace>\reports\metrics\fusion_web_steps_browser.cjs:6:63)
+    at async <workspace>\reports\metrics\fusion_web_steps_browser.cjs:23:19 {
+  log: [
+    "  - waiting for getByText('Ảnh mẫu Validation', { exact: true })"
+  ],
+  name: 'TimeoutError'
+}

@@ -1,0 +1,13 @@
+EXP-02 Validation 900 lát, 67 ca, CPU 192 lượt
+FF-RESNET Validation 900 lát, 67 ca, CPU 192 lượt
+FF-COMPACT Validation 900 lát, 67 ca, CPU 192 lượt
+PATIENT-BENCHMARK-V1 EXP-02 ca 67 accuracy 92.5373% macro_f1 92.3978%
+PATIENT-BENCHMARK-V1 FF-RESNET ca 67 accuracy 94.0299% macro_f1 94.1732%
+PATIENT-BENCHMARK-V1 FF-COMPACT ca 67 accuracy 86.5672% macro_f1 86.5913%
+EXTERNAL-MRI-V1 EXP-02 ca 80 accuracy 20.0000% macro_f1 15.1656%
+EXTERNAL-MRI-V1 FF-RESNET ca 80 accuracy 17.5000% macro_f1 11.5015%
+EXTERNAL-MRI-V1 FF-COMPACT ca 80 accuracy 17.5000% macro_f1 11.1406%
+EXTERNAL-MRI-V2 EXP-02 ca 44 accuracy 25.0000% macro_f1 22.1104%
+EXTERNAL-MRI-V2 FF-RESNET ca 44 accuracy 25.0000% macro_f1 19.4624%
+EXTERNAL-MRI-V2 FF-COMPACT ca 44 accuracy 25.0000% macro_f1 10.3774%
+Đã tính lại số liệu, đúng 48 SHA-256 Test; mô hình đã chốt EXP-02

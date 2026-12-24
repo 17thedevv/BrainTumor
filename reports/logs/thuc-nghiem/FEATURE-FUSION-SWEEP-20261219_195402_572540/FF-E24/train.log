@@ -1,0 +1,33 @@
+2026-12-19T19:55:38.251566+07:00 | Bắt đầu FF-E24
+Cấu hình {'seed': 42, 'image_size': 48, 'batch_size': 64, 'learning_rate': 0.002, 'svm_c': [0.1, 1.0, 10.0], 'cnn_trials': [{'id': 'FF-E24', 'epochs': 24, 'class_balanced': True}]}
+SHA-256 manifest c8ec92eba7957819ef163f9ad8b73e72ac0a14fd1a666e4284ba26b2061f170c
+Dùng lại đặc trưng đầu vào 48 × 48 trong bộ nhớ.
+cuda | Train 3833 | Validation 676 | ảnh 48 × 48
+texture-HOG-GLCM | C 0.1 | Macro F1 Validation 0.8394
+FF-E24 epoch 01/24 | loss 1.2997 | Macro F1 đầu CNN 0.4054
+FF-E24 epoch 02/24 | loss 1.0547 | Macro F1 đầu CNN 0.5458
+FF-E24 epoch 03/24 | loss 0.9932 | Macro F1 đầu CNN 0.5126
+FF-E24 epoch 04/24 | loss 0.9582 | Macro F1 đầu CNN 0.5440
+FF-E24 epoch 05/24 | loss 0.9439 | Macro F1 đầu CNN 0.5559
+FF-E24 epoch 06/24 | loss 0.8920 | Macro F1 đầu CNN 0.6029
+FF-E24 epoch 07/24 | loss 0.8569 | Macro F1 đầu CNN 0.6133
+FF-E24 epoch 08/24 | loss 0.8346 | Macro F1 đầu CNN 0.6290
+FF-E24 epoch 09/24 | loss 0.8119 | Macro F1 đầu CNN 0.6263
+FF-E24 epoch 10/24 | loss 0.7865 | Macro F1 đầu CNN 0.6152
+FF-E24 epoch 11/24 | loss 0.7674 | Macro F1 đầu CNN 0.6681
+FF-E24 epoch 12/24 | loss 0.7527 | Macro F1 đầu CNN 0.6603
+FF-E24 epoch 13/24 | loss 0.7394 | Macro F1 đầu CNN 0.6992
+FF-E24 epoch 14/24 | loss 0.7191 | Macro F1 đầu CNN 0.6792
+FF-E24 epoch 15/24 | loss 0.7103 | Macro F1 đầu CNN 0.6890
+FF-E24 epoch 16/24 | loss 0.7118 | Macro F1 đầu CNN 0.6856
+FF-E24 epoch 17/24 | loss 0.6782 | Macro F1 đầu CNN 0.7113
+FF-E24 epoch 18/24 | loss 0.6649 | Macro F1 đầu CNN 0.6780
+FF-E24 epoch 19/24 | loss 0.6531 | Macro F1 đầu CNN 0.7311
+FF-E24 epoch 20/24 | loss 0.6479 | Macro F1 đầu CNN 0.7330
+FF-E24 epoch 21/24 | loss 0.6384 | Macro F1 đầu CNN 0.7666
+FF-E24 epoch 22/24 | loss 0.6161 | Macro F1 đầu CNN 0.7321
+FF-E24 epoch 23/24 | loss 0.6158 | Macro F1 đầu CNN 0.7154
+FF-E24 epoch 24/24 | loss 0.5983 | Macro F1 đầu CNN 0.7298
+cnn-FF-E24 | C 1 | Macro F1 Validation 0.7921
+fusion-FF-E24 | C 0.1 | Macro F1 Validation 0.8706
+2026-12-19T19:56:12.976640+07:00 | Xong FF-E24 trong 34.7 giây

@@ -1,0 +1,140 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+[NbConvertApp] Converting notebook notebooks/feature_fusion.ipynb to notebook
+<workspace>\.venv\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\__main__.py", line 5, in <module>
+    main()
+    ~~~~^^
+  File "<workspace>\.venv\Lib\site-packages\jupyter_core\application.py", line 284, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>\.venv\Lib\site-packages\traitlets\config\application.py", line 1080, in launch_instance
+    app.start()
+    ~~~~~~~~~^^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\nbconvertapp.py", line 426, in start
+    self.convert_notebooks()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\nbconvertapp.py", line 603, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\nbconvertapp.py", line 569, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        notebook_filename, resources, input_buffer=input_buffer
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\nbconvertapp.py", line 493, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        notebook_filename, resources=resources
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\exporters\exporter.py", line 200, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\exporters\exporter.py", line 219, in from_file
+    return self.from_notebook_node(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        nbformat.read(file_stream, as_version=4), resources=resources, **kw
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\exporters\notebook.py", line 36, in from_notebook_node
+    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\exporters\exporter.py", line 154, in from_notebook_node
+    nb_copy, resources = self._preprocess(nb_copy, resources)
+                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\exporters\exporter.py", line 352, in _preprocess
+    nbc, resc = preprocessor(nbc, resc)
+                ~~~~~~~~~~~~^^^^^^^^^^^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\preprocessors\base.py", line 48, in __call__
+    return self.preprocess(nb, resources)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\preprocessors\execute.py", line 111, in preprocess
+    self.preprocess_cell(cell, resources, index)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>\.venv\Lib\site-packages\nbconvert\preprocessors\execute.py", line 132, in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+  File "<workspace>\.venv\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<user-home>\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "<workspace>\.venv\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "<workspace>\.venv\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+report = run_validation(config, MANIFEST, output, DEVICE)
+------------------
+
+----- stdout -----
+cuda | Train 3833 | Validation 676 | ảnh 48 × 48
+----- stdout -----
+texture-HOG-GLCM | C 0.1 | Macro F1 Validation 0.8356
+------------------
+
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+Cell In[2], line 1
+----> 1 report = run_validation(config, MANIFEST, output, DEVICE)
+
+File ~\Documents\ChatGPT\Braintumor\src\feature_fusion.py:180, in run_validation(config, manifest, output, device)
+    178 history = {}
+    179 for trial in config["cnn_trials"]:
+--> 180     model, history[trial["id"]] = train_encoder(train_tensor, train_target, valid_tensor, valid_target,
+    181                                                 config, trial)
+    182     write_json(output / "history.json", history)
+    183     encoder_path = output / f"{trial['id']}.pt"
+
+File ~\Documents\ChatGPT\Braintumor\src\feature_fusion.py:92, in train_encoder(images, labels, valid_images, valid_labels, config, trial)
+     90 optimizer.zero_grad(set_to_none=True)
+     91 loss = objective(network(images[ids]), target)
+---> 92 loss.backward()
+     93 optimizer.step()
+     94 normalizer = weights[target].sum() if weights is not None else len(ids)
+
+File ~\Documents\ChatGPT\Braintumor\.venv\Lib\site-packages\torch\_tensor.py:648, in Tensor.backward(self, gradient, retain_graph, create_graph, inputs)
+    638 if has_torch_function_unary(self):
+    639     return handle_torch_function(
+    640         Tensor.backward,
+    641         (self,),
+   (...)    646         inputs=inputs,
+    647     )
+--> 648 torch.autograd.backward(
+    649     self, gradient, retain_graph, create_graph, inputs=inputs
+    650 )
+
+File ~\Documents\ChatGPT\Braintumor\.venv\Lib\site-packages\torch\autograd\__init__.py:353, in backward(tensors, grad_tensors, retain_graph, create_graph, grad_variables, inputs)
+    348     retain_graph = create_graph
+    350 # The reason we repeat the same comment below is that
+    351 # some Python versions print out the first line of a multi-line function
+    352 # calls in the traceback and some print out the last line
+--> 353 _engine_run_backward(
+    354     tensors,
+    355     grad_tensors_,
+    356     retain_graph,
+    357     create_graph,
+    358     inputs,
+    359     allow_unreachable=True,
+    360     accumulate_grad=True,
+    361 )
+
+File ~\Documents\ChatGPT\Braintumor\.venv\Lib\site-packages\torch\autograd\graph.py:824, in _engine_run_backward(t_outputs, *args, **kwargs)
+    822     unregister_hooks = _register_logging_hooks_on_whole_graph(t_outputs)
+    823 try:
+--> 824     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+    825         t_outputs, *args, **kwargs
+    826     )  # Calls into the C++ engine to run the backward pass
+    827 finally:
+    828     if attach_logging_hooks:
+
+RuntimeError: adaptive_avg_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation.

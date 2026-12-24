@@ -1,0 +1,8 @@
+TUNE-02-WD epoch 01/8 | train loss 0.3325 | val loss 0.1440 | val macro F1 0.9413 | 40.9s
+TUNE-02-WD epoch 02/8 | train loss 0.1459 | val loss 0.1591 | val macro F1 0.9431 | 19.1s
+TUNE-02-WD epoch 03/8 | train loss 0.0908 | val loss 0.1312 | val macro F1 0.9559 | 18.6s
+TUNE-02-WD epoch 04/8 | train loss 0.0810 | val loss 0.0962 | val macro F1 0.9597 | 19.9s
+TUNE-02-WD epoch 05/8 | train loss 0.0556 | val loss 0.1097 | val macro F1 0.9728 | 21.4s
+TUNE-02-WD epoch 06/8 | train loss 0.0377 | val loss 0.0894 | val macro F1 0.9655 | 38.3s
+TUNE-02-WD epoch 07/8 | train loss 0.0420 | val loss 0.0732 | val macro F1 0.9708 | 18.3s
+TUNE-02-WD epoch 08/8 | train loss 0.0357 | val loss 0.1005 | val macro F1 0.9662 | 17.2s

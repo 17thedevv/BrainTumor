@@ -1,0 +1,82 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+
+=================================== ERRORS ====================================
+_______________ ERROR collecting scripts/feature_fusion_test.py _______________
+import file mismatch:
+imported module 'scripts.feature_fusion_test' has this __file__ attribute:
+  <workspace>\reports\metrics\github_research_review\github\scripts\feature_fusion_test.py
+which is not the same as the test file we want to collect:
+  <workspace>\scripts\feature_fusion_test.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_____________________ ERROR collecting tests/test_data.py _____________________
+import file mismatch:
+imported module 'test_data' has this __file__ attribute:
+  <workspace>\reports\metrics\github_research_review\github\tests\test_data.py
+which is not the same as the test file we want to collect:
+  <workspace>\tests\test_data.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_____________________ ERROR collecting tests/test_demo.py _____________________
+import file mismatch:
+imported module 'test_demo' has this __file__ attribute:
+  <workspace>\reports\metrics\github_research_review\github\tests\test_demo.py
+which is not the same as the test file we want to collect:
+  <workspace>\tests\test_demo.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_________________ ERROR collecting tests/test_fusion_demo.py __________________
+import file mismatch:
+imported module 'test_fusion_demo' has this __file__ attribute:
+  <workspace>\reports\metrics\github_research_review\github\tests\test_fusion_demo.py
+which is not the same as the test file we want to collect:
+  <workspace>\tests\test_fusion_demo.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+___________________ ERROR collecting tests/test_reports.py ____________________
+import file mismatch:
+imported module 'test_reports' has this __file__ attribute:
+  <workspace>\reports\metrics\github_research_review\github\tests\test_reports.py
+which is not the same as the test file we want to collect:
+  <workspace>\tests\test_reports.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+___________________ ERROR collecting tests/test_training.py ___________________
+import file mismatch:
+imported module 'test_training' has this __file__ attribute:
+  <workspace>\reports\metrics\github_research_review\github\tests\test_training.py
+which is not the same as the test file we want to collect:
+  <workspace>\tests\test_training.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+============================== warnings summary ===============================
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64
+  <workspace>\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+  <workspace>\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+  <workspace>\.venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+.venv\Lib\site-packages\matplotlib\_mathtext.py:45
+  <workspace>\.venv\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR scripts/feature_fusion_test.py
+ERROR tests/test_data.py
+ERROR tests/test_demo.py
+ERROR tests/test_fusion_demo.py
+ERROR tests/test_reports.py
+ERROR tests/test_training.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!
+14 warnings, 6 errors in 27.47s

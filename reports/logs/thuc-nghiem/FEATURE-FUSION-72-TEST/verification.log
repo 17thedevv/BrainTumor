@@ -1,0 +1,3 @@
+Đã xác minh 1185 dự đoán theo đúng thứ tự manifest.
+Accuracy 83.0380% | Macro F1 82.4396% | dự đoán đúng 984/1185.
+Đã kiểm khóa trước Test, ma trận CSV/PNG, hai ô Jupyter và log một lượt Test.

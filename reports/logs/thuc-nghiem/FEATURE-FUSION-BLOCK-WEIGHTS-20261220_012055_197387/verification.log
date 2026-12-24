@@ -1,0 +1,20 @@
+Đã kiểm 15 lượt mới, 6 đối chứng theo seed, 15 log, ma trận, checkpoint, notebook và SHA-256 của khóa/kết quả Test.
+0.5 89.3184 82.9810 81.7029 84.3000 0.2382
+1.0 89.3333 82.8140 82.0652 83.5768 0.7771
+2.0 89.7184 83.3616 83.5145 83.2112 0.5249
+4.0 90.3762 84.0945 84.2391 83.9590 0.5838
+8.0 90.1685 83.6975 83.6957 83.7051 0.1835
+fusion_old 89.3333 82.8140 82.0652 83.5768 0.7771
+hog_glcm 89.0013 82.4513 80.4348 84.5714 0.0000
+0.5 42 meningioma sửa/mất 2 0
+0.5 43 meningioma sửa/mất 0 1
+0.5 44 meningioma sửa/mất 1 4
+2.0 42 meningioma sửa/mất 5 2
+2.0 43 meningioma sửa/mất 4 1
+2.0 44 meningioma sửa/mất 3 1
+4.0 42 meningioma sửa/mất 9 4
+4.0 43 meningioma sửa/mất 6 1
+4.0 44 meningioma sửa/mất 5 3
+8.0 42 meningioma sửa/mất 9 3
+8.0 43 meningioma sửa/mất 6 5
+8.0 44 meningioma sửa/mất 6 4

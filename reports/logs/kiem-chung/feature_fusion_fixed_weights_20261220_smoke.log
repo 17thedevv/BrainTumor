@@ -1,0 +1,6 @@
+cpu CNN khớp từng bit [0.9174087643623352, 0.9877756834030151, 1.40937077999115, 0.8417075276374817]
+cuda CNN khớp từng bit [0.9174087643623352, 0.9877756834030151, 1.40937077999115, 0.8417075276374817]
+Ba checkpoint SVM cũ có đúng trọng số nguồn [0.9174087266251113, 0.9877756471716204, 1.4093707250341998, 0.8417075163398693]
+CHECK epoch 01/01 | loss 1.4065 | Macro F1 đầu CNN 0.1000
+CHECK epoch 01/01 | loss 1.4065 | Macro F1 đầu CNN 0.1000
+Đường huấn luyện CNN mặc định có trạng thái và chỉ số giống bản lưu trên mẫu kiểm.

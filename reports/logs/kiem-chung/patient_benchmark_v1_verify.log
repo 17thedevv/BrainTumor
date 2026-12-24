@@ -1,0 +1,5 @@
+Khớp SHA-256 của khóa và kết quả MRI v1 cũ. Lượt mới có đủ 751 dự đoán trên 67 ca cho cả tám pipeline.
+Đã xác minh số liệu Word, PowerPoint và 192 lượt CPU cho từng pipeline được đo.
+Trang Word 1–4 và slide 1–10 trùng khớp các ảnh đã duyệt.
+DOCX 5cbdac8bfb1806fe925c790194ac07794abe94cc39407cf6c825f08ee804d9ae
+PPTX ae5498c9fee0982c65396142ee1b7afe089cbca609aa97f58f6d180854053b8a

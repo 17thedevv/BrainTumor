@@ -1,0 +1,22 @@
+2026-12-20T00:55:19.129401+07:00 | Bắt đầu FF-GAZI-HALF-S43
+Cấu hình {'seed': 43, 'image_size': 72, 'batch_size': 64, 'learning_rate': 0.002, 'svm_c': [0.1, 1.0, 10.0], 'cnn_trials': [{'id': 'FF-GAZI-HALF-S43', 'epochs': 12, 'class_balanced': True}], 'class_weight_counts': {'glioma': 1123, 'meningioma': 1043, 'notumor': 731, 'pituitary': 1224}, 'class_weight_scope': 'cnn'}
+SHA-256 manifest 173f1b92b77820946ca419682673b6dd991419b3e4ad7c2866ff4089200b946e
+Dùng lại đặc trưng đầu vào 72 × 72 trong bộ nhớ.
+cuda | Train 4502 | Validation 676 | ảnh 72 × 72
+texture-HOG-GLCM | C 0.1 | Macro F1 Validation 0.8699
+FF-GAZI-HALF-S43 | Trọng số CNN {'glioma': 0.9174087643623352, 'meningioma': 0.9877756834030151, 'notumor': 1.40937077999115, 'pituitary': 0.8417075276374817}
+FF-GAZI-HALF-S43 epoch 01/12 | loss 1.2982 | Macro F1 đầu CNN 0.4087
+FF-GAZI-HALF-S43 epoch 02/12 | loss 1.0787 | Macro F1 đầu CNN 0.5035
+FF-GAZI-HALF-S43 epoch 03/12 | loss 1.0198 | Macro F1 đầu CNN 0.5661
+FF-GAZI-HALF-S43 epoch 04/12 | loss 0.9595 | Macro F1 đầu CNN 0.6144
+FF-GAZI-HALF-S43 epoch 05/12 | loss 0.9010 | Macro F1 đầu CNN 0.6378
+FF-GAZI-HALF-S43 epoch 06/12 | loss 0.8493 | Macro F1 đầu CNN 0.6219
+FF-GAZI-HALF-S43 epoch 07/12 | loss 0.7879 | Macro F1 đầu CNN 0.6853
+FF-GAZI-HALF-S43 epoch 08/12 | loss 0.7339 | Macro F1 đầu CNN 0.6940
+FF-GAZI-HALF-S43 epoch 09/12 | loss 0.7180 | Macro F1 đầu CNN 0.6911
+FF-GAZI-HALF-S43 epoch 10/12 | loss 0.6967 | Macro F1 đầu CNN 0.7209
+FF-GAZI-HALF-S43 epoch 11/12 | loss 0.6887 | Macro F1 đầu CNN 0.7350
+FF-GAZI-HALF-S43 epoch 12/12 | loss 0.6683 | Macro F1 đầu CNN 0.7376
+cnn-FF-GAZI-HALF-S43 | C 1 | Macro F1 Validation 0.7605
+fusion-FF-GAZI-HALF-S43 | C 0.1 | Macro F1 Validation 0.8777
+2026-12-20T00:56:35.234294+07:00 | Xong FF-GAZI-HALF-S43 trong 76.1 giây

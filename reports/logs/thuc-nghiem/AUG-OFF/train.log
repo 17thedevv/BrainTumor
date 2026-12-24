@@ -1,0 +1,8 @@
+AUG-OFF epoch 01/8 | train loss 0.2977 | val loss 0.1151 | val macro F1 0.9587 | 26.4s
+AUG-OFF epoch 02/8 | train loss 0.0846 | val loss 0.0995 | val macro F1 0.9638 | 9.0s
+AUG-OFF epoch 03/8 | train loss 0.0520 | val loss 0.1215 | val macro F1 0.9607 | 8.4s
+AUG-OFF epoch 04/8 | train loss 0.0362 | val loss 0.0941 | val macro F1 0.9716 | 8.5s
+AUG-OFF epoch 05/8 | train loss 0.0213 | val loss 0.0701 | val macro F1 0.9735 | 8.6s
+AUG-OFF epoch 06/8 | train loss 0.0238 | val loss 0.0827 | val macro F1 0.9693 | 8.7s
+AUG-OFF epoch 07/8 | train loss 0.0295 | val loss 0.0827 | val macro F1 0.9768 | 8.8s
+AUG-OFF epoch 08/8 | train loss 0.0121 | val loss 0.0811 | val macro F1 0.9730 | 9.0s

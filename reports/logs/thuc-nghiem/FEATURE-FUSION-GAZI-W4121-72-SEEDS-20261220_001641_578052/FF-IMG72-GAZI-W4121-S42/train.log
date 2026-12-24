@@ -1,0 +1,5 @@
+2026-12-20T00:16:41.605314+07:00 | Bắt đầu FF-IMG72-GAZI-W4121-S42
+Cấu hình {'seed': 42, 'image_size': 72, 'batch_size': 64, 'learning_rate': 0.002, 'svm_c': [0.1, 1.0, 10.0], 'cnn_trials': [{'id': 'FF-IMG72-GAZI-W4121-S42', 'epochs': 12, 'class_balanced': True}], 'class_weights': {'glioma': 0.9174087266251113, 'meningioma': 0.9877756471716204, 'notumor': 1.4093707250341998, 'pituitary': 0.8417075163398693}}
+SHA-256 manifest d3cb5b4987853377e50f1c6a62e22071eb03ba60c41e8099be0808fcd55d47cf
+Chuẩn bị ảnh 72 × 72 và trích HOG + GLCM.
+cuda | Train 4879 | Validation 676 | ảnh 72 × 72

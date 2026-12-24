@@ -1,0 +1,9 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+FF-W4121-SVM-S44 | CNN dynamic | SVM fixed
+Nguồn encoder <workspace>\experiments\FEATURE-FUSION-GAZI-72-SEEDS-20261219_235644_606869\FF-IMG72-GAZI-S44\run\FF-IMG72-GAZI-S44.pt | SHA-256 863339eee7c13671935ab8cd805a22b161fd3d0e41c1a72b87f822d2fa756d24
+Lưới C [0.1, 1.0, 10.0] | số mẫu tham chiếu SVM {'glioma': 1123, 'meningioma': 1043, 'notumor': 731, 'pituitary': 1224}
+Đã tái tạo đủ dự đoán Validation của CNN nguồn cho cả hai nhánh.
+HOG + GLCM dùng checkpoint đã fit với cùng chính sách SVM, đã đối chiếu dự đoán.
+cnn-FF-W4121-SVM-S44 | C 10 | Macro F1 Validation 0.6979
+fusion-FF-W4121-SVM-S44 | C 0.1 | Macro F1 Validation 0.8852
+Xong FF-W4121-SVM-S44

@@ -1,0 +1,8 @@
+EXP-01 | Test patient Macro F1 75.8123%
+EXP-02 | Test patient Macro F1 92.3978%
+EXP-03 | Test patient Macro F1 93.8416%
+HOG-GLCM | Test patient Macro F1 86.0746%
+CNN-RESNET-SVM | Test patient Macro F1 92.6677%
+CNN-COMPACT-SVM | Test patient Macro F1 74.4710%
+FF-RESNET | Test patient Macro F1 94.1732%
+FF-COMPACT | Test patient Macro F1 86.5913%

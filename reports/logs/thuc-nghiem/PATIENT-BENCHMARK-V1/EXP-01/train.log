@@ -1,0 +1,4 @@
+EXP-01 epoch 01/4 | train loss 0.9078 | val loss 0.9440 | val macro F1 0.5725 | 40.1s
+EXP-01 epoch 02/4 | train loss 0.7226 | val loss 0.9437 | val macro F1 0.4719 | 11.0s
+EXP-01 epoch 03/4 | train loss 0.6213 | val loss 0.6116 | val macro F1 0.6960 | 10.8s
+EXP-01 epoch 04/4 | train loss 0.6121 | val loss 0.6288 | val macro F1 0.6777 | 11.4s

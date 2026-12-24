@@ -1,0 +1,11 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<workspace>\scripts\research_fusion.py", line 100, in <module>
+    main()
+    ~~~~^^
+  File "<workspace>\scripts\research_fusion.py", line 60, in main
+    existing = read_manifest(ROOT / "experiments/TEXTURE-ABLATION-VAL-V1" / f"{encoder}-embedding-patients.csv")
+                             ^^^^
+NameError: name 'ROOT' is not defined

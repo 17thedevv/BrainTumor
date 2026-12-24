@@ -1,0 +1,21 @@
+2026-12-19T19:56:45.952013+07:00 | Bắt đầu FF-LR004
+Cấu hình {'seed': 42, 'image_size': 48, 'batch_size': 64, 'learning_rate': 0.004, 'svm_c': [0.1, 1.0, 10.0], 'cnn_trials': [{'id': 'FF-LR004', 'epochs': 12, 'class_balanced': True}]}
+SHA-256 manifest c8ec92eba7957819ef163f9ad8b73e72ac0a14fd1a666e4284ba26b2061f170c
+Dùng lại đặc trưng đầu vào 48 × 48 trong bộ nhớ.
+cuda | Train 3833 | Validation 676 | ảnh 48 × 48
+texture-HOG-GLCM | C 0.1 | Macro F1 Validation 0.8394
+FF-LR004 epoch 01/12 | loss 1.2234 | Macro F1 đầu CNN 0.3521
+FF-LR004 epoch 02/12 | loss 1.0348 | Macro F1 đầu CNN 0.5363
+FF-LR004 epoch 03/12 | loss 0.9630 | Macro F1 đầu CNN 0.5531
+FF-LR004 epoch 04/12 | loss 0.9001 | Macro F1 đầu CNN 0.5189
+FF-LR004 epoch 05/12 | loss 0.8812 | Macro F1 đầu CNN 0.6196
+FF-LR004 epoch 06/12 | loss 0.8267 | Macro F1 đầu CNN 0.6187
+FF-LR004 epoch 07/12 | loss 0.7870 | Macro F1 đầu CNN 0.6430
+FF-LR004 epoch 08/12 | loss 0.7796 | Macro F1 đầu CNN 0.6798
+FF-LR004 epoch 09/12 | loss 0.7486 | Macro F1 đầu CNN 0.6612
+FF-LR004 epoch 10/12 | loss 0.7261 | Macro F1 đầu CNN 0.6580
+FF-LR004 epoch 11/12 | loss 0.7018 | Macro F1 đầu CNN 0.6909
+FF-LR004 epoch 12/12 | loss 0.6968 | Macro F1 đầu CNN 0.6713
+cnn-FF-LR004 | C 10 | Macro F1 Validation 0.7448
+fusion-FF-LR004 | C 0.1 | Macro F1 Validation 0.8698
+2026-12-19T19:57:18.959040+07:00 | Xong FF-LR004 trong 33.0 giây

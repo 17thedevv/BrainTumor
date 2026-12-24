@@ -1,0 +1,7 @@
+Ảnh khác pixel trong cụm Train hiện tại: 288. Đối chiếu tiếp đầu vào 48×48 và 72×72.
+Đã đối chiếu đầu vào 48×48.
+Đã đối chiếu đầu vào 72×72.
+Train: 3833 → 4121. Bổ sung theo lớp: Counter({'notumor': 287, 'pituitary': 1}).
+Ứng viên bị chặn vì giống đầu vào mô hình: {}.
+data\manifests\split_train_group_variants_20261219_230630.csv
+reports\metrics\dataset_train_accounting_20261219_230630.json

@@ -1,0 +1,12 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<workspace>\scripts\prepare_patient_benchmark.py", line 157, in <module>
+    main()
+    ~~~~^^
+  File "<workspace>\scripts\prepare_patient_benchmark.py", line 104, in main
+    records = convert_figshare(args.figshare)
+  File "<workspace>\scripts\prepare_patient_benchmark.py", line 41, in convert_figshare
+    raise ValueError(f"ZIP không khớp bản Figshare đã xác minh: {archive}")
+ValueError: ZIP không khớp bản Figshare đã xác minh: <workspace>\data\raw\figshare-1512427\brainTumorDataPublic_1-766.zip

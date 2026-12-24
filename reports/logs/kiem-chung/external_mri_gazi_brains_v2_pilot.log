@@ -1,0 +1,4 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+{'subject': '[mã ca đã ẩn]', 'label': 'glioma', 'sequence': 'T1w', 'shape': (512, 512, 21), 'archive': 'data/processed/external_candidates/gazi_brains_v2_pilot/[mã ca đã ẩn]_t1w.zip', 'archive_bytes': 13904569, 'archive_sha256': '1bdce3a079e015efee247fe133f5d029a1fe78b70a3c7229db5cbf68ffb9b7bb'}
+{'subject': '[mã ca đã ẩn]', 'label': 'notumor', 'sequence': 'T1w', 'shape': (280, 320, 20), 'archive': 'data/processed/external_candidates/gazi_brains_v2_pilot/[mã ca đã ẩn]_t1w.zip', 'archive_bytes': 6220698, 'archive_sha256': '8a689d8438b0e0e8fc91007119026b527d55069e44d97178c3851d1618d52b70'}
+reports\metrics\external_mri_gazi_brains_v2_pilot.json

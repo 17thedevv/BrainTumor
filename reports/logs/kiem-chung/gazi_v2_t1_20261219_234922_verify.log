@@ -1,0 +1,3 @@
+SHA-256 khớp cho 758 lát; 100 mã ca đều thuộc Train; Validation 676 và Test 1185 khớp từng hàng.
+Phân bố Train: {'glioma': 1481, 'meningioma': 1043, 'notumor': 1131, 'pituitary': 1224}
+Volume nguồn: data\raw\gazi-brains-v2\volumes.csv

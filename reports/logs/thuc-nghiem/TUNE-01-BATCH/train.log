@@ -1,0 +1,10 @@
+TUNE-01-BATCH epoch 01/10 | train loss 0.7759 | val loss 1.0709 | val macro F1 0.4443 | 38.2s
+TUNE-01-BATCH epoch 02/10 | train loss 0.5694 | val loss 0.9030 | val macro F1 0.6007 | 18.6s
+TUNE-01-BATCH epoch 03/10 | train loss 0.5180 | val loss 0.5664 | val macro F1 0.7981 | 19.3s
+TUNE-01-BATCH epoch 04/10 | train loss 0.4596 | val loss 0.4060 | val macro F1 0.8189 | 19.2s
+TUNE-01-BATCH epoch 05/10 | train loss 0.4369 | val loss 0.3798 | val macro F1 0.8798 | 19.8s
+TUNE-01-BATCH epoch 06/10 | train loss 0.4048 | val loss 0.4978 | val macro F1 0.8419 | 20.3s
+TUNE-01-BATCH epoch 07/10 | train loss 0.3995 | val loss 0.4149 | val macro F1 0.8550 | 21.3s
+TUNE-01-BATCH epoch 08/10 | train loss 0.3664 | val loss 0.9757 | val macro F1 0.6598 | 20.6s
+TUNE-01-BATCH epoch 09/10 | train loss 0.3288 | val loss 0.3561 | val macro F1 0.8619 | 19.0s
+TUNE-01-BATCH epoch 10/10 | train loss 0.2968 | val loss 0.2905 | val macro F1 0.8982 | 18.6s

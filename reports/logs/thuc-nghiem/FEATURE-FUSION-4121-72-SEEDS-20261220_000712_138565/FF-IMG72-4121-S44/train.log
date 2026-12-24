@@ -1,0 +1,21 @@
+2026-12-20T00:09:55.649442+07:00 | Bắt đầu FF-IMG72-4121-S44
+Cấu hình {'seed': 44, 'image_size': 72, 'batch_size': 64, 'learning_rate': 0.002, 'svm_c': [0.1, 1.0, 10.0], 'cnn_trials': [{'id': 'FF-IMG72-4121-S44', 'epochs': 12, 'class_balanced': True}]}
+SHA-256 manifest 7c5961bcf2bff1f3dee5c58198bfe17395a8a75ea24b2c4b7e5d3e950a4d3514
+Dùng lại đặc trưng đầu vào 72 × 72 trong bộ nhớ.
+cuda | Train 4121 | Validation 676 | ảnh 72 × 72
+texture-HOG-GLCM | C 0.1 | Macro F1 Validation 0.8900
+FF-IMG72-4121-S44 epoch 01/12 | loss 1.2979 | Macro F1 đầu CNN 0.4991
+FF-IMG72-4121-S44 epoch 02/12 | loss 1.0627 | Macro F1 đầu CNN 0.5495
+FF-IMG72-4121-S44 epoch 03/12 | loss 0.9956 | Macro F1 đầu CNN 0.5854
+FF-IMG72-4121-S44 epoch 04/12 | loss 0.9396 | Macro F1 đầu CNN 0.5888
+FF-IMG72-4121-S44 epoch 05/12 | loss 0.8765 | Macro F1 đầu CNN 0.5795
+FF-IMG72-4121-S44 epoch 06/12 | loss 0.8229 | Macro F1 đầu CNN 0.6181
+FF-IMG72-4121-S44 epoch 07/12 | loss 0.7780 | Macro F1 đầu CNN 0.6534
+FF-IMG72-4121-S44 epoch 08/12 | loss 0.7430 | Macro F1 đầu CNN 0.6746
+FF-IMG72-4121-S44 epoch 09/12 | loss 0.7148 | Macro F1 đầu CNN 0.6698
+FF-IMG72-4121-S44 epoch 10/12 | loss 0.7010 | Macro F1 đầu CNN 0.6741
+FF-IMG72-4121-S44 epoch 11/12 | loss 0.6955 | Macro F1 đầu CNN 0.6992
+FF-IMG72-4121-S44 epoch 12/12 | loss 0.6767 | Macro F1 đầu CNN 0.6900
+cnn-FF-IMG72-4121-S44 | C 10 | Macro F1 Validation 0.7632
+fusion-FF-IMG72-4121-S44 | C 0.1 | Macro F1 Validation 0.9033
+2026-12-20T00:10:55.801587+07:00 | Xong FF-IMG72-4121-S44 trong 60.1 giây

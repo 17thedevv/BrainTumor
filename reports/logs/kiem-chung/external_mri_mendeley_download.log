@@ -1,0 +1,5 @@
+Phần mở rộng: {'.jpg': 1137, '.pdf': 1}
+Thư mục: {'Brain Cancer MRI Dataset/Brain Cancer MRI Dataset/Glioma': 295, 'Brain Cancer MRI Dataset/Brain Cancer MRI Dataset/Healthy': 291, 'Brain Cancer MRI Dataset/Brain Cancer MRI Dataset/Meningioma': 277, 'Brain Cancer MRI Dataset/Brain Cancer MRI Dataset/Pituitary Macroadenoma': 274, 'Brain Cancer MRI Dataset/Verification Certificate': 1}
+Tên mẫu: ['Brain Cancer MRI Dataset/Brain Cancer MRI Dataset/Glioma/1.jpg', 'Brain Cancer MRI Dataset/Brain Cancer MRI Dataset/Glioma/100.jpg', 'Brain Cancer MRI Dataset/Brain Cancer MRI Dataset/Glioma/102.jpg', 'Brain Cancer MRI Dataset/Brain Cancer MRI Dataset/Glioma/103.jpg']
+Tệp ngoài ảnh: ['Brain Cancer MRI Dataset/Verification Certificate/Verification Certificate MRI dataset.pdf']
+data\processed\external_candidates\mendeley_82mtzd8x72_v1\source.zip

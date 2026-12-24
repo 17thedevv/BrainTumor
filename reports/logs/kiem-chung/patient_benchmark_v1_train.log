@@ -1,0 +1,16 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+Train EXP-01 | <workspace>\experiments\PATIENT-BENCHMARK-V1\EXP-01\train.log
+EXP-01 epoch 01/4 | train loss 0.9078 | val loss 0.9440 | val macro F1 0.5725 | 40.1s
+EXP-01 epoch 02/4 | train loss 0.7226 | val loss 0.9437 | val macro F1 0.4719 | 11.0s
+EXP-01 epoch 03/4 | train loss 0.6213 | val loss 0.6116 | val macro F1 0.6960 | 10.8s
+EXP-01 epoch 04/4 | train loss 0.6121 | val loss 0.6288 | val macro F1 0.6777 | 11.4s
+Train EXP-02 | <workspace>\experiments\PATIENT-BENCHMARK-V1\EXP-02\train.log
+EXP-02 epoch 01/4 | train loss 0.4607 | val loss 0.5258 | val macro F1 0.7909 | 37.7s
+EXP-02 epoch 02/4 | train loss 0.2220 | val loss 0.4720 | val macro F1 0.8343 | 10.9s
+EXP-02 epoch 03/4 | train loss 0.1959 | val loss 0.4779 | val macro F1 0.8456 | 10.5s
+EXP-02 epoch 04/4 | train loss 0.1230 | val loss 0.4069 | val macro F1 0.8700 | 10.4s
+Train EXP-03 | <workspace>\experiments\PATIENT-BENCHMARK-V1\EXP-03\train.log
+EXP-03 epoch 01/4 | train loss 0.6667 | val loss 0.4187 | val macro F1 0.8363 | 37.1s
+EXP-03 epoch 02/4 | train loss 0.3453 | val loss 0.3844 | val macro F1 0.8383 | 11.8s
+EXP-03 epoch 03/4 | train loss 0.2545 | val loss 0.3720 | val macro F1 0.8505 | 11.3s
+EXP-03 epoch 04/4 | train loss 0.2008 | val loss 0.3699 | val macro F1 0.8517 | 10.7s

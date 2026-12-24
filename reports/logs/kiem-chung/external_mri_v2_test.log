@@ -1,0 +1,7 @@
+Bắt đầu Test V2 | cuda | khóa f67e3518c96988c0f3118f235bcba920572fcb3117f11c22fce40f0c47491213
+tighter_axial | EXP-02 | 484 lát | Accuracy 25.0000% | Macro F1 22.1104%
+tighter_axial | FF-RESNET | 484 lát | Accuracy 25.0000% | Macro F1 19.4624%
+tighter_axial | FF-COMPACT | 484 lát | Accuracy 25.0000% | Macro F1 10.3774%
+reference_wide | EXP-02 | 484 lát | Accuracy 22.7273% | Macro F1 18.3366%
+reference_wide | FF-RESNET | 484 lát | Accuracy 27.2727% | Macro F1 21.2500%
+reference_wide | FF-COMPACT | 484 lát | Accuracy 25.0000% | Macro F1 10.1852%

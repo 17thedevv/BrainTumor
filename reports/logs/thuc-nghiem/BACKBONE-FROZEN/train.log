@@ -1,0 +1,8 @@
+BACKBONE-FROZEN epoch 01/8 | train loss 0.7526 | val loss 0.5167 | val macro F1 0.8300 | 29.0s
+BACKBONE-FROZEN epoch 02/8 | train loss 0.4634 | val loss 0.4243 | val macro F1 0.8691 | 12.6s
+BACKBONE-FROZEN epoch 03/8 | train loss 0.3957 | val loss 0.3894 | val macro F1 0.8890 | 13.3s
+BACKBONE-FROZEN epoch 04/8 | train loss 0.3713 | val loss 0.3746 | val macro F1 0.8679 | 15.9s
+BACKBONE-FROZEN epoch 05/8 | train loss 0.3404 | val loss 0.3497 | val macro F1 0.8923 | 14.1s
+BACKBONE-FROZEN epoch 06/8 | train loss 0.3240 | val loss 0.3438 | val macro F1 0.8914 | 11.9s
+BACKBONE-FROZEN epoch 07/8 | train loss 0.3110 | val loss 0.3275 | val macro F1 0.9009 | 12.3s
+BACKBONE-FROZEN epoch 08/8 | train loss 0.3021 | val loss 0.3445 | val macro F1 0.8843 | 12.2s

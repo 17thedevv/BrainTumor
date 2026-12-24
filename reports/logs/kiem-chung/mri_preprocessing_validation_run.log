@@ -1,0 +1,42 @@
+Validation: 827 lát, 67 ca, gồm 20 ca có volume Gazi.
+original | 827 lát
+  EXP-02 | Macro F1 91.3179% | Recall meningioma 87.5000%
+  FF-RESNET | Macro F1 86.8267% | Recall meningioma 81.2500%
+  FF-COMPACT | Macro F1 86.7028% | Recall meningioma 87.5000%
+gazi_curated_window | 827 lát
+  EXP-02 | Macro F1 91.3179% | Recall meningioma 87.5000%
+  FF-RESNET | Macro F1 86.8267% | Recall meningioma 81.2500%
+  FF-COMPACT | Macro F1 86.7028% | Recall meningioma 87.5000%
+reference_wide | 900 lát
+  EXP-02 | Macro F1 85.5880% | Recall meningioma 87.5000%
+  FF-RESNET | Macro F1 82.6202% | Recall meningioma 81.2500%
+  FF-COMPACT | Macro F1 86.9391% | Recall meningioma 87.5000%
+tighter_axial | 900 lát
+  EXP-02 | Macro F1 86.9491% | Recall meningioma 87.5000%
+  FF-RESNET | Macro F1 83.9777% | Recall meningioma 81.2500%
+  FF-COMPACT | Macro F1 85.2719% | Recall meningioma 87.5000%
+slice_robust | 900 lát
+  EXP-02 | Macro F1 85.2890% | Recall meningioma 87.5000%
+  FF-RESNET | Macro F1 82.6202% | Recall meningioma 81.2500%
+  FF-COMPACT | Macro F1 82.8632% | Recall meningioma 93.7500%
+foreground_crop | 900 lát
+  EXP-02 | Macro F1 88.4791% | Recall meningioma 81.2500%
+  FF-RESNET | Macro F1 82.6202% | Recall meningioma 81.2500%
+  FF-COMPACT | Macro F1 67.1553% | Recall meningioma 18.7500%
+margin_vote | 900 lát
+  EXP-02 | Macro F1 86.9491% | Recall meningioma 87.5000%
+  FF-RESNET | Macro F1 83.9777% | Recall meningioma 81.2500%
+  FF-COMPACT | Macro F1 79.7975% | Recall meningioma 62.5000%
+tight_slice_robust | 900 lát
+  EXP-02 | Macro F1 85.2890% | Recall meningioma 87.5000%
+  FF-RESNET | Macro F1 83.9777% | Recall meningioma 81.2500%
+  FF-COMPACT | Macro F1 81.4103% | Recall meningioma 93.7500%
+tight_margin_vote | 900 lát
+  EXP-02 | Macro F1 88.3510% | Recall meningioma 87.5000%
+  FF-RESNET | Macro F1 83.9777% | Recall meningioma 81.2500%
+  FF-COMPACT | Macro F1 79.7975% | Recall meningioma 62.5000%
+tight_slice_crop | 900 lát
+  EXP-02 | Macro F1 85.3766% | Recall meningioma 81.2500%
+  FF-RESNET | Macro F1 83.9777% | Recall meningioma 81.2500%
+  FF-COMPACT | Macro F1 75.3150% | Recall meningioma 50.0000%
+Chọn tighter_axial. Tái tạo 827/827 nhãn Validation cho từng pipeline. Đã đối chiếu 31 SHA-256 Test.

@@ -1,0 +1,4 @@
+Khóa Test 0ef18c1e3d0fe43329388677ca56b89320c203a3c1ba9823487233dd29072c5c | 880 lát | 80 ca
+EXP-02 | Accuracy theo ca 20.0000% | Macro F1 theo ca 15.1656%
+FF-RESNET | Accuracy theo ca 17.5000% | Macro F1 theo ca 11.5015%
+FF-COMPACT | Accuracy theo ca 17.5000% | Macro F1 theo ca 11.1406%

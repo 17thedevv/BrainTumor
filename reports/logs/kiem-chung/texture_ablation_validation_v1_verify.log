@@ -1,0 +1,9 @@
+compact embedding | 900 lát và 67 ca khớp CSV
+compact hog | 900 lát và 67 ca khớp CSV
+compact glcm | 900 lát và 67 ca khớp CSV
+compact hog_glcm | 900 lát và 67 ca khớp CSV
+resnet18 embedding | 900 lát và 67 ca khớp CSV
+resnet18 hog | 900 lát và 67 ca khớp CSV
+resnet18 glcm | 900 lát và 67 ca khớp CSV
+resnet18 hog_glcm | 900 lát và 67 ca khớp CSV
+Kiểm lại ma trận, phiếu và bootstrap ghép cặp từ CSV. 52 SHA-256 của khóa/kết quả Test khớp.

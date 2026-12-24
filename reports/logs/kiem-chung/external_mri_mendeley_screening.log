@@ -1,0 +1,5 @@
+Đã lập dấu vân tay ảnh cho 7023 tệp của bộ gốc.
+Kết quả theo ảnh: {'near_only': 685, 'no_candidate_detected': 452}. Có cặp khớp Validation/Test: 193.
+Phân bố theo lớp: {'glioma': Counter({'near_only': 182, 'no_candidate_detected': 113}), 'notumor': Counter({'no_candidate_detected': 236, 'near_only': 55}), 'meningioma': Counter({'near_only': 179, 'no_candidate_detected': 98}), 'pituitary': Counter({'near_only': 269, 'no_candidate_detected': 5})}. Có khớp khác nhãn: 0.
+Cụm trong nguồn Mendeley: 1137; cặp khớp trong nguồn: 0.
+reports\metrics\external_mri_mendeley_82mtzd8x72_screening.json

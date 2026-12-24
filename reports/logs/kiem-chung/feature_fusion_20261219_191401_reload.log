@@ -1,0 +1,7 @@
+texture-HOG-GLCM.joblib khớp 676/676 dự đoán Validation.
+cnn-CNN-02.joblib khớp 676/676 dự đoán Validation.
+fusion-CNN-02.joblib khớp 676/676 dự đoán Validation.
+cnn-CNN-12.joblib khớp 676/676 dự đoán Validation.
+fusion-CNN-12.joblib khớp 676/676 dự đoán Validation.
+cnn-CNN-12-BAL.joblib khớp 676/676 dự đoán Validation.
+fusion-CNN-12-BAL.joblib khớp 676/676 dự đoán Validation.

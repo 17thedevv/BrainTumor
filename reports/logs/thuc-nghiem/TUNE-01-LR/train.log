@@ -1,0 +1,10 @@
+TUNE-01-LR epoch 01/10 | train loss 0.8587 | val loss 0.6757 | val macro F1 0.7068 | 35.4s
+TUNE-01-LR epoch 02/10 | train loss 0.6390 | val loss 1.0645 | val macro F1 0.5438 | 14.2s
+TUNE-01-LR epoch 03/10 | train loss 0.5720 | val loss 0.5476 | val macro F1 0.8293 | 14.7s
+TUNE-01-LR epoch 04/10 | train loss 0.5123 | val loss 0.4879 | val macro F1 0.8217 | 17.8s
+TUNE-01-LR epoch 05/10 | train loss 0.4837 | val loss 0.6424 | val macro F1 0.7376 | 23.3s
+TUNE-01-LR epoch 06/10 | train loss 0.4569 | val loss 0.6094 | val macro F1 0.7690 | 22.9s
+TUNE-01-LR epoch 07/10 | train loss 0.4184 | val loss 0.3137 | val macro F1 0.9131 | 20.4s
+TUNE-01-LR epoch 08/10 | train loss 0.3888 | val loss 0.3232 | val macro F1 0.8985 | 20.5s
+TUNE-01-LR epoch 09/10 | train loss 0.3795 | val loss 0.7046 | val macro F1 0.7535 | 21.2s
+TUNE-01-LR epoch 10/10 | train loss 0.3707 | val loss 0.2892 | val macro F1 0.9206 | 21.0s

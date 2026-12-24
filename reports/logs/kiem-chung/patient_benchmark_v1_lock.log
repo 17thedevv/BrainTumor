@@ -1,0 +1,18 @@
+FF-PATIENT-COMPACT epoch 01/12 | loss 1.3583 | Macro F1 đầu CNN 0.3805
+FF-PATIENT-COMPACT epoch 02/12 | loss 1.0525 | Macro F1 đầu CNN 0.5210
+FF-PATIENT-COMPACT epoch 03/12 | loss 0.8724 | Macro F1 đầu CNN 0.4998
+FF-PATIENT-COMPACT epoch 04/12 | loss 0.8435 | Macro F1 đầu CNN 0.5586
+FF-PATIENT-COMPACT epoch 05/12 | loss 0.8245 | Macro F1 đầu CNN 0.5773
+FF-PATIENT-COMPACT epoch 06/12 | loss 0.8095 | Macro F1 đầu CNN 0.5827
+FF-PATIENT-COMPACT epoch 07/12 | loss 0.7846 | Macro F1 đầu CNN 0.5819
+FF-PATIENT-COMPACT epoch 08/12 | loss 0.7846 | Macro F1 đầu CNN 0.4403
+FF-PATIENT-COMPACT epoch 09/12 | loss 0.8312 | Macro F1 đầu CNN 0.4970
+FF-PATIENT-COMPACT epoch 10/12 | loss 0.8000 | Macro F1 đầu CNN 0.5770
+FF-PATIENT-COMPACT epoch 11/12 | loss 0.7506 | Macro F1 đầu CNN 0.6012
+FF-PATIENT-COMPACT epoch 12/12 | loss 0.7650 | Macro F1 đầu CNN 0.6016
+HOG-GLCM | {'c': 0.01, 'cnn_weight': 1.0, 'meningioma_weight': 1.0} | Validation patient Macro F1 80.3643%
+CNN-RESNET-SVM | {'c': 0.1, 'cnn_weight': 1.0, 'meningioma_weight': 1.0} | Validation patient Macro F1 88.3389%
+CNN-COMPACT-SVM | {'c': 1.0, 'cnn_weight': 1.0, 'meningioma_weight': 1.5} | Validation patient Macro F1 72.1421%
+FF-RESNET | {'c': 0.01, 'cnn_weight': 2.0, 'meningioma_weight': 1.0} | Validation patient Macro F1 86.8267%
+FF-COMPACT | {'c': 1.0, 'cnn_weight': 1.0, 'meningioma_weight': 1.0} | Validation patient Macro F1 86.7028%
+Đã khóa EXP-02 theo Validation bệnh nhân.

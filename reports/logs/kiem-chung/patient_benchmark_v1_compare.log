@@ -1,0 +1,27 @@
+{
+  "fusion": "FF-RESNET",
+  "comparators": {
+    "EXP-02": {
+      "patient_macro_f1_delta_points": 1.7753496503496446,
+      "bootstrap_95_ci_points": [
+        0.0,
+        5.370370370370359
+      ],
+      "only_fusion_correct": 1,
+      "only_comparator_correct": 0,
+      "meningioma_only_fusion_correct": 1,
+      "meningioma_only_comparator_correct": 0
+    },
+    "CNN-RESNET-SVM": {
+      "patient_macro_f1_delta_points": 1.5054112554112709,
+      "bootstrap_95_ci_points": [
+        0.0,
+        4.812511075668979
+      ],
+      "only_fusion_correct": 1,
+      "only_comparator_correct": 0,
+      "meningioma_only_fusion_correct": 0,
+      "meningioma_only_comparator_correct": 0
+    }
+  }
+}

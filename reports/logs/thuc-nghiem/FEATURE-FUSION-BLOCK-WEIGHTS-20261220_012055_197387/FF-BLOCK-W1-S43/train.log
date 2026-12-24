@@ -1,0 +1,4 @@
+2026-12-20T01:22:43.727391+07:00 | FF-BLOCK-W1-S43 | CNN 1 | HOG + GLCM 1 | C=0,1
+Manifest 7c5961bcf2bff1f3dee5c58198bfe17395a8a75ea24b2c4b7e5d3e950a4d3514 | encoder 2134b126d7b480172317bde4adcd52bdde6c8c0c132397350ce149b6e0268fe4
+Đã tái tạo 676/676 dự đoán cho mỗi đối chứng.
+Hoàn tất 10.3s | Macro F1 89.2327% | F1 meningioma 82.7397% | recall meningioma 82.0652%

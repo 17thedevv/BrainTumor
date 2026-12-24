@@ -1,0 +1,9 @@
+[Bản công bố. Đã ẩn thông tin cục bộ hoặc mã ca.]
+FF-W4121-CNN-S42 | CNN fixed | SVM dynamic
+Nguồn encoder <workspace>\experiments\FEATURE-FUSION-GAZI-W4121-72-SEEDS-20261220_001852_415913\FF-IMG72-GAZI-W4121-S42\run\FF-IMG72-GAZI-W4121-S42.pt | SHA-256 4da82dbaa0c50ecb4beca8dae5d30b66beefe0f6cbc84134928eb8ad0adcd8e6
+Lưới C [0.1, 1.0, 10.0] | số mẫu tham chiếu SVM None
+Đã tái tạo đủ dự đoán Validation của CNN nguồn cho cả hai nhánh.
+HOG + GLCM dùng checkpoint đã fit với cùng chính sách SVM, đã đối chiếu dự đoán.
+cnn-FF-W4121-CNN-S42 | C 1 | Macro F1 Validation 0.7663
+fusion-FF-W4121-CNN-S42 | C 0.1 | Macro F1 Validation 0.8924
+Xong FF-W4121-CNN-S42

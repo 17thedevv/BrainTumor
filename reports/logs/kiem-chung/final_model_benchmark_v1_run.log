@@ -1,0 +1,8 @@
+EXP-02 | 900 lát, 67 ca | Accuracy 86.5672% | Macro F1 86.9491%
+FF-RESNET | 900 lát, 67 ca | Accuracy 83.5821% | Macro F1 83.9777%
+FF-COMPACT | 900 lát, 67 ca | Accuracy 85.0746% | Macro F1 85.2719%
+Đã ghi lựa chọn từ Validation: EXP-02. Bắt đầu đo CPU trên các lát chung.
+EXP-02 | CPU p50 46.33 ms, p95 77.07 ms
+FF-RESNET | CPU p50 54.37 ms, p95 84.62 ms
+FF-COMPACT | CPU p50 12.84 ms, p95 16.20 ms
+Đối chiếu Test đã lưu | 48 SHA-256 trùng trước và sau.
