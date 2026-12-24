@@ -6,7 +6,13 @@
 
 **Vì sao trình diễn Feature Fusion?** Demo cho xem HOG, GLCM, embedding CNN và sáu quyết định SVM theo cặp. Đối chứng trên 67 ca Validation cho thấy ghép riêng HOG với CNN nhỏ tăng 10,18 điểm Macro F1, với khoảng bootstrap 95% chứa 0. Ghép riêng từng khối với embedding ResNet18 giữ nguyên nhãn cấp ca. [Hướng dẫn demo](HOC_TU_DAU_MRI_FEATURE_FUSION.md) · [Đối chứng HOG và GLCM](TEXTURE_ABLATION_VALIDATION.md)
 
+**Vì sao dùng HOG và GLCM?** HOG tóm tắt hướng gradient cục bộ, còn GLCM mô tả cách các mức xám xuất hiện cùng nhau ở những hướng và khoảng cách đã định. Đối chứng ghép từng khối đo giá trị bổ sung so với embedding gốc. CNN nhỏ hưởng lợi rõ nhất từ HOG trong phép ghép riêng. Cân khối HOG + GLCM đưa CNN nhỏ từ 72,46% lên 84,07% Macro F1 trên Validation. Ba biến thể cân khối và PCA giữ nguyên dự đoán cấp ca với embedding ResNet18. [Kiểm toán nghiên cứu](RESEARCH_AUDIT.md)
+
+**Vì sao dùng SVM?** SVM tuyến tính cho phép so sánh đầu vào HOG, GLCM và embedding sau chuẩn hóa trong cùng họ mô hình, đồng thời quan sát được điểm phân cách. Phép thử giữ thiết lập đầu phân loại khi đổi khối đặc trưng. Báo cáo tách kết quả của SVM trên embedding ResNet18 khỏi ResNet18 `EXP-02` dùng đầu phân loại CNN. [Kiểm toán nghiên cứu](RESEARCH_AUDIT.md)
+
 **Đã đánh giá trên bệnh nhân mới như thế nào?** MRI v1 thiếu mã ca nên kết quả cũ tính theo ảnh. Benchmark Figshare–Gazi tách đủ 333 bệnh nhân theo mã ca và giữ 67 ca cho Test nội bộ. Hai Test ngoài nguồn có 80 và 44 ca. ResNet18 đạt 15,17% và 22,11% Macro F1 cấp ca trên hai tập đó. [Benchmark tách theo bệnh nhân](PATIENT_BENCHMARK.md) · [Test ngoài nguồn V1](EXTERNAL_MRI_TEST.md) · [Test ngoài nguồn V2](EXTERNAL_MRI_TEST_V2.md)
+
+**Vì sao Fusion ResNet18 đứng đầu pilot V3?** Cả hai mô hình ResNet18 đúng 6 ca `glioma`. Fusion đúng cả 8 ca `notumor`, còn `EXP-02` đúng 5 ca. Cả hai bỏ sót toàn bộ `meningioma` và `pituitary`. Pilot chỉ có 32 ca, mỗi nhãn đến từ một bộ dữ liệu. Kết quả lựa chọn mô hình vẫn dựa trên 67 ca Validation Figshare–Gazi. [Kiểm chứng V3](RESEARCH_AUDIT.md#phase-5--pilot-ngoài-nguồn-v3)
 
 ## Từ tệp ảnh đến dự đoán
 
@@ -41,3 +47,7 @@
 **Cách giải thích một ví dụ?** Nêu nhãn gốc và nhãn dự đoán. Với demo Feature Fusion, xem điểm phân cách của SVM và vùng ảnh ảnh hưởng qua nhánh CNN. Grad-CAM minh họa ảnh hưởng đến quyết định mô hình. Bản đồ có độ phân giải thấp từ tầng cuối và không cung cấp đường biên u hay kết luận y khoa.
 
 **Hạn chế chính là gì?** Hiệu năng trên các tập độc lập còn thấp. Thành phần bệnh nhân, chuỗi chụp và quy tắc lấy lát thay đổi theo nguồn. Các đối chứng hiện có chưa đo riêng được đóng góp của từng yếu tố. Demo dùng cho học tập và nghiên cứu.
+
+**Vì sao điểm ngoài nguồn giảm?** Probe dùng embedding phân biệt đúng nguồn của 28/28 ca `glioma` Validation. Các thống kê về histogram, độ sáng và viền đạt 95% balanced accuracy trên cùng nhóm. Trong 10 ca Gazi Validation, quy trình tuyển lát gốc đạt 67/67 lát có vùng u, còn ngưỡng tiền cảnh 55% đạt 43/110. Tín hiệu nguồn và độ phủ tổn thương có bằng chứng định lượng. Đóng góp riêng của tiêm tương phản và của chất lượng nhãn vẫn chưa được cô lập. [Kiểm toán nghiên cứu](RESEARCH_AUDIT.md)
+
+**Đóng góp học thuật của đồ án là gì?** Nhóm chuyển từ benchmark thiếu mã ca sang benchmark có tách bệnh nhân, khóa checkpoint trước Test và dùng cùng ca Validation để đối chiếu. Nhóm đo được tín hiệu nguồn khi cố định nhãn, kiểm chứng vai trò của cách lấy lát, và định lượng khi nào HOG bổ sung giá trị cho embedding. Báo cáo công bố cả kết quả thấp ngoài nguồn và các đối chứng không cải thiện. [Kiểm toán nghiên cứu](RESEARCH_AUDIT.md)

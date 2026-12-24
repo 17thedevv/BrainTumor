@@ -72,9 +72,18 @@ def show_glcm(result):
         st.caption("2 khoảng cách × 4 góc × 4 đặc trưng = 32 số GLCM đưa vào SVM.")
 
 
-def show_cnn(result):
+def show_cnn(result, predictor):
+    import torch
+
     features = result["embedding"]
     st.write("CNN đã học bộ lọc từ Train. Với ảnh này, encoder trả một vectơ gồm 32 số, lấy ở tầng trước đầu phân loại của CNN.")
+    with st.expander("Bản đồ kích hoạt sau lớp tích chập cuối"):
+        image = torch.as_tensor(result["image"], dtype=torch.float32)[None, None] / 255
+        with torch.inference_mode():
+            maps = predictor.encoder[:5](image)[0, :4]
+            previews = (maps / maps.amax(dim=(1, 2), keepdim=True).clamp_min(1e-6)).numpy()
+        st.image([panel for panel in previews], caption=[f"Kênh {i}" for i in range(1, 5)], width=125, clamp=True)
+        st.caption("Mỗi kênh được co giãn riêng để xem hình dạng kích hoạt. Grad-CAM dùng gradient và được hiển thị ở mục riêng.")
     data = [{"dimension": i, "activation": float(value)} for i, value in enumerate(features, start=1)]
     chart = alt.Chart(alt.Data(values=data)).mark_bar(color="#06766f").encode(
         x=alt.X("dimension:O", title="Chiều embedding", sort="ascending",
@@ -131,6 +140,6 @@ def processing_steps(result, predictor):
         ) or STEPS[0]
         renderers = {
             STEPS[0]: show_gray, STEPS[1]: show_hog, STEPS[2]: show_glcm,
-            STEPS[3]: show_cnn, STEPS[4]: lambda output: show_svm(output, predictor),
+            STEPS[3]: lambda output: show_cnn(output, predictor), STEPS[4]: lambda output: show_svm(output, predictor),
         }
         renderers[step](result)

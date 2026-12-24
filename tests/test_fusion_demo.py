@@ -69,6 +69,12 @@ def test_locked_fusion_demo_matches_saved_validation():
         assert not demo.exception and not demo.error
         assert any("fusion-comparison" in item.value and "HOG + GLCM" in item.value and "CNN embedding" in item.value
                    for item in demo.markdown)
+        if (ROOT / "experiments/PATIENT-BENCHMARK-V1/test/summary.json").is_file():
+            demo.toggle(key="compare_patient_models").set_value(True).run()
+            assert not demo.exception and not demo.error
+            assert {"ResNet18", "Fusion ResNet18", "Fusion CNN nhỏ"} <= {item.label for item in demo.metric}
+            assert any("Macro F1 theo lát" in item.value.columns and "Macro F1 theo ca" in item.value.columns
+                       for item in demo.dataframe)
         demo.toggle(key="show_fusion_steps").set_value(True)
         demo.toggle(key="show_fusion_cam").set_value(True).run()
         assert not demo.exception and not demo.error

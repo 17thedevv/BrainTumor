@@ -1,5 +1,19 @@
 # Tiến độ
 
+- Đã cập nhật bộ bảo vệ và tài liệu nghiên cứu. Kết xuất Word 8 trang và PowerPoint 19 slide, đối chiếu bảng với JSON và xác minh 52 SHA-256 Test. [Bộ bảo vệ](docs/RESEARCH_AUDIT.md#phase-7--bộ-bảo-vệ)
+
+- Demo so sánh ba checkpoint trên một lát, hiển thị chỉ số theo ca và theo lát của bốn cohort. Gói ZIP CPU xác minh 36 mã băm. Bản giải nén khớp 12 dự đoán Validation. Bộ hồi quy đạt 18/18. [Gói demo](docs/REPRODUCIBILITY.md#gói-demo-bảo-vệ)
+
+- Đã khóa và đánh giá pilot ngoài nguồn V3 trên 32 ca từ bốn nguồn. Macro F1 lần lượt là 29,23% cho ResNet18, 34,24% cho Fusion ResNet18 và 10,00% cho Fusion CNN nhỏ. Rà trùng 11.326 ảnh tham chiếu, kiểm 52 SHA-256 Test cũ. [Kết quả Phase 5](docs/RESEARCH_AUDIT.md)
+
+- Đã đo sáu biến thể cân khối và PCA. HOG + GLCM nâng CNN nhỏ lên 84,07% Macro F1. Ba biến thể ghép ResNet18 giữ nguyên dự đoán cấp ca. Đã lưu bảng độ trễ CPU và kích thước các pipeline. [Kết quả Phase 4](docs/RESEARCH_AUDIT.md)
+
+- Đã đối chứng 15 lượt luyện đầu phân loại với encoder giữ nguyên và cùng Validation. Cửa sổ p1–p99 tăng 1,19 điểm so với đối chứng, thấp hơn ResNet18 đã khóa. Gộp xác suất và top-half margin cùng đúng thêm một ca khi giữ checkpoint. [Kết quả Phase 3](docs/RESEARCH_AUDIT.md)
+
+- Đã đo tín hiệu nguồn trên 67 ca Validation. Trong riêng `glioma`, probe nguồn đạt 100% balanced accuracy bằng embedding ResNet18 và 95% bằng đặc trưng độ sáng, histogram và viền. Đã lưu PCA, ma trận theo nguồn từ dự đoán sẵn có và đối chiếu 52 SHA-256 Test. [Bằng chứng Phase 2](docs/RESEARCH_AUDIT.md#phase-2--kiểm-chứng-tín-hiệu-nguồn)
+
+- Bắt đầu kiểm toán tổng quát hóa. Đối chiếu giao thức, manifest theo bệnh nhân, tài liệu và hiện vật chứa kết quả đã khóa. [Phát hiện Phase 1](docs/RESEARCH_AUDIT.md)
+
 - Đã rút gọn README quanh demo, kết quả chốt và bộ bảo vệ. Đưa đặc tả, phân công và báo cáo ba CNN giai đoạn đầu vào `archive/mri_v1/`. Gom năm thư mục tạm ở thư mục gốc vào `reports/metrics/local_archive/repo_cleanup/` và đối chiếu SHA-256 của 11 tệp render. Kiểm liên kết tài liệu, mã băm 69 tệp được bảo toàn và 18/18 kiểm thử. Log, danh sách tệp đã chuyển và kết quả rà liên kết tại `reports/metrics/repo_cleanup/`. [Mục lục tài liệu](docs/INDEX.md) · [Lưu trữ](archive/INDEX.md)
 
 - Đã đưa bảng đối chứng từng khối HOG và GLCM vào Bảng 11 của báo cáo Word và slide 14 của bản bảo vệ. Hai bản nêu mức tăng 10,18 điểm Macro F1 khi thêm riêng HOG vào CNN nhỏ và kết quả cấp ca giữ nguyên khi thêm riêng từng khối vào embedding ResNet18. Kiểm tài liệu trên Microsoft Word và PowerPoint, thử chỉnh bảng slide, đối chiếu 52 SHA-256 Test. Log tại `reports/metrics/texture_ablation_package/`. [Báo cáo Word](reports/final/Bao_cao_MRI_Feature_Fusion.docx) · [Slide bảo vệ](reports/final/Slide_bao_ve_MRI_Feature_Fusion.pptx)

@@ -3,6 +3,7 @@ numpy==2.2.6
 Pillow==11.3.0
 scipy==1.15.3
 scikit-learn==1.7.0
+scikit-image==0.25.2
 matplotlib==3.10.3
 streamlit==1.48.1
 pytest==8.4.1

@@ -1,5 +1,13 @@
 # Lộ trình
 
+- Nhánh `research/generalization-improvement` có hồ sơ kiểm toán phân mức và kế hoạch thực nghiệm. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)
+- Hoàn thành khảo sát tín hiệu nguồn trên Validation, gồm probe giữ cố định nhãn `glioma`, PCA và ma trận nhầm theo nguồn. [Kết quả](docs/RESEARCH_AUDIT.md)
+- Hoàn thành đối chứng 5 biến thể đầu phân loại qua 3 seed và thử gộp lát, resize với checkpoint cũ. [Kết quả](docs/RESEARCH_AUDIT.md)
+- Hoàn thành Phase 4 với ba biến thể cân khối và PCA cho từng encoder, kèm độ trễ CPU và kích thước pipeline. [Kết quả](docs/RESEARCH_AUDIT.md)
+- Hoàn thành Phase 5 với pilot 32 ca, khóa 352 lát trước suy luận và công bố chỉ số ba checkpoint. [Kết quả](docs/RESEARCH_AUDIT.md)
+- Hoàn thành Phase 6 với demo so sánh ba checkpoint, công cụ xem đặc trưng và gói CPU đã chạy thử sau giải nén. [Tái lập](docs/REPRODUCIBILITY.md#gói-demo-bảo-vệ)
+- Hoàn thành Phase 7 với Word 8 trang, PowerPoint 19 slide và hướng dẫn bảo vệ đối chiếu từ kết quả thực nghiệm. [Bộ bảo vệ](docs/RESEARCH_AUDIT.md#phase-7--bộ-bảo-vệ)
+
 | Phase | Trạng thái | Bằng chứng cần có |
 |---|---|---|
 | 0. Khởi tạo | COMPLETED | `reports/metrics/environment.json`, phép nhân ma trận CUDA, `uv pip check` |

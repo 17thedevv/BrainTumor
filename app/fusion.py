@@ -8,6 +8,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.fusion_steps import processing_steps
+from app.research_panels import external_panel, prediction_comparison
 from src.common import CLASSES, DATA, LABELS, ROOT, read_json, read_manifest, sample_rows, sha256
 from src.fusion_inference import CAM_THRESHOLD, LOCK, FusionPredictor, locked_selection
 from src.inference import decode_image
@@ -269,6 +270,8 @@ def prediction_panel(selection):
         gradcam_panel(result, predictor)
     if show_steps:
         processing_steps(result, predictor)
+    if st.toggle("So sánh checkpoint ResNet18 và Fusion theo bệnh nhân", key="compare_patient_models"):
+        prediction_comparison(image)
 
 
 def evaluation_panel(selection):
@@ -339,13 +342,15 @@ def main():
         unsafe_allow_html=True,
     )
     st.caption("Demo học tập và nghiên cứu. Dự đoán trên ảnh không thay thế chẩn đoán của bác sĩ.")
-    prediction, evaluation, patient = st.tabs(["Phân loại ảnh", "Test theo ảnh", "Test theo bệnh nhân"])
+    prediction, evaluation, patient, external = st.tabs(["Phân loại ảnh", "Test theo ảnh", "Test theo bệnh nhân", "Đối chiếu ngoài nguồn"])
     with prediction:
         prediction_panel(selection)
     with evaluation:
         evaluation_panel(selection)
     with patient:
         patient_benchmark_panel()
+    with external:
+        external_panel()
 
 
 if __name__ == "__main__":

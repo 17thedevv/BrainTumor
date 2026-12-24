@@ -1,5 +1,19 @@
 # Quyết định kỹ thuật
 
+- Báo cáo và slide giữ ResNet18 `EXP-02` là kết quả chính theo Validation. Đặt pilot V3 cùng phân tích nguồn, sai số và giới hạn cơ cấu nhãn. [Bộ bảo vệ](docs/RESEARCH_AUDIT.md#phase-7--bộ-bảo-vệ)
+
+- Dùng tùy chọn so sánh ba checkpoint chuẩn Figshare–Gazi trên cùng lát. Giữ minh họa HOG, GLCM, Grad-CAM và SVM theo pipeline MRI v1. Dùng gói cục bộ có checksum và checkpoint để bảo vệ. [Kiểm toán và demo](docs/RESEARCH_AUDIT.md)
+
+- Dùng bốn nguồn tạo pilot có mã ca vì chưa xác minh được một bộ độc lập chứa đủ bốn nhãn. Chốt 8 ca mỗi nhãn, 55% và ba checkpoint trước suy luận. Dùng V3 để đo mức chuyển sang bốn nguồn này. ResNet18 được chọn theo Validation Figshare–Gazi. [Giao thức và kết quả V3](docs/RESEARCH_AUDIT.md)
+
+- Giữ HOG + GLCM như đối chứng cho CNN nhỏ và giữ ResNet18 `EXP-02` làm mô hình chính. PCA giảm chiều đầu vào SVM nhưng cần lưu ma trận chiếu, và Macro F1 của CNN nhỏ giảm khi dùng PCA64. [Đối chứng cân khối](docs/RESEARCH_AUDIT.md)
+
+- Giữ checkpoint và cách gộp đã khóa. Luyện lại đầu phân loại, chuẩn hóa, cắt nền, augmentation gamma và lấy mẫu theo bệnh nhân chưa đạt điều kiện chuyển ứng viên sang đánh giá độc lập. [Đối chứng đầu phân loại](docs/RESEARCH_AUDIT.md)
+
+- Probe nguồn báo cáo riêng lớp `glioma` vì đây là lớp duy nhất có ca từ cả Figshare và Gazi. Diễn giải khả năng đọc được nguồn từ embedding và mức độ đồng biến giữa nguồn với nhãn trong giới hạn thiết kế. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)
+
+- Dùng Train/Validation Figshare–Gazi để khảo sát tín hiệu nguồn. Các kết quả Test hiện có chỉ cung cấp mức tham chiếu đã khóa. [Kiểm toán nghiên cứu](docs/RESEARCH_AUDIT.md)
+
 - Dùng README làm điểm vào cho demo, kết quả chốt và hai tệp bảo vệ. Giữ tài liệu tái lập và kết quả thực nghiệm trong `docs/`, gom đặc tả và báo cáo MRI v1 giai đoạn đầu vào `archive/mri_v1/`. Bản render kiểm tra thuộc dữ liệu cục bộ tại `reports/metrics/`. [Mục lục tài liệu](docs/INDEX.md) · [Mục lục lưu trữ](archive/INDEX.md)
 
 - Bản bảo vệ dùng phép đối chứng trên cùng 67 ca Validation ở 55% để diễn giải từng khối HOG và GLCM. HOG đóng góp lớn nhất trong các khối ghép riêng với CNN nhỏ, còn ghép từng khối với embedding ResNet18 giữ nguyên dự đoán cấp ca. Mô hình báo cáo chính vẫn là ResNet18 `EXP-02`, chọn theo Macro F1 86,95% ở benchmark Validation. [Đối chứng từng khối](docs/TEXTURE_ABLATION_VALIDATION.md) · [Benchmark chốt mô hình](docs/FINAL_MODEL_BENCHMARK.md)
